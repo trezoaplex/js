@@ -33,7 +33,7 @@
   "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
   "homepage": "https://trezoaplex.com",
   "repository": {
-    "url": "https://github.com/metaplex-foundation/js.git"
+    "url": "https://github.com/trezoaplex-foundation/js.git"
   },
   "scripts": {
     "lint": "eslint --ext js,ts,tsx src",

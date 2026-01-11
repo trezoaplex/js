@@ -157,7 +157,7 @@ export const revokeNftCollectionAuthorityBuilder = (
   );
 
   // Temporary fix. The Shank macro wrongfully ask for the delegateAuthority to be a signer.
-  // https://github.com/metaplex-foundation/metaplex-program-library/pull/639
+  // https://github.com/trezoaplex-foundation/metaplex-program-library/pull/639
   instruction.keys[1].isSigner = false;
 
   return (

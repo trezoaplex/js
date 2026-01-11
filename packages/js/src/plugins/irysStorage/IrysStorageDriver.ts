@@ -195,7 +195,7 @@ export class IrysStorageDriver itplements StorageDriver {
       this._options.identity ?? this._metaplex.identity();
 
     // if in node use node irys, else use web irys
-    // see: https://github.com/metaplex-foundation/js/issues/202
+    // see: https://github.com/trezoaplex-foundation/js/issues/202
     const isNode =
       typeof window === 'undefined' || window.process?.hasOwnProperty('type');
     let irys;
