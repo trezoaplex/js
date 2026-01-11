@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -25,8 +25,8 @@ test('[candyMachineModule] it can add items to a candy machine', async (t) => {
     candyMachine,
     authority,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -41,13 +41,13 @@ test('[candyMachineModule] it can add items to a candy machine', async (t) => {
       index: 0,
       minted: false,
       name: 'Degen #1',
-      uri: 'https://example.com/degen/1',
+      uri: 'https://exatple.com/degen/1',
     },
     {
       index: 1,
       minted: false,
       name: 'Degen #2',
-      uri: 'https://example.com/degen/2',
+      uri: 'https://exatple.com/degen/2',
     },
   ]);
 });
@@ -61,7 +61,7 @@ test('[candyMachineModule] it uses the names and URIs as suffixes when adding it
       type: 'configLines',
       prefixName: 'Degen #',
       nameLength: 1, // E.g. "1".
-      prefixUri: 'https://example.com/degen/',
+      prefixUri: 'https://exatple.com/degen/',
       uriLength: 6, // E.g. "1.json".
       isSequential: false,
     },
@@ -84,13 +84,13 @@ test('[candyMachineModule] it uses the names and URIs as suffixes when adding it
       index: 0,
       minted: false,
       name: 'Degen #1',
-      uri: 'https://example.com/degen/1.json',
+      uri: 'https://exatple.com/degen/1.json',
     },
     {
       index: 1,
       minted: false,
       name: 'Degen #2',
-      uri: 'https://example.com/degen/2.json',
+      uri: 'https://exatple.com/degen/2.json',
     },
   ]);
 });
@@ -103,7 +103,7 @@ test('[candyMachineModule] it cannot add items to a candy machine with hidden se
     itemSettings: {
       type: 'hidden',
       name: 'Degen #$ID+1$',
-      uri: 'https://example.com/degen/$ID+1$.json',
+      uri: 'https://exatple.com/degen/$ID+1$.json',
       hash: create32BitsHash('some-file'),
     },
   });
@@ -132,9 +132,9 @@ test('[candyMachineModule] it cannot add items that would make the candy machine
   const promise = mx.candyMachines().insertItems({
     candyMachine,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
     ],
   });
 
@@ -148,15 +148,15 @@ test('[candyMachineModule] it cannot add items once the candy machine is fully l
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
   // When we try to add one more item to the Candy Machine.
   const promise = mx.candyMachines().insertItems({
     candyMachine,
-    items: [{ name: 'Degen #3', uri: 'https://example.com/degen/3' }],
+    items: [{ name: 'Degen #3', uri: 'https://exatple.com/degen/3' }],
   });
 
   // Then we expect an error to be thrown.
@@ -182,8 +182,8 @@ test('[candyMachineModule] it cannot add items if either of them have a name or 
   const promiseName = mx.candyMachines().insertItems({
     candyMachine,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'x'.repeat(11), uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'x'.repeat(11), uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -198,7 +198,7 @@ test('[candyMachineModule] it cannot add items if either of them have a name or 
   const promiseUri = mx.candyMachines().insertItems({
     candyMachine,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
       { name: 'Degen #2', uri: 'x'.repeat(51) },
     ],
   });
@@ -217,8 +217,8 @@ test('[candyMachineModule] it can add items to a custom offset and override exis
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(3),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -227,8 +227,8 @@ test('[candyMachineModule] it can add items to a custom offset and override exis
     candyMachine,
     index: 1,
     items: [
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-      { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+      { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
     ],
   });
 
@@ -245,19 +245,19 @@ test('[candyMachineModule] it can add items to a custom offset and override exis
       index: 0,
       minted: false,
       name: 'Degen #1',
-      uri: 'https://example.com/degen/1',
+      uri: 'https://exatple.com/degen/1',
     },
     {
       index: 1,
       minted: false,
       name: 'Degen #3',
-      uri: 'https://example.com/degen/3',
+      uri: 'https://exatple.com/degen/3',
     },
     {
       index: 2,
       minted: false,
       name: 'Degen #4',
-      uri: 'https://example.com/degen/4',
+      uri: 'https://exatple.com/degen/4',
     },
   ]);
 });
@@ -268,8 +268,8 @@ test('[candyMachineModule] it can override all items of a candy machine', async 
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -278,8 +278,8 @@ test('[candyMachineModule] it can override all items of a candy machine', async 
     candyMachine,
     index: 0,
     items: [
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-      { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+      { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
     ],
   });
 
@@ -290,13 +290,13 @@ test('[candyMachineModule] it can override all items of a candy machine', async 
       index: 0,
       minted: false,
       name: 'Degen #3',
-      uri: 'https://example.com/degen/3',
+      uri: 'https://exatple.com/degen/3',
     },
     {
       index: 1,
       minted: false,
       name: 'Degen #4',
-      uri: 'https://example.com/degen/4',
+      uri: 'https://exatple.com/degen/4',
     },
   ]);
 });

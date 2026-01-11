@@ -1,5 +1,5 @@
 {
-  "name": "@metaplex-foundation/js-plugin-aws",
+  "name": "@trezoaplex-foundation/js-plugin-aws",
   "version": "0.20.0",
   "sideEffects": false,
   "module": "dist/esm/index.mjs",
@@ -21,17 +21,17 @@
     "access": "public"
   },
   "license": "MIT",
-  "description": "Metaplex JavaScript SDK",
+  "description": "Trezoaplex JavaScript SDK",
   "keywords": [
     "nft",
     "metaplex",
-    "solana",
+    "trezoa",
     "blockchain",
     "plugin",
     "aws"
   ],
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
-  "homepage": "https://metaplex.com",
+  "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
+  "homepage": "https://trezoaplex.com",
   "repository": {
     "url": "https://github.com/metaplex-foundation/js.git"
   },
@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.54.1",
-    "@metaplex-foundation/js": "workspace:*"
+    "@trezoaplex-foundation/js": "workspace:*"
   },
   "typedoc": {
     "entryPoint": "./src/index.ts",

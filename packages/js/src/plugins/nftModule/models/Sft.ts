@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import type { Mint, Token } from '../../tokenModule';
 import type { Metadata } from './Metadata';
 import { assert } from '@/utils';

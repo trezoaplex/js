@@ -1,4 +1,4 @@
-import { toMetaplexFile } from '@metaplex-foundation/js';
+import { toTrezoaplexFile } from '@trezoaplex-foundation/js';
 import test, { Test } from 'tape';
 import { nftStorage, NftStorageDriver } from '../src';
 import { killStuckProcess, metaplex } from './helpers';
@@ -10,14 +10,14 @@ killStuckProcess();
 // inconsistent and occasionally fail due to rate limiting.
 
 test.skip('[nftStorage] it can upload one file', async (t: Test) => {
-  // Given a Metaplex instance using NFT.Storage.
+  // Given a Trezoaplex instance using NFT.Storage.
   const mx = await metaplex();
   mx.use(nftStorage());
 
   // When we upload some asset.
   const uri = await mx
     .storage()
-    .upload(toMetaplexFile('some-image', 'some-image.jpg'));
+    .upload(toTrezoaplexFile('some-image', 'some-image.jpg'));
 
   // Then the URI should be a valid IPFS URI.
   t.ok(uri, 'should return a URI');
@@ -36,14 +36,14 @@ test.skip('[nftStorage] it can upload one file', async (t: Test) => {
 });
 
 test.skip('[nftStorage] it can upload one file without a Gateway URL', async (t: Test) => {
-  // Given a Metaplex instance using NFT.Storage without Gateway URLs.
+  // Given a Trezoaplex instance using NFT.Storage without Gateway URLs.
   const mx = await metaplex();
   mx.use(nftStorage({ useGatewayUrls: false }));
 
   // When we upload some asset.
   const uri = await mx
     .storage()
-    .upload(toMetaplexFile('some-image', 'some-image.jpg'));
+    .upload(toTrezoaplexFile('some-image', 'some-image.jpg'));
 
   // Then the URI should be a valid IPFS URI but not a Gateway URL.
   t.ok(uri, 'should return a URI');
@@ -51,7 +51,7 @@ test.skip('[nftStorage] it can upload one file without a Gateway URL', async (t:
 });
 
 test.skip('[nftStorage] it can upload multiple files in batch', async (t: Test) => {
-  // Given a Metaplex instance using NFT.Storage with a batch size of 1.
+  // Given a Trezoaplex instance using NFT.Storage with a batch size of 1.
   const mx = await metaplex();
   mx.use(nftStorage({ batchSize: 1 }));
 
@@ -59,8 +59,8 @@ test.skip('[nftStorage] it can upload multiple files in batch', async (t: Test) 
   const uris = await mx
     .storage()
     .uploadAll([
-      toMetaplexFile('some-image-A', 'some-image-A.jpg'),
-      toMetaplexFile('some-image-B', 'some-image-B.jpg'),
+      toTrezoaplexFile('some-image-A', 'some-image-A.jpg'),
+      toTrezoaplexFile('some-image-B', 'some-image-B.jpg'),
     ]);
 
   // Then the URIs should point to the uploaded assets in the right order.
@@ -80,7 +80,7 @@ test.skip('[nftStorage] it can upload multiple files in batch', async (t: Test) 
 });
 
 test.skip('[nftStorage] it can keep track of upload progress', async (t: Test) => {
-  // Given a Metaplex instance using NFT.Storage.
+  // Given a Trezoaplex instance using NFT.Storage.
   const mx = await metaplex();
   mx.use(nftStorage());
 
@@ -93,7 +93,7 @@ test.skip('[nftStorage] it can keep track of upload progress', async (t: Test) =
   const MAX_CHUNK_SIZE = 10_000_000;
   await mx
     .storage()
-    .upload(toMetaplexFile('x'.repeat(MAX_CHUNK_SIZE * 3), 'some-image.jpg'));
+    .upload(toTrezoaplexFile('x'.repeat(MAX_CHUNK_SIZE * 3), 'some-image.jpg'));
 
   // Then the progress callback should be called 3 times.
   t.equals(chunkCounter, 3, 'should emit 3 progress events');

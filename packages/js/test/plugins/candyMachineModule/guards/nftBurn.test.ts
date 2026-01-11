@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -30,7 +30,7 @@ test('[candyMachineModule] nftBurn guard: it burns a specific NFT to allow minti
   // And a loaded Candy Machine with an nftBurn guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftBurn: {
         requiredCollection: nftBurnCollection.address,
@@ -81,7 +81,7 @@ test('[candyMachineModule] nftBurn guard: it fails if there is not valid NFT to 
   const nftBurnCollection = await createCollectionNft(mx);
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftBurn: {
         requiredCollection: nftBurnCollection.address,
@@ -115,7 +115,7 @@ test('[candyMachineModule] nftBurn guard with bot tax: it charges a bot tax when
   const nftBurnCollection = await createCollectionNft(mx);
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -171,7 +171,7 @@ test('[candyMachineModule] nftBurn guard: it fails if no mint settings are provi
   // And a loaded Candy Machine with an nftBurn guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftBurn: {
         requiredCollection: nftBurnCollection.address,

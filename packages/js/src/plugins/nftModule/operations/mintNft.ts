@@ -1,5 +1,5 @@
-import { createMintInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+import { createMintInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   parseTokenMetadataAuthorization,
@@ -17,7 +17,7 @@ import {
   token,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 const TOKEN_AUTH_RULES_ID = new PublicKey(
   'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
@@ -131,7 +131,7 @@ export type MintNftOutput = {
 export const mintNftOperationHandler: OperationHandler<MintNftOperation> = {
   handle: async (
     operation: MintNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<MintNftOutput> => {
     return mintNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -172,7 +172,7 @@ export type MintNftBuilderParams = Omit<MintNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const mintNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: MintNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

@@ -1,14 +1,14 @@
 // TODO(jon): Pretty sure this whole file should just be a separate package that gets packaged
 // alongside the Read API instead
 
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata';
-import { PROGRAM_ID as BUBBLEGUM_PROGRAM_ID } from '@metaplex-foundation/mpl-bubblegum';
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PROGRAM_ID as BUBBLEGUM_PROGRAM_ID } from '@trezoaplex-foundation/tpl-bubblegum';
 import {
   Commitment,
   Connection,
   ConnectionConfig,
   PublicKey,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import type { Metadata, Mint, NftOriginalEdition } from '@/plugins';
 import type { SplTokenCurrency } from '@/types';
@@ -51,7 +51,7 @@ export const toMintFromReadApiAsset = (input: ReadApiAsset): Mint => {
   const currency: SplTokenCurrency = {
     symbol: 'Token',
     decimals: 0,
-    namespace: 'spl-token',
+    namespace: 'tpl-token',
   };
 
   return {

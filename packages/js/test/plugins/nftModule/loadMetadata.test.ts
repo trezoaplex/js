@@ -9,7 +9,7 @@ import {
 } from '../../helpers';
 import {
   Metadata,
-  Metaplex,
+  Trezoaplex,
   Nft,
   Sft,
   toMetadata,
@@ -114,7 +114,7 @@ test('[nftModule] it can load a Metadata model into an NftWithToken', async (t: 
 });
 
 const asMetadata = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   nftOrSft: Nft | Sft
 ): Promise<Metadata> => {
   const metadataAccount = toMetadataAccount(

@@ -1,17 +1,17 @@
 import { UtilsClient } from './UtilsClient';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const utilsModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const utilsModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const utilsClient = new UtilsClient(metaplex);
     metaplex.utils = () => utilsClient;
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     utils(): UtilsClient;
   }
 }

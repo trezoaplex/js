@@ -1,12 +1,12 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import {
-  MetaplexFile,
+  TrezoaplexFile,
   StorageDriver,
   lamports,
   Amount,
-} from '@metaplex-foundation/js';
+} from '@trezoaplex-foundation/js';
 
-export class AwsStorageDriver implements StorageDriver {
+export class AwsStorageDriver itplements StorageDriver {
   protected client: S3Client;
   protected bucketName: string;
 
@@ -19,7 +19,7 @@ export class AwsStorageDriver implements StorageDriver {
     return lamports(0);
   }
 
-  async upload(file: MetaplexFile): Promise<string> {
+  async upload(file: TrezoaplexFile): Promise<string> {
     const command = new PutObjectCommand({
       Bucket: this.bucketName,
       Key: file.uniqueName,

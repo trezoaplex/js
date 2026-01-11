@@ -5,7 +5,7 @@ import { addAmounts, lamports, multiplyAmount } from '@/types';
 killStuckProcess();
 
 test('[utilsModule] it can estimate transaction fees', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we estimate the transaction fees.
@@ -18,7 +18,7 @@ test('[utilsModule] it can estimate transaction fees', async (t: Test) => {
 });
 
 test('[utilsModule] it can estimate rent-exemption fees', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we estimate the rent of 1Kb for one account.
@@ -30,7 +30,7 @@ test('[utilsModule] it can estimate rent-exemption fees', async (t: Test) => {
 });
 
 test('[utilsModule] it can estimate rent-exemption fees for multiple accounts', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we estimate the rent of 1Kb for two accounts.
@@ -46,7 +46,7 @@ test('[utilsModule] it can estimate rent-exemption fees for multiple accounts', 
 });
 
 test('[utilsModule] it can estimate transaction and storage fees in one method', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we estimate the total price of storing 1Kb

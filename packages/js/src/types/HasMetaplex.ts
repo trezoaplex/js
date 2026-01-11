@@ -1,5 +1,5 @@
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
-export type HasMetaplex = {
-  readonly metaplex: Metaplex;
+export type HasTrezoaplex = {
+  readonly metaplex: Trezoaplex;
 };

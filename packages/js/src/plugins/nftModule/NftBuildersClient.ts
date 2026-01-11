@@ -46,7 +46,7 @@ import {
   verifyNftCreatorBuilder,
   VerifyNftCreatorBuilderParams,
 } from './operations';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { TransactionBuilderOptions } from '@/utils';
 
 /**
@@ -57,7 +57,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class NftBuildersClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   // -----------------
   // Create, Update and Delete

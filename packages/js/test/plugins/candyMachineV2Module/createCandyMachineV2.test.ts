@@ -1,8 +1,8 @@
 import {
   EndSettingType,
   WhitelistMintMode,
-} from '@metaplex-foundation/mpl-candy-machine';
-import { Keypair } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-candy-machine';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test from 'tape';
 import {
@@ -10,7 +10,7 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -20,7 +20,7 @@ import {
   CandyMachineV2,
   CandyMachineV2Program,
   CreateCandyMachineV2Input,
-  sol,
+  trz,
   toBigNumber,
   token,
 } from '@/index';
@@ -28,11 +28,11 @@ import {
 killStuckProcess();
 
 async function init() {
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const tc = amman.transactionChecker(mx.connection);
   const client = mx.candyMachinesV2();
   const minimalInput: CreateCandyMachineV2Input = {
-    price: sol(1),
+    price: trz(1),
     sellerFeeBasisPoints: 500,
     itemsAvailable: toBigNumber(100),
   };
@@ -46,7 +46,7 @@ test('[candyMachineV2Module] create with minimal input', async (t) => {
 
   // When we create that Candy Machine
   const { response, candyMachine } = await client.create({
-    price: sol(1.25),
+    price: trz(1.25),
     sellerFeeBasisPoints: 500,
     itemsAvailable: toBigNumber(100),
   });
@@ -60,7 +60,7 @@ test('[candyMachineV2Module] create with minimal input', async (t) => {
     version: 2,
     tokenMintAddress: null,
     collectionMintAddress: null,
-    price: spokSameAmount(sol(1.25)),
+    price: spokSameAmount(trz(1.25)),
     symbol: '',
     sellerFeeBasisPoints: 500,
     isMutable: true,
@@ -120,7 +120,7 @@ test('[candyMachineV2Module] create with creators', async (t) => {
   });
 });
 
-test('[candyMachineV2Module] create with 0-decimal SPL token treasury', async (t) => {
+test('[candyMachineV2Module] create with 0-decimal TPL token treasury', async (t) => {
   // Given a Candy Machine client.
   const { tc, mx, client, minimalInput } = await init();
 
@@ -133,7 +133,7 @@ test('[candyMachineV2Module] create with 0-decimal SPL token treasury', async (t
     tokenMint.mint.currency.symbol
   );
 
-  // When we create a Candy Machine with an SPL treasury.
+  // When we create a Candy Machine with an TPL treasury.
   const { response, candyMachine } = await client.create({
     ...minimalInput,
     price: amount,
@@ -141,7 +141,7 @@ test('[candyMachineV2Module] create with 0-decimal SPL token treasury', async (t
     tokenMint: tokenMint.mint.address,
   });
 
-  // Then a Candy Machine was created with the SPL treasury as configured.
+  // Then a Candy Machine was created with the TPL treasury as configured.
   await tc.assertSuccess(t, response.signature);
 
   spok(t, candyMachine, {
@@ -153,7 +153,7 @@ test('[candyMachineV2Module] create with 0-decimal SPL token treasury', async (t
   } as unknown as Specifications<CandyMachineV2>);
 });
 
-test('[candyMachineV2Module] create with 9-decimal SPL token treasury', async (t) => {
+test('[candyMachineV2Module] create with 9-decimal TPL token treasury', async (t) => {
   // Given a Candy Machine client.
   const { tc, mx, client, minimalInput } = await init();
 
@@ -168,7 +168,7 @@ test('[candyMachineV2Module] create with 9-decimal SPL token treasury', async (t
     tokenMint.mint.currency.symbol
   );
 
-  // When we create a Candy Machine with an SPL treasury.
+  // When we create a Candy Machine with an TPL treasury.
   const { response, candyMachine } = await client.create({
     ...minimalInput,
     price: amount,
@@ -176,7 +176,7 @@ test('[candyMachineV2Module] create with 9-decimal SPL token treasury', async (t
     tokenMint: tokenMint.mint.address,
   });
 
-  // Then a Candy Machine was created with the SPL treasury as configured.
+  // Then a Candy Machine was created with the TPL treasury as configured.
   await tc.assertSuccess(t, response.signature);
   spok(t, candyMachine, {
     $topic: 'Candy Machine',
@@ -220,7 +220,7 @@ test('[candyMachineV2Module] create with hidden settings', async (t) => {
     ...minimalInput,
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
       name: 'mint-name',
     },
   });
@@ -232,7 +232,7 @@ test('[candyMachineV2Module] create with hidden settings', async (t) => {
     model: 'candyMachineV2',
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
       name: 'mint-name',
     },
   });
@@ -247,7 +247,7 @@ test('[candyMachineV2Module] try to create with invalid hidden settings', async 
     ...minimalInput,
     hiddenSettings: {
       hash: [1, 2, 3], // <- Should be 32 bytes.
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
       name: 'mint-name',
     },
   });
@@ -292,7 +292,7 @@ test('[candyMachineV2Module] create with whitelistMint settings', async (t) => {
     ...minimalInput,
     whitelistMintSettings: {
       mode: WhitelistMintMode.BurnEveryTime,
-      discountPrice: sol(0.5),
+      discountPrice: trz(0.5),
       mint: mint.publicKey,
       presale: false,
     },
@@ -303,10 +303,10 @@ test('[candyMachineV2Module] create with whitelistMint settings', async (t) => {
   spok(t, candyMachine, {
     $topic: 'Candy Machine',
     model: 'candyMachineV2',
-    price: spokSameAmount(sol(1)),
+    price: spokSameAmount(trz(1)),
     whitelistMintSettings: {
       mode: WhitelistMintMode.BurnEveryTime,
-      discountPrice: spokSameAmount(sol(0.5)),
+      discountPrice: spokSameAmount(trz(0.5)),
       mint: mint.publicKey,
       presale: false,
     },

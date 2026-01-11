@@ -1,7 +1,7 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { toListingReceiptAccount } from '../accounts';
 import { AuctionHouse, Listing, toLazyListing } from '../models';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   useOperation,
   Operation,
@@ -71,7 +71,7 @@ export const findListingByReceiptOperationHandler: OperationHandler<FindListingB
   {
     handle: async (
       operation: FindListingByReceiptOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { receiptAddress, auctionHouse } = operation.input;

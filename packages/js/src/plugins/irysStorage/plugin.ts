@@ -1,9 +1,9 @@
 import { IrysOptions, IrysStorageDriver } from './IrysStorageDriver';
-import { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
-export const irysStorage = (options: IrysOptions = {}): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const irysStorage = (options: IrysOptions = {}): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     metaplex.storage().setDriver(new IrysStorageDriver(metaplex, options));
   },
 });

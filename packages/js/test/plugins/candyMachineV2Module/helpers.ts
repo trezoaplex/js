@@ -4,13 +4,13 @@ import { amman } from '../../helpers';
 import {
   CandyMachineV2Item,
   CreateCandyMachineV2Input,
-  Metaplex,
+  Trezoaplex,
   sol,
   toBigNumber,
 } from '@/index';
 
 export async function createCandyMachineV2(
-  mx: Metaplex,
+  mx: Trezoaplex,
   input: Partial<CreateCandyMachineV2Input> & {
     items?: CandyMachineV2Item[];
   } = {}

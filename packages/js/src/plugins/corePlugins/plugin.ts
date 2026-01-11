@@ -1,4 +1,4 @@
-import type { Metaplex } from '../../Metaplex';
+import type { Trezoaplex } from '../../Trezoaplex';
 
 // Low-level modules.
 import { identityModule } from '../identityModule';
@@ -21,7 +21,7 @@ import { candyMachineModule } from '../candyMachineModule';
 import { auctionHouseModule } from '../auctionHouseModule';
 
 export const corePlugins = () => ({
-  install(metaplex: Metaplex) {
+  install(metaplex: Trezoaplex) {
     // Low-level modules.
     metaplex.use(identityModule());
     metaplex.use(storageModule());

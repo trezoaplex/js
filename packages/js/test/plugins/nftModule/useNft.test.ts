@@ -1,7 +1,7 @@
 import test, { Test } from 'tape';
 import spok, { Specifications } from 'spok';
-import { UseMethod } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+import { UseMethod } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import {
   metaplex,
   createNft,

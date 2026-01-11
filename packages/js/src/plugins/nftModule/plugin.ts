@@ -1,4 +1,4 @@
-import { cusper, PROGRAM_ID } from '@metaplex-foundation/mpl-token-metadata';
+import { cusper, PROGRAM_ID } from '@trezoaplex-foundation/tpl-token-metadata';
 import { ProgramClient } from '../programModule';
 import { NftClient } from './NftClient';
 import {
@@ -73,12 +73,12 @@ import {
   verifyNftCreatorOperation,
   verifyNftCreatorOperationHandler,
 } from './operations';
-import { ErrorWithLogs, MetaplexPlugin, Program } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import { ErrorWithLogs, TrezoaplexPlugin, Program } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
-export const nftModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const nftModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     // Token Metadata Program.
     const tokenMetadataProgram = {
       name: 'TokenMetadataProgram',
@@ -180,8 +180,8 @@ export const nftModule = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     nfts(): NftClient;
   }
 }

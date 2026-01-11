@@ -21,8 +21,8 @@ test('[candyMachineModule] redeemedAmount guard: it allows minting until a thres
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
       redeemedAmount: {
@@ -57,8 +57,8 @@ test('[candyMachineModule] redeemedAmount guard: it forbids minting once the red
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
       redeemedAmount: {
@@ -102,8 +102,8 @@ test('[candyMachineModule] redeemedAmount guard with bot tax: it charges a bot t
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
       botTax: {

@@ -1,5 +1,5 @@
-import { PublicKey } from '@solana/web3.js';
-import type { Metaplex } from '@/Metaplex';
+import { PublicKey } from '@trezoa/web3.js';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -65,7 +65,7 @@ export const getBuyerBalanceOperationHandler: OperationHandler<GetBuyerBalanceOp
   {
     handle: async (
       operation: GetBuyerBalanceOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { auctionHouse, buyerAddress } = operation.input;

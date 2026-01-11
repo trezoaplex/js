@@ -1,5 +1,5 @@
-import { PublicKey } from '@solana/web3.js';
-import type { Metaplex } from '@/Metaplex';
+import { PublicKey } from '@trezoa/web3.js';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { ProgramNotRecognizedError } from '@/errors';
 import { Program, Cluster } from '@/types';
 
@@ -8,7 +8,7 @@ import { Program, Cluster } from '@/types';
  */
 export class ProgramClient {
   protected programs: Program[] = [];
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   register(program: Program): void {
     this.programs.unshift(program);

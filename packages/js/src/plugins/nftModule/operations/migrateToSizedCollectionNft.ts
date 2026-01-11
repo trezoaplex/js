@@ -1,7 +1,7 @@
-import { createSetCollectionSizeInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { createSetCollectionSizeInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   BigNumber,
   Operation,
@@ -97,7 +97,7 @@ export const migrateToSizedCollectionNftOperationHandler: OperationHandler<Migra
   {
     handle: async (
       operation: MigrateToSizedCollectionNftOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MigrateToSizedCollectionNftOutput> => {
       return migrateToSizedCollectionNftBuilder(
@@ -140,7 +140,7 @@ export type MigrateToSizedCollectionNftBuilderParams = Omit<
  * @category Constructors
  */
 export const migrateToSizedCollectionNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: MigrateToSizedCollectionNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

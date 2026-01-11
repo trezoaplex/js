@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { MintAccount } from '../accounts';
 import { WRAPPED_SOL_MINT } from '../constants';
 import { amount, SplTokenCurrency, SplTokenAmount } from '@/types';
@@ -44,7 +44,7 @@ export type Mint = {
 
   /**
    * Helper boolean to determine whether this mint account is the
-   * mint account that wraps SOL as an SPL token.
+   * mint account that wraps TRZ as an TPL token.
    */
   readonly isWrappedSol: boolean;
 
@@ -76,9 +76,9 @@ export function assertMint(value: any): asserts value is Mint {
 export const toMint = (account: MintAccount): Mint => {
   const isWrappedSol = account.publicKey.equals(WRAPPED_SOL_MINT);
   const currency: SplTokenCurrency = {
-    symbol: isWrappedSol ? 'SOL' : 'Token',
+    symbol: isWrappedSol ? 'TRZ' : 'Token',
     decimals: account.data.decimals,
-    namespace: 'spl-token',
+    namespace: 'tpl-token',
   };
 
   return {

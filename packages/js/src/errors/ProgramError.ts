@@ -1,8 +1,8 @@
-import { MetaplexError } from './MetaplexError';
+import { TrezoaplexError } from './TrezoaplexError';
 import { Program } from '@/types';
 
 /** @group Errors */
-export class ProgramError extends MetaplexError {
+export class ProgramError extends TrezoaplexError {
   readonly name: string = 'ProgramError';
   readonly program: Program;
   readonly logs?: string[];

@@ -1,7 +1,7 @@
-import { createRevokeInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createRevokeInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -94,7 +94,7 @@ export const revokeTokenDelegateAuthorityOperationHandler: OperationHandler<Revo
   {
     handle: async (
       operation: RevokeTokenDelegateAuthorityOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<RevokeTokenDelegateAuthorityOutput> => {
       return revokeTokenDelegateAuthorityBuilder(
@@ -135,7 +135,7 @@ export type RevokeTokenDelegateAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const revokeTokenDelegateAuthorityBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: RevokeTokenDelegateAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

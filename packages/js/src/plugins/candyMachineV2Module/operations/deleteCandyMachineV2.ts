@@ -1,4 +1,4 @@
-import { createWithdrawFundsInstruction } from '@metaplex-foundation/mpl-candy-machine';
+import { createWithdrawFundsInstruction } from '@trezoaplex-foundation/tpl-candy-machine';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyMachineV2 } from '../models/CandyMachineV2';
 import { findCandyMachineV2CollectionPda } from '../pdas';
@@ -10,7 +10,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -52,7 +52,7 @@ export type DeleteCandyMachineV2Input = {
    * of the potential collection since we will need to delete the PDA account
    * that links the Candy Machine to the collection.
    *
-   * If the Candy Machine does not have a collection, simply set
+   * If the Candy Machine does not have a collection, sitply set
    * `collectionMintAddress` to `null`.
    */
   candyMachine: Pick<CandyMachineV2, 'address' | 'collectionMintAddress'>;
@@ -82,7 +82,7 @@ export const deleteCandyMachineV2OperationHandler: OperationHandler<DeleteCandyM
   {
     async handle(
       operation: DeleteCandyMachineV2Operation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<DeleteCandyMachineV2Output> {
       return deleteCandyMachineV2Builder(
@@ -125,7 +125,7 @@ export type DeleteCandyMachineV2BuilderParams = Omit<
  * @category Constructors
  */
 export const deleteCandyMachineV2Builder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: DeleteCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

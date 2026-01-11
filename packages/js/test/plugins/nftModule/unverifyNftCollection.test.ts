@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -14,7 +14,7 @@ import { Nft } from '@/index';
 killStuckProcess();
 
 test('[nftModule] it can unverify the collection of an NFT item', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with an verified collection.
@@ -53,7 +53,7 @@ test('[nftModule] it can unverify the collection of an NFT item', async (t: Test
 });
 
 test('[nftModule] it can unverify the legacy collection of an NFT item', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with an verified legacy collection.
@@ -91,7 +91,7 @@ test('[nftModule] it can unverify the legacy collection of an NFT item', async (
 });
 
 test('[nftModule] it can unverify the collection of an NFT item as a metadata delegate', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with an verified collection.

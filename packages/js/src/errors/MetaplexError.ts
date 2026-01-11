@@ -1,13 +1,13 @@
 /** @group Errors */
-export class MetaplexError extends Error {
-  readonly name: string = 'MetaplexError';
-  readonly source: MetaplexErrorSource;
+export class TrezoaplexError extends Error {
+  readonly name: string = 'TrezoaplexError';
+  readonly source: TrezoaplexErrorSource;
   readonly sourceDetails?: string;
   readonly cause?: Error;
 
   constructor(
     message: string,
-    source: MetaplexErrorSource,
+    source: TrezoaplexErrorSource,
     sourceDetails?: string,
     cause?: Error
   ) {
@@ -43,7 +43,7 @@ export class MetaplexError extends Error {
 }
 
 /** @group Errors */
-export type MetaplexErrorSource =
+export type TrezoaplexErrorSource =
   | 'sdk'
   | 'network'
   | 'rpc'

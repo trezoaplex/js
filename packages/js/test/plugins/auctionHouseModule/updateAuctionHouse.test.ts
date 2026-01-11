@@ -1,9 +1,9 @@
 import test, { Test } from 'tape';
 import spok from 'spok';
-import { Keypair } from '@solana/web3.js';
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
+import { Keypair } from '@trezoa/web3.js';
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
 import {
-  metaplex,
+  trezoaplex,
   spokSamePubkey,
   killStuckProcess,
   assertThrows,
@@ -15,10 +15,10 @@ import { AUCTIONEER_ALL_SCOPES } from '@/plugins/auctionHouseModule/constants';
 killStuckProcess();
 
 test('[auctionHouseModule] it updates all fields of an Auction House', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
-  // And an existing SPL treasury.
+  // And an existing TPL treasury.
   const treasuryOwner = Keypair.generate().publicKey;
   const { token: treasuryToken } = await mx
     .tokens()
@@ -26,7 +26,7 @@ test('[auctionHouseModule] it updates all fields of an Auction House', async (t:
 
   const treasuryMint = treasuryToken.mint.address;
 
-  // And an existing Auction House using that SPL treasury.
+  // And an existing Auction House using that TPL treasury.
   const { auctionHouse: originalAuctionHouse } = await mx
     .auctionHouse()
     .create({
@@ -109,7 +109,7 @@ test('[auctionHouseModule] it updates all fields of an Auction House', async (t:
 
 test('[auctionHouseModule] it throws an error if nothing has changed when updating an Auction House', async (t) => {
   // Given an existing Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { auctionHouse } = await mx
     .auctionHouse()
     .create({ sellerFeeBasisPoints: 200 });
@@ -123,7 +123,7 @@ test('[auctionHouseModule] it throws an error if nothing has changed when updati
 
 test('[auctionHouseModule] it can assign an Auctioneer authority on an Auction House update', async (t) => {
   // Given an Auction House without Auctioneer.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctionHouse = await createAuctionHouse(mx);
   t.false(auctionHouse.hasAuctioneer);
 
@@ -151,7 +151,7 @@ test('[auctionHouseModule] it can assign an Auctioneer authority on an Auction H
 
 test('[auctionHouseModule] it can assign an Auctioneer authority with an explicit Auction House authority and explicit scopes', async (t) => {
   // Given an Auction House without Auctioneer.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = await createWallet(mx);
   const auctionHouse = await createAuctionHouse(mx, null, { authority });
   t.false(auctionHouse.hasAuctioneer);
@@ -183,7 +183,7 @@ test('[auctionHouseModule] it can assign an Auctioneer authority with an explici
 // TODO(loris): enable this test once the program has been fixed.
 test.skip('[auctionHouseModule] it keeps the original scope when updating the Auctioneer Authority', async (t) => {
   // Given an existing Auctioneer Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority, {
     auctioneerScopes: [AuthorityScope.Buy],
@@ -213,7 +213,7 @@ test.skip('[auctionHouseModule] it keeps the original scope when updating the Au
 
 test('[auctionHouseModule] it can update Auctioneer Scope', async (t) => {
   // Given an existing Auctioneer Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority, {
     auctioneerScopes: [AuthorityScope.PublicBuy],
@@ -244,7 +244,7 @@ test('[auctionHouseModule] it can update Auctioneer Scope', async (t) => {
 // TODO(loris): enable this test once the program has been fixed.
 test.skip('[auctionHouseModule] it can update both the Auctioneer authority and scopes', async (t) => {
   // Given an existing Auctioneer Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority, {
     auctioneerScopes: [AuthorityScope.Sell],
@@ -275,7 +275,7 @@ test.skip('[auctionHouseModule] it can update both the Auctioneer authority and 
 
 test('[auctionHouseModule] it throws an error if nothing has changed when updating an Auctioneer', async (t) => {
   // Given an Auctioneer Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority, {
     auctioneerScopes: [AuthorityScope.Sell],

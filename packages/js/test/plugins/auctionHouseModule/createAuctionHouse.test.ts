@@ -1,8 +1,8 @@
 import test, { Test } from 'tape';
 import spok from 'spok';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import {
-  metaplex,
+  trezoaplex,
   spokSamePubkey,
   killStuckProcess,
   assertThrows,
@@ -14,8 +14,8 @@ import { AUCTIONEER_ALL_SCOPES } from '@/plugins/auctionHouseModule/constants';
 killStuckProcess();
 
 test('[auctionHouseModule] create new Auction House with minimum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
   // When we create a new Auction House with minimum configuration.
   const { auctionHouse } = await mx
@@ -64,8 +64,8 @@ test('[auctionHouseModule] create new Auction House with minimum configuration',
 });
 
 test('[auctionHouseModule] create new Auction House with maximum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
   // When we create a new Auction House by providing all inputs.
   const treasuryMint = WRAPPED_SOL_MINT;
@@ -119,11 +119,11 @@ test('[auctionHouseModule] create new Auction House with maximum configuration',
   spok(t, auctionHouse, { $topic: 'Auction House', ...expectedAuctionHouse });
 });
 
-test('[auctionHouseModule] create new Auction House with SPL treasury', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+test('[auctionHouseModule] create new Auction House with TPL treasury', async (t: Test) => {
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
-  // And an existing SPL treasury.
+  // And an existing TPL treasury.
   const treasuryOwner = Keypair.generate().publicKey;
   const { token } = await mx
     .tokens()
@@ -138,7 +138,7 @@ test('[auctionHouseModule] create new Auction House with SPL treasury', async (t
 
   // Then the created Auction House stores the treasury information.
   spok(t, auctionHouse, {
-    $topic: 'Auction House with Spl Token',
+    $topic: 'Auction House with Tpl Token',
     isNative: false,
     treasuryWithdrawalDestinationAddress: spokSamePubkey(token.address),
     treasuryMint: {
@@ -148,8 +148,8 @@ test('[auctionHouseModule] create new Auction House with SPL treasury', async (t
 });
 
 test('[auctionHouseModule] create new Auctioneer Auction House', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
   const auctioneerAuthority = Keypair.generate();
 
@@ -179,8 +179,8 @@ test('[auctionHouseModule] create new Auctioneer Auction House', async (t: Test)
 });
 
 test('[auctionHouseModule] create new Auctioneer Auction House with separate authority', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
   const auctioneerAuthority = Keypair.generate();
   const authority = await createWallet(mx);
@@ -203,8 +203,8 @@ test('[auctionHouseModule] create new Auctioneer Auction House with separate aut
 });
 
 test('[auctionHouseModule] it throws when creating Auctioneer Auction House with a PublicKey authority provided', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
 
   const auctioneerAuthority = Keypair.generate();
   const authority = await createWallet(mx);

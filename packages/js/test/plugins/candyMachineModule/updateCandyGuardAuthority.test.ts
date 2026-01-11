@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import { killStuckProcess, metaplex } from '../../helpers';
 import { createCandyGuard } from './helpers';

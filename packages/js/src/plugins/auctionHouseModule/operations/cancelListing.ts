@@ -3,8 +3,8 @@ import {
   createAuctioneerCancelInstruction,
   createCancelInstruction,
   createCancelListingReceiptInstruction,
-} from '@metaplex-foundation/mpl-auction-house';
-import { SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AUCTIONEER_PRICE } from '../constants';
 import { AuctioneerAuthorityRequiredError } from '../errors';
@@ -19,7 +19,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -106,7 +106,7 @@ export const cancelListingOperationHandler: OperationHandler<CancelListingOperat
   {
     handle: async (
       operation: CancelListingOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) =>
       cancelListingBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -150,7 +150,7 @@ export type CancelListingBuilderContext = Omit<CancelListingOutput, 'response'>;
  * @category Constructors
  */
 export const cancelListingBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CancelListingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CancelListingBuilderContext> => {

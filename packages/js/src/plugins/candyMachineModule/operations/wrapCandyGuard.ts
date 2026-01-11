@@ -1,6 +1,6 @@
-import { createWrapInstruction } from '@metaplex-foundation/mpl-candy-guard';
+import { createWrapInstruction } from '@trezoaplex-foundation/tpl-candy-guard';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -91,7 +91,7 @@ export const wrapCandyGuardOperationHandler: OperationHandler<WrapCandyGuardOper
   {
     async handle(
       operation: WrapCandyGuardOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<WrapCandyGuardOutput> {
       return wrapCandyGuardBuilder(
@@ -138,7 +138,7 @@ export type WrapCandyGuardBuilderParams = Omit<
  * @category Constructors
  */
 export const wrapCandyGuardBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: WrapCandyGuardBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

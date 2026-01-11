@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { toMintAccount, toTokenAccount } from '../accounts';
 import { TokenAndMintDoNotMatchError } from '../errors';
 import { toMint } from '../models/Mint';
@@ -9,7 +9,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -78,7 +78,7 @@ export const findTokenWithMintByMintOperationHandler: OperationHandler<FindToken
   {
     handle: async (
       operation: FindTokenWithMintByMintOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TokenWithMint> => {
       const { commitment, programs } = scope;

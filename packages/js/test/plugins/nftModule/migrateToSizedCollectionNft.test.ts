@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -12,7 +12,7 @@ import { Nft, toBigNumber } from '@/index';
 killStuckProcess();
 
 test('[nftModule] it can migrate from a legacy collection to a sized collection', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing legacy collection.
@@ -42,7 +42,7 @@ test('[nftModule] it can migrate from a legacy collection to a sized collection'
 });
 
 test('[nftModule] it can migrate from a legacy collection to a sized collection using a delegated authority', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing legacy collection.

@@ -3,11 +3,11 @@ import {
   GetProgramAccountsConfig,
   GetProgramAccountsFilter,
   PublicKey,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import base58 from 'bs58';
 import BN from 'bn.js';
 import { GmaBuilder, GmaBuilderOptions } from './GmaBuilder';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { UnparsedAccount } from '@/types';
 
 export type GpaSortCallback = (
@@ -17,7 +17,7 @@ export type GpaSortCallback = (
 
 export class GpaBuilder {
   /** The connection instance to use when fetching accounts. */
-  protected readonly metaplex: Metaplex;
+  protected readonly metaplex: Trezoaplex;
 
   /** The public key of the program we want to retrieve accounts from. */
   protected readonly programId: PublicKey;
@@ -28,7 +28,7 @@ export class GpaBuilder {
   /** When provided, reorder accounts using this callback. */
   protected sortCallback?: GpaSortCallback;
 
-  constructor(metaplex: Metaplex, programId: PublicKey) {
+  constructor(metaplex: Trezoaplex, programId: PublicKey) {
     this.metaplex = metaplex;
     this.programId = programId;
   }
@@ -104,7 +104,7 @@ export class GpaBuilder {
   }
 
   async getDataAsPublicKeys(): Promise<PublicKey[]> {
-    // TODO(loris): Throw a custom Metaplex error if the data is not a public key.
+    // TODO(loris): Throw a custom Trezoaplex error if the data is not a public key.
     return this.getAndMap((account) => new PublicKey(account.data));
   }
 
@@ -112,7 +112,7 @@ export class GpaBuilder {
     callback?: (account: UnparsedAccount) => PublicKey,
     options?: GmaBuilderOptions
   ): Promise<GmaBuilder> {
-    // TODO(loris): Throw a custom Metaplex error if the data is not a public key.
+    // TODO(loris): Throw a custom Trezoaplex error if the data is not a public key.
     const cb = callback ?? ((account) => new PublicKey(account.data));
 
     return new GmaBuilder(this.metaplex, await this.getAndMap(cb), options);

@@ -1,9 +1,9 @@
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { CreateAuctionHouseInput } from '@/plugins';
 import { sol, Signer, OperationOptions } from '@/types';
 
 export const createAuctionHouse = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   auctioneerAuthority?: Signer | null,
   input: Partial<CreateAuctionHouseInput> = {},
   options: OperationOptions = {}

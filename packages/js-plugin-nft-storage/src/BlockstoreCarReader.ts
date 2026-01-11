@@ -2,7 +2,7 @@ import type { Blockstore } from 'ipfs-car/blockstore';
 import type { CID } from 'multiformats';
 
 /**
- * An implementation of the CAR reader interface that is backed by a blockstore.
+ * An itplementation of the CAR reader interface that is backed by a blockstore.
  * @see https://github.com/nftstorage/nft.storage/blob/0fc7e4e73867c437eac54f75f58a808dd4581c47/packages/client/src/bs-car-reader.js
  */
 export class BlockstoreCarReader {

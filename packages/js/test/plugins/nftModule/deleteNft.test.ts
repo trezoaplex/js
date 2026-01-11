@@ -1,11 +1,11 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
   assertThrows,
   createCollectionNft,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 import { assertRefreshedCollectionHasSize } from './helpers';
 
@@ -13,7 +13,7 @@ killStuckProcess();
 
 test('[nftModule] the owner of an NFT can delete it', async (t: Test) => {
   // Given an existing NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const nft = await createNft(mx, { tokenOwner: owner.publicKey });
 
@@ -29,7 +29,7 @@ test('[nftModule] the owner of an NFT can delete it', async (t: Test) => {
       nft.metadataAddress,
       nft.edition.address,
     ]);
-  t.true(accounts[0].exists, 'mint account still exists because of SPL Token');
+  t.true(accounts[0].exists, 'mint account still exists because of TPL Token');
   t.false(accounts[1].exists, 'token account no longer exists');
   t.false(accounts[2].exists, 'metadata account no longer exists');
   t.false(accounts[3].exists, 'edition account no longer exists');
@@ -37,7 +37,7 @@ test('[nftModule] the owner of an NFT can delete it', async (t: Test) => {
 
 test('[nftModule] it decreases the collection size when deleting the NFT', async (t: Test) => {
   // Given an existing NFT part of a sized collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const collectionNft = await createCollectionNft(mx);
   const nft = await createNft(mx, {
@@ -66,7 +66,7 @@ test('[nftModule] it decreases the collection size when deleting the NFT', async
       nft.metadataAddress,
       nft.edition.address,
     ]);
-  t.true(accounts[0].exists, 'mint account still exists because of SPL Token');
+  t.true(accounts[0].exists, 'mint account still exists because of TPL Token');
   t.false(accounts[1].exists, 'token account no longer exists');
   t.false(accounts[2].exists, 'metadata account no longer exists');
   t.false(accounts[3].exists, 'edition account no longer exists');
@@ -74,7 +74,7 @@ test('[nftModule] it decreases the collection size when deleting the NFT', async
 
 test('[nftModule] the update authority of an NFT cannot delete it', async (t: Test) => {
   // Given an existing NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const updateAuthority = Keypair.generate();
   const nft = await createNft(mx, {

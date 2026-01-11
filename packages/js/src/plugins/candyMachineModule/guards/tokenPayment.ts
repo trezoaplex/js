@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 import {
   TokenPayment,
   tokenPaymentBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   createSerializerFromBeet,

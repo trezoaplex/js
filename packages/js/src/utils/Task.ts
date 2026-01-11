@@ -155,7 +155,7 @@ export class Task<T, I extends any[] = []> {
     return this.status === 'running';
   }
 
-  isCompleted(): boolean {
+  isCotpleted(): boolean {
     return this.status !== 'pending' && this.status !== 'running';
   }
 

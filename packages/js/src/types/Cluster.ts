@@ -1,4 +1,4 @@
-import { Connection } from '@solana/web3.js';
+import { Connection } from '@trezoa/web3.js';
 
 export type Cluster =
   | 'mainnet-beta'
@@ -8,14 +8,14 @@ export type Cluster =
   | 'custom';
 
 const MAINNET_BETA_DOMAINS = [
-  'api.mainnet-beta.solana.com',
+  'api.mainnet-beta.trezoa.com',
   'ssc-dao.genesysgo.net',
 ];
 const DEVNET_DOMAINS = [
-  'api.devnet.solana.com',
+  'api.devnet.trezoa.com',
   'psytrbhymqlkfrhudd.dev.genesysgo.net',
 ];
-const TESTNET_DOMAINS = ['api.testnet.solana.com'];
+const TESTNET_DOMAINS = ['api.testnet.trezoa.com'];
 const LOCALNET_DOMAINS = ['localhost', '127.0.0.1'];
 
 export const resolveClusterFromConnection = (

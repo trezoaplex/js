@@ -2,8 +2,8 @@ import {
   createAuctioneerSellInstruction,
   createPrintListingReceiptInstruction,
   createSellInstruction,
-} from '@metaplex-foundation/mpl-auction-house';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import type { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AUCTIONEER_PRICE } from '../constants';
 import {
@@ -29,7 +29,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -198,7 +198,7 @@ export const createListingOperationHandler: OperationHandler<CreateListingOperat
   {
     async handle(
       operation: CreateListingOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateListingOutput> {
       const { auctionHouse } = operation.input;
@@ -285,7 +285,7 @@ export type CreateListingBuilderContext = Omit<
  * @category Constructors
  */
 export const createListingBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateListingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateListingBuilderContext> => {
@@ -401,7 +401,7 @@ export const createListingBuilder = (
   const signer = isSigner(seller) ? seller : (authority as Signer);
   const sellSigners = [signer, auctioneerAuthority].filter(isSigner);
 
-  // Update the account to be a signer since it's not covered properly by MPL due to its dynamic nature.
+  // Update the account to be a signer since it's not covered properly by TPL due to its dynamic nature.
   const signerKeyIndex = sellInstruction.keys.findIndex((key) =>
     key.pubkey.equals(signer.publicKey)
   );

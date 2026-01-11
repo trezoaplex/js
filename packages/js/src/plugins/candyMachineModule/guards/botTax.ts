@@ -1,4 +1,4 @@
-import { BotTax, botTaxBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { BotTax, botTaxBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   createSerializerFromBeet,
@@ -15,7 +15,7 @@ import {
  * will trigger whenever a minting wallet attempts to mint
  * an NFT such that other guards would have rejected the mint.
  *
- * For example, if you have a startDate guard and a botTax guard,
+ * For exatple, if you have a startDate guard and a botTax guard,
  * anyone trying to mint before the defined start date will be
  * charged the bot tax instead of receiving a specific startDate error.
  *
@@ -24,7 +24,7 @@ import {
  * Machine if you wish to enable this guard.
  */
 export type BotTaxGuardSettings = {
-  /** The amount in SOL to charge for an invalid transaction. */
+  /** The amount in TRZ to charge for an invalid transaction. */
   lamports: SolAmount;
 
   /**

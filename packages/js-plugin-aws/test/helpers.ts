@@ -1,18 +1,18 @@
-import { Commitment, Connection, Keypair } from '@solana/web3.js';
-import { Amman, LOCALHOST } from '@metaplex-foundation/amman-client';
+import { Commitment, Connection, Keypair } from '@trezoa/web3.js';
+import { Amman, LOCALHOST } from '@trezoaplex-foundation/amman-client';
 import test from 'tape';
 import {
-  Metaplex,
+  Trezoaplex,
   guestIdentity,
   keypairIdentity,
   mockStorage,
   KeypairSigner,
   logDebug,
-} from '@metaplex-foundation/js';
+} from '@trezoaplex-foundation/js';
 
 export const amman = Amman.instance({ log: logDebug });
 
-export type MetaplexTestOptions = {
+export type TrezoaplexTestOptions = {
   rpcEndpoint?: string;
 
   /** The level of commitment desired when querying the blockchain. */
@@ -20,15 +20,15 @@ export type MetaplexTestOptions = {
   solsToAirdrop?: number;
 };
 
-export const metaplexGuest = (options: MetaplexTestOptions = {}) => {
+export const metaplexGuest = (options: TrezoaplexTestOptions = {}) => {
   const connection = new Connection(options.rpcEndpoint ?? LOCALHOST, {
     commitment: options.commitment ?? 'confirmed',
   });
 
-  return Metaplex.make(connection).use(guestIdentity()).use(mockStorage());
+  return Trezoaplex.make(connection).use(guestIdentity()).use(mockStorage());
 };
 
-export const metaplex = async (options: MetaplexTestOptions = {}) => {
+export const metaplex = async (options: TrezoaplexTestOptions = {}) => {
   const mx = metaplexGuest(options);
   const wallet = await createWallet(mx, options.solsToAirdrop);
 
@@ -36,7 +36,7 @@ export const metaplex = async (options: MetaplexTestOptions = {}) => {
 };
 
 export const createWallet = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   solsToAirdrop = 100
 ): Promise<KeypairSigner> => {
   const wallet = Keypair.generate();

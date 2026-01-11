@@ -1,9 +1,9 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   CandyMachineData,
   EndSettingType,
   WhitelistMintMode,
-} from '@metaplex-foundation/mpl-candy-machine';
+} from '@trezoaplex-foundation/tpl-candy-machine';
 import {
   countCandyMachineV2Items,
   getCandyMachineV2UuidFromAddress,
@@ -20,7 +20,7 @@ import {
   BigNumber,
   DateTime,
   lamports,
-  SOL,
+  TRZ,
   toBigNumber,
   toDateTime,
   toOptionDateTime,
@@ -59,15 +59,15 @@ export type CandyMachineV2 = {
 
   /**
    * The address of the wallet receiving the payments for minting NFTs.
-   * If the Candy Machine accepts payments in SOL, this is the SOL treasury account.
+   * If the Candy Machine accepts payments in TRZ, this is the TRZ treasury account.
    * Otherwise, this is the token account associated with the treasury Mint.
    */
   readonly walletAddress: PublicKey;
 
   /**
-   * The address of the Mint account of the SPL Token that should be used
+   * The address of the Mint account of the TPL Token that should be used
    * to accept payments for minting NFTs. When `null`, it means the
-   * Candy Machine account accepts payments in SOL.
+   * Candy Machine account accepts payments in TRZ.
    */
   readonly tokenMintAddress: Option<PublicKey>;
 
@@ -90,7 +90,7 @@ export type CandyMachineV2 = {
    * The price of minting an NFT.
    *
    * If the Candy Machine uses no treasury mint (i.e. the `tokenMintAddress`
-   * is `null`), this amount will be in SOL. Otherwise, its currency will
+   * is `null`), this amount will be in TRZ. Otherwise, its currency will
    * match the currency of the treasury mint.
    */
   readonly price: Amount;
@@ -286,14 +286,14 @@ export type CandyMachineV2EndSettingsDate = {
  * - First, it allows the creation of larger drops (20k+), since
  *   the JSON metadata URIs are not stored on-chain for each item.
  * - In turn, this also allows the creation of hide-and-reveal drops,
- *   where users discover which items they minted after the mint is complete.
+ *   where users discover which items they minted after the mint is cotplete.
  *
  * Once hidden settings are enabled, every minted NFT will have the same URI and the
  * name will be created by appending the mint number (e.g., “#45”) to the specified
  * name. The hash is expected to be a 32 character string corresponding to
  * the hash of a cache file that has the mapping between a mint number and the
  * actual metadata URI. This allows the order of the mint to be verified by
- * others after the mint is complete.
+ * others after the mint is cotplete.
  *
  * Since the metadata URIs are not on-chain, it is possible to create very large
  * drops. The only caveat is that there is a need for an off-chain process to
@@ -317,17 +317,17 @@ export type CandyMachineV2HiddenSettings = {
   /**
    * A 32-character hash. In most cases this is the hash of the
    * cache file with the mapping between mint numbers and metadata URIs
-   * so that the order can be verified when the mint is complete.
+   * so that the order can be verified when the mint is cotplete.
    */
   readonly hash: number[];
 };
 
 /**
  * Whitelist settings provide a variety of different use cases and revolve
- * around the idea of using custom SPL tokens to offer special rights to token
- * holders. How these SPL tokens are distributed is up to you.
+ * around the idea of using custom TPL tokens to offer special rights to token
+ * holders. How these TPL tokens are distributed is up to you.
  *
- * For example, you can offer a discount to token holders, you can allow token
+ * For exatple, you can offer a discount to token holders, you can allow token
  * holders to mint NFTs before everyone else, or a combination of both.
  *
  * @group Models
@@ -357,7 +357,7 @@ export type CandyMachineV2WhitelistMintSettings = {
 /**
  * Gatekeeper settings allow us to protect ourselves against malicious actors such as bots.
  * Whilst the Candy Machine program itself has some protection mechanisms against bots,
- * you may want to add extra protection to ensure only humand can mint from your project.
+ * you may want to add extra protection to ensure only humand can mint from your trezoa.
  *
  * To enable gatekeeper settings, you must provide the address of a Gatekeeper Network
  * which usually encapsulates multiple gatekeeper providers and is responsible for
@@ -429,7 +429,7 @@ export const toCandyMachineV2 = (
         : null,
     uuid: account.data.data.uuid,
 
-    price: amount(account.data.data.price, mint ? mint.currency : SOL),
+    price: amount(account.data.data.price, mint ? mint.currency : TRZ),
     symbol: removeEmptyChars(account.data.data.symbol),
     sellerFeeBasisPoints: account.data.data.sellerFeeBasisPoints,
     isMutable: account.data.data.isMutable,
@@ -486,17 +486,17 @@ export const toCandyMachineV2 = (
 export type CandyMachineV2Configs = {
   /**
    * The address of the wallet receiving the payments for minting NFTs.
-   * If the Candy Machine accepts payments in SOL, this is the SOL treasury account.
+   * If the Candy Machine accepts payments in TRZ, this is the TRZ treasury account.
    * Otherwise, this is the token account associated with the treasury Mint.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   wallet: PublicKey;
 
   /**
-   * The address of the Mint account of the SPL Token that should be used
+   * The address of the Mint account of the TPL Token that should be used
    * to accept payments for minting NFTs. When `null`, it means the
-   * Candy Machine account accepts payments in SOL.
+   * Candy Machine account accepts payments in TRZ.
    */
   tokenMint: Option<PublicKey>;
 
@@ -504,12 +504,12 @@ export type CandyMachineV2Configs = {
    * The price of minting an NFT.
    *
    * If the Candy Machine uses no treasury mint (i.e. the `tokenMintAddress`
-   * is `null`), this amount will be in SOL. Otherwise, its currency will
+   * is `null`), this amount will be in TRZ. Otherwise, its currency will
    * match the currency of the treasury mint.
    *
-   * @example
+   * @exatple
    * ```ts
-   * { price: sol(1.5) } // For 1.5 SOL.
+   * { price: trz(1.5) } // For 1.5 TRZ.
    * { price: token(320, 2, MYTOKEN) } // For 3.2 MYTOKEN which is a 2-decimal token.
    * ```
    */
@@ -518,7 +518,7 @@ export type CandyMachineV2Configs = {
   /**
    * The royalties that should be set on minted NFTs in basis points
    *
-   * @example
+   * @exatple
    * ```ts
    * { sellerFeeBasisPoints: 250 } // For 2.5% royalties.
    * ```
@@ -528,7 +528,7 @@ export type CandyMachineV2Configs = {
   /**
    * The total number of items availble in the Candy Machine, minted or not.
    *
-   * @example
+   * @exatple
    * ```ts
    * { itemsAvailable: toBigNumber(1000) } // For 1000 items.
    * ```
@@ -626,7 +626,7 @@ export type CandyMachineV2Configs = {
    * @defaultValue
    * ```ts
    * [{
-   *   address: metaplex.identity().publicKey,
+   *   address: trezoaplex.identity().publicKey,
    *   share: 100,
    *   verified: false,
    * }]

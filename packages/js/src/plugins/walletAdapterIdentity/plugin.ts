@@ -2,13 +2,13 @@ import {
   WalletAdapterIdentityDriver,
   WalletAdapter,
 } from './WalletAdapterIdentityDriver';
-import { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 export const walletAdapterIdentity = (
   walletAdapter: WalletAdapter
-): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     metaplex
       .identity()
       .setDriver(new WalletAdapterIdentityDriver(walletAdapter));

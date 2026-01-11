@@ -1,6 +1,6 @@
 import { assertNftOrSftWithToken } from '../../nftModule';
 import { LazyListing, Listing } from '../models/Listing';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   amount,
   Operation,
@@ -63,7 +63,7 @@ export const loadListingOperationHandler: OperationHandler<LoadListingOperation>
   {
     handle: async (
       operation: LoadListingOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { lazyListing, loadJsonMetadata = true } = operation.input;

@@ -1,5 +1,5 @@
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
-import type { PublicKey } from '@solana/web3.js';
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
+import type { PublicKey } from '@trezoa/web3.js';
 import { AuctioneerAccount, AuctionHouseAccount } from '../accounts';
 import { Mint } from '../../tokenModule';
 import { Pda } from '@/types';
@@ -52,14 +52,14 @@ export type AuctionHouse = Readonly<
     canChangeSalePrice: boolean;
 
     /**
-     * If this is true, then it means that Auction House accepts SOL as the purchase currency.
-     * In other case, different SPL token is set as the purchase currency.
+     * If this is true, then it means that Auction House accepts TRZ as the purchase currency.
+     * In other case, different TPL token is set as the purchase currency.
      */
     isNative: boolean;
 
     /**
      * The list of scopes available to the user in the Auction House.
-     * For example Bid, List, Execute Sale.
+     * For exatple Bid, List, Execute Sale.
      */
     scopes: AuthorityScope[];
   } & (

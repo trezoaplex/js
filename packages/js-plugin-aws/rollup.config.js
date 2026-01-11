@@ -4,7 +4,7 @@ import pkg from './package.json';
 export default createConfigs({
   pkg,
   dependenciesToExcludeInBundle: [
-    '@metaplex-foundation/js',
+    '@trezoaplex-foundation/js',
     '@aws-sdk/client-s3',
   ],
   builds: [

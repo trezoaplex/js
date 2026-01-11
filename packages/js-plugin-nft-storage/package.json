@@ -1,5 +1,5 @@
 {
-  "name": "@metaplex-foundation/js-plugin-nft-storage",
+  "name": "@trezoaplex-foundation/js-plugin-nft-storage",
   "version": "0.20.0",
   "sideEffects": false,
   "module": "dist/esm/index.mjs",
@@ -21,17 +21,17 @@
     "access": "public"
   },
   "license": "MIT",
-  "description": "Metaplex JavaScript SDK",
+  "description": "Trezoaplex JavaScript SDK",
   "keywords": [
     "nft",
     "metaplex",
-    "solana",
+    "trezoa",
     "blockchain",
     "plugin",
     "nft.storage"
   ],
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
-  "homepage": "https://metaplex.com",
+  "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
+  "homepage": "https://trezoaplex.com",
   "repository": {
     "url": "https://github.com/metaplex-foundation/js.git"
   },
@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@ipld/dag-pb": "^2.1.17",
-    "@metaplex-foundation/js": "workspace:*",
+    "@trezoaplex-foundation/js": "workspace:*",
     "@nftstorage/metaplex-auth": "^1.2.0",
     "ipfs-car": "^0.7.0",
     "ipfs-unixfs": "^6.0.9",

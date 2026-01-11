@@ -1,7 +1,7 @@
 import {
   CandyMachine,
   CollectionPDA,
-} from '@metaplex-foundation/mpl-candy-machine';
+} from '@trezoaplex-foundation/tpl-candy-machine';
 import {
   Account,
   getAccountParsingAndAssertingFunction,

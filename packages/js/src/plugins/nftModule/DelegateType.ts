@@ -2,7 +2,7 @@ import {
   DelegateArgs,
   TokenDelegateRole,
   MetadataDelegateRole,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import { DelegateRoleRequiredDataError } from './errors';
 import { UnreachableCaseError } from '@/errors';
 

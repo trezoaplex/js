@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
-import { PublicKey } from '@solana/web3.js';
-import { PROGRAM_ID } from '@metaplex-foundation/mpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
+import { PROGRAM_ID } from '@trezoaplex-foundation/tpl-token-metadata';
 import { BigNumber, Pda, toBigNumber } from '@/types';
 
 /**

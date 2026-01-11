@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test from 'tape';
 import {
@@ -21,7 +21,7 @@ import {
 killStuckProcess();
 
 test('[candyMachineModule] it can update one guard', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing Candy Guard with one guard.
@@ -57,7 +57,7 @@ test('[candyMachineModule] it can update one guard', async (t) => {
 });
 
 test('[candyMachineModule] it overrides all previous guards', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing Candy Guard with a few enabled guards.
@@ -103,7 +103,7 @@ test('[candyMachineModule] it overrides all previous guards', async (t) => {
 });
 
 test('[candyMachineModule] it can update groups', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing Candy Guard with one group.
@@ -155,7 +155,7 @@ test('[candyMachineModule] it can update groups', async (t) => {
 });
 
 test('[candyMachineModule] it overrides all previous groups', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing Candy Guard with three groups.
@@ -258,7 +258,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
 });
 
 test('[candyMachineModule] it can remove all guards and groups', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing Candy Guard with three groups and some default guards.

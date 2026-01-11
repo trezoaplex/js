@@ -13,17 +13,17 @@ import {
   SignatureResult,
   Transaction,
   TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   FailedToConfirmTransactionError,
   FailedToConfirmTransactionWithResponseError,
   FailedToSendTransactionError,
-  MetaplexError,
+  TrezoaplexError,
   ParsedProgramError,
   RpcError,
   UnknownProgramError,
 } from '@/errors';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   assertSol,
   getSignerHistogram,
@@ -60,7 +60,7 @@ export type SendAndConfirmTransactionResponse = {
 export class RpcClient {
   protected defaultFeePayer?: Signer;
 
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   protected async prepareTransaction(
     transaction: Transaction | TransactionBuilder,
@@ -281,7 +281,7 @@ export class RpcClient {
     return this.metaplex.connection.getLatestBlockhash(commitmentOrConfig);
   }
 
-  getSolanaExporerUrl(signature: string): string {
+  getTrezoaExporerUrl(signature: string): string {
     let clusterParam = '';
     switch (this.metaplex.cluster) {
       case 'devnet':
@@ -297,7 +297,7 @@ export class RpcClient {
         break;
     }
 
-    return `https://explorer.solana.com/tx/${signature}${clusterParam}`;
+    return `https://explorer.trezoa.com/tx/${signature}${clusterParam}`;
   }
 
   setDefaultFeePayer(payer: Signer) {
@@ -328,7 +328,7 @@ export class RpcClient {
     };
   }
 
-  async getAsset(assetId: PublicKey): Promise<ReadApiAsset | MetaplexError> {
+  async getAsset(assetId: PublicKey): Promise<ReadApiAsset | TrezoaplexError> {
     if (this.metaplex.connection instanceof ReadApiConnection) {
       return await this.metaplex.connection.getAsset(assetId);
     }
@@ -340,7 +340,7 @@ export class RpcClient {
 
   async getAssetProof(
     assetId: PublicKey
-  ): Promise<GetAssetProofRpcResponse | MetaplexError> {
+  ): Promise<GetAssetProofRpcResponse | TrezoaplexError> {
     if (this.metaplex.connection instanceof ReadApiConnection) {
       return await this.metaplex.connection.getAssetProof(assetId);
     }
@@ -358,7 +358,7 @@ export class RpcClient {
     sortBy,
     before,
     after,
-  }: GetAssetsByGroupRpcInput): Promise<ReadApiAssetList | MetaplexError> {
+  }: GetAssetsByGroupRpcInput): Promise<ReadApiAssetList | TrezoaplexError> {
     if (this.metaplex.connection instanceof ReadApiConnection) {
       return await this.metaplex.connection.getAssetsByGroup({
         groupKey,
@@ -383,7 +383,7 @@ export class RpcClient {
     sortBy,
     before,
     after,
-  }: GetAssetsByOwnerRpcInput): Promise<ReadApiAssetList | MetaplexError> {
+  }: GetAssetsByOwnerRpcInput): Promise<ReadApiAssetList | TrezoaplexError> {
     if (this.metaplex.connection instanceof ReadApiConnection) {
       return await this.metaplex.connection.getAssetsByOwner({
         ownerAddress,
@@ -403,7 +403,7 @@ export class RpcClient {
   protected parseProgramError(
     error: unknown,
     transaction: Transaction
-  ): MetaplexError {
+  ): TrezoaplexError {
     // Ensure the error as logs.
     if (!isErrorWithLogs(error)) {
       return new FailedToSendTransactionError(error as Error);

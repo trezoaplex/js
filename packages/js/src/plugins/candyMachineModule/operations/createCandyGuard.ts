@@ -1,5 +1,5 @@
-import { createInitializeInstruction } from '@metaplex-foundation/mpl-candy-guard';
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { createInitializeInstruction } from '@trezoaplex-foundation/tpl-candy-guard';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import { CandyGuard } from '../models/CandyGuard';
@@ -12,7 +12,7 @@ import {
   Pda,
   Signer,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -131,7 +131,7 @@ export const createCandyGuardOperationHandler: OperationHandler<CreateCandyGuard
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: CreateCandyGuardOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateCandyGuardOutput<T>> {
       const builder = createCandyGuardBuilder<T>(
@@ -204,7 +204,7 @@ export type CreateCandyGuardBuilderContext = Omit<
 export const createCandyGuardBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateCandyGuardBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateCandyGuardBuilderContext> => {

@@ -17,12 +17,12 @@ import {
   updateCandyMachineV2Operation,
   updateCandyMachineV2OperationHandler,
 } from './operations';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const candyMachineV2Module = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const candyMachineV2Module = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const op = metaplex.operations();
     op.register(
       createCandyMachineV2Operation,
@@ -63,8 +63,8 @@ export const candyMachineV2Module = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     candyMachinesV2(): CandyMachinesV2Client;
   }
 }

@@ -1,8 +1,8 @@
-import { Commitment, Connection, Keypair } from '@solana/web3.js';
-import { LOCALHOST } from '@metaplex-foundation/amman-client';
+import { Commitment, Connection, Keypair } from '@trezoa/web3.js';
+import { LOCALHOST } from '@trezoaplex-foundation/amman-client';
 import { amman } from './amman';
 import {
-  Metaplex,
+  Trezoaplex,
   guestIdentity,
   keypairIdentity,
   mockStorage,
@@ -13,7 +13,7 @@ import {
   NftWithToken,
 } from '@/index';
 
-export type MetaplexTestOptions = {
+export type TrezoaplexTestOptions = {
   rpcEndpoint?: string;
 
   /** The level of commitment desired when querying the blockchain. */
@@ -21,15 +21,15 @@ export type MetaplexTestOptions = {
   solsToAirdrop?: number;
 };
 
-export const metaplexGuest = (options: MetaplexTestOptions = {}) => {
+export const metaplexGuest = (options: TrezoaplexTestOptions = {}) => {
   const connection = new Connection(options.rpcEndpoint ?? LOCALHOST, {
     commitment: options.commitment ?? 'confirmed',
   });
 
-  return Metaplex.make(connection).use(guestIdentity()).use(mockStorage());
+  return Trezoaplex.make(connection).use(guestIdentity()).use(mockStorage());
 };
 
-export const metaplex = async (options: MetaplexTestOptions = {}) => {
+export const metaplex = async (options: TrezoaplexTestOptions = {}) => {
   const mx = metaplexGuest(options);
   const wallet = await createWallet(mx, options.solsToAirdrop);
 
@@ -37,7 +37,7 @@ export const metaplex = async (options: MetaplexTestOptions = {}) => {
 };
 
 export const createWallet = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   solsToAirdrop = 100
 ): Promise<KeypairSigner> => {
   const wallet = Keypair.generate();
@@ -47,7 +47,7 @@ export const createWallet = async (
 };
 
 export const createNft = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   input: Partial<CreateNftInput & { json: UploadMetadataInput }> = {}
 ) => {
   const { uri } = await mx.nfts().uploadMetadata(input.json ?? {});
@@ -62,12 +62,12 @@ export const createNft = async (
 };
 
 export const createCollectionNft = (
-  mx: Metaplex,
+  mx: Trezoaplex,
   input: Partial<CreateNftInput & { json: UploadMetadataInput }> = {}
 ) => createNft(mx, { ...input, isCollection: true });
 
 export const createSft = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   input: Partial<CreateSftInput & { json: UploadMetadataInput }> = {}
 ) => {
   const { uri } = await mx.nfts().uploadMetadata(input.json ?? {});

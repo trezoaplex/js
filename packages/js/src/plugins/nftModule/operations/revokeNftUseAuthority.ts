@@ -1,7 +1,7 @@
-import { createRevokeUseAuthorityInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { createRevokeUseAuthorityInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -87,7 +87,7 @@ export const revokeNftUseAuthorityOperationHandler: OperationHandler<RevokeNftUs
   {
     handle: async (
       operation: RevokeNftUseAuthorityOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<RevokeNftUseAuthorityOutput> => {
       return revokeNftUseAuthorityBuilder(
@@ -128,7 +128,7 @@ export type RevokeNftUseAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const revokeNftUseAuthorityBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: RevokeNftUseAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

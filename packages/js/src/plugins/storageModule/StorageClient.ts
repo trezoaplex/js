@@ -1,10 +1,10 @@
 import fetch, { RequestInit } from 'node-fetch';
 import {
-  getBytesFromMetaplexFiles,
-  MetaplexFile,
-  toMetaplexFile,
-  toMetaplexFileFromJson,
-} from './MetaplexFile';
+  getBytesFromTrezoaplexFiles,
+  TrezoaplexFile,
+  toTrezoaplexFile,
+  toTrezoaplexFileFromJson,
+} from './TrezoaplexFile';
 import { StorageDownloadOptions, StorageDriver } from './StorageDriver';
 import { Amount, HasDriver } from '@/types';
 import { DriverNotProvidedError, InvalidJsonStringError } from '@/errors';
@@ -12,7 +12,7 @@ import { DriverNotProvidedError, InvalidJsonStringError } from '@/errors';
 /**
  * @group Modules
  */
-export class StorageClient implements HasDriver<StorageDriver> {
+export class StorageClient itplements HasDriver<StorageDriver> {
   private _driver: StorageDriver | null = null;
 
   driver(): StorageDriver {
@@ -31,23 +31,23 @@ export class StorageClient implements HasDriver<StorageDriver> {
     return this.driver().getUploadPrice(bytes);
   }
 
-  getUploadPriceForFile(file: MetaplexFile): Promise<Amount> {
+  getUploadPriceForFile(file: TrezoaplexFile): Promise<Amount> {
     return this.getUploadPriceForFiles([file]);
   }
 
-  getUploadPriceForFiles(files: MetaplexFile[]): Promise<Amount> {
+  getUploadPriceForFiles(files: TrezoaplexFile[]): Promise<Amount> {
     const driver = this.driver();
 
     return driver.getUploadPriceForFiles
       ? driver.getUploadPriceForFiles(files)
-      : this.getUploadPriceForBytes(getBytesFromMetaplexFiles(...files));
+      : this.getUploadPriceForBytes(getBytesFromTrezoaplexFiles(...files));
   }
 
-  upload(file: MetaplexFile): Promise<string> {
+  upload(file: TrezoaplexFile): Promise<string> {
     return this.driver().upload(file);
   }
 
-  uploadAll(files: MetaplexFile[]): Promise<string[]> {
+  uploadAll(files: TrezoaplexFile[]): Promise<string[]> {
     const driver = this.driver();
 
     return driver.uploadAll
@@ -56,13 +56,13 @@ export class StorageClient implements HasDriver<StorageDriver> {
   }
 
   uploadJson<T extends object = object>(json: T): Promise<string> {
-    return this.upload(toMetaplexFileFromJson<T>(json));
+    return this.upload(toTrezoaplexFileFromJson<T>(json));
   }
 
   async download(
     uri: string,
     options?: StorageDownloadOptions
-  ): Promise<MetaplexFile> {
+  ): Promise<TrezoaplexFile> {
     const driver = this.driver();
 
     if (driver.download) {
@@ -72,7 +72,7 @@ export class StorageClient implements HasDriver<StorageDriver> {
     const response = await fetch(uri, options as RequestInit);
     const buffer = await response.arrayBuffer();
 
-    return toMetaplexFile(buffer, uri);
+    return toTrezoaplexFile(buffer, uri);
   }
 
   async downloadJson<T extends object = object>(

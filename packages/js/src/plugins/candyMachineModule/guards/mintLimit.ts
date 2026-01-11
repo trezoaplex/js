@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { mintLimitBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { mintLimitBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import { createSerializerFromBeet } from '@/types';
 

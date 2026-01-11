@@ -1,5 +1,5 @@
-import type { bignum } from '@metaplex-foundation/beet';
-import { PublicKey } from '@solana/web3.js';
+import type { bignum } from '@trezoaplex-foundation/beet';
+import { PublicKey } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import { Specification, Specifications } from 'spok';
 import { Test } from 'tape';

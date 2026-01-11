@@ -29,7 +29,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
+  "author": "Trezoaplex Maintainers <contact@metaplex.com>",
   "homepage": "https://metaplex.com",
   "repository": {
     "url": "https://github.com/metaplex-foundation/js.git"

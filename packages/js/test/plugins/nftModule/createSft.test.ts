@@ -1,8 +1,8 @@
 import {
   TokenStandard,
   UseMethod,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -13,19 +13,19 @@ import {
   spokSameBignum,
   spokSamePubkey,
 } from '../../helpers';
-import { Sft, SftWithToken, token, toMetaplexFile } from '@/index';
+import { Sft, SftWithToken, token, toTrezoaplexFile } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can create an SFT with minimum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And we uploaded some metadata containing an image.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
     name: 'JSON SFT name',
     description: 'JSON SFT description',
-    image: toMetaplexFile('some_image', 'some-image.jpg'),
+    image: toTrezoaplexFile('some_image', 'some-image.jpg'),
   });
 
   // When we create a new SFT with minimum configuration.
@@ -78,7 +78,7 @@ test('[nftModule] it can create an SFT with minimum configuration', async (t: Te
 });
 
 test('[nftModule] it can create an SFT with maximum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And a various keypairs for different access.
@@ -94,7 +94,7 @@ test('[nftModule] it can create an SFT with maximum configuration', async (t: Te
   // When we create a new SFT with maximum configuration.
   const { sft } = await mx.nfts().createSft(
     {
-      uri: 'https://example.com/some-json-uri',
+      uri: 'https://exatple.com/some-json-uri',
       name: 'On-chain SFT name',
       symbol: 'MYSFT',
       decimals: 2,
@@ -132,7 +132,7 @@ test('[nftModule] it can create an SFT with maximum configuration', async (t: Te
     $topic: 'SFT With Token',
     model: 'sft',
     tokenStandard: TokenStandard.FungibleAsset,
-    uri: 'https://example.com/some-json-uri',
+    uri: 'https://exatple.com/some-json-uri',
     name: 'On-chain SFT name',
     symbol: 'MYSFT',
     json: null,
@@ -184,7 +184,7 @@ test('[nftModule] it can create an SFT with maximum configuration', async (t: Te
 });
 
 test('[nftModule] it can create an SFT from an existing mint', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing mint.
@@ -222,7 +222,7 @@ test('[nftModule] it can create an SFT from an existing mint', async (t: Test) =
 });
 
 test('[nftModule] it can create an SFT with a new associated token', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new SFT with a token account.
@@ -254,7 +254,7 @@ test('[nftModule] it can create an SFT with a new associated token', async (t: T
 });
 
 test('[nftModule] it can create an SFT with a new non-associated token', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new SFT with a non-associated token account.
@@ -287,7 +287,7 @@ test('[nftModule] it can create an SFT with a new non-associated token', async (
 });
 
 test('[nftModule] it can create an SFT from an existing mint and mint to an existing token account', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And a token and a mint account.
@@ -329,7 +329,7 @@ test('[nftModule] it can create an SFT from an existing mint and mint to an exis
 });
 
 test('[nftModule] it can create an SFT with additional verified creators', async (t: Test) => {
-  // Given we have a Metaplex instance and 2 additional creators.
+  // Given we have a Trezoaplex instance and 2 additional creators.
   const mx = await metaplex();
   const creatorA = Keypair.generate();
   const creatorB = Keypair.generate();
@@ -380,7 +380,7 @@ test('[nftModule] it can create an SFT with additional verified creators', async
 });
 
 const minimalInput = () => ({
-  uri: 'https://example.com/some-json-uri',
+  uri: 'https://exatple.com/some-json-uri',
   name: 'My NFT',
   sellerFeeBasisPoints: 200,
 });

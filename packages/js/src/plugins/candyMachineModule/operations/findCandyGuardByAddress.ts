@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import { CandyGuard, toCandyGuard } from '../models';
 import {
@@ -7,7 +7,7 @@ import {
   OperationHandler,
   OperationScope,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -62,7 +62,7 @@ export const findCandyGuardByAddressOperationHandler: OperationHandler<FindCandy
   {
     handle: async <T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyGuardByAddressOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CandyGuard<T>> => {
       const { address } = operation.input;

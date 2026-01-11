@@ -1,9 +1,9 @@
 import {
   TokenStandard,
   UseMethod,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { AccountState } from '@solana/spl-token';
-import { Keypair } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { AccountState } from '@trezoa/tpl-token';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -20,19 +20,19 @@ import {
   assertCollectionHasSize,
   assertRefreshedCollectionHasSize,
 } from './helpers';
-import { Nft, NftWithToken, toBigNumber, token, toMetaplexFile } from '@/index';
+import { Nft, NftWithToken, toBigNumber, token, toTrezoaplexFile } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can create an NFT with minimum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And we uploaded some metadata containing an image.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
     name: 'JSON NFT name',
     description: 'JSON NFT description',
-    image: toMetaplexFile('some_image', 'some-image.jpg'),
+    image: toTrezoaplexFile('some_image', 'some-image.jpg'),
   });
 
   // When we create a new NFT with minimum configuration.
@@ -104,14 +104,14 @@ test('[nftModule] it can create an NFT with minimum configuration', async (t: Te
 });
 
 test('[nftModule] it can create an NFT with maximum configuration', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And we uploaded some metadata.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
     name: 'JSON NFT name',
     description: 'JSON NFT description',
-    image: toMetaplexFile('some_image', 'some-image.jpg'),
+    image: toTrezoaplexFile('some_image', 'some-image.jpg'),
   });
 
   // And a various keypairs for different access.
@@ -214,7 +214,7 @@ test('[nftModule] it can create an NFT with maximum configuration', async (t: Te
 });
 
 test('[nftModule] it can create an NFT from an existing mint', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing mint.
@@ -256,7 +256,7 @@ test('[nftModule] it can create an NFT from an existing mint', async (t: Test) =
 });
 
 test('[nftModule] it can make another signer wallet pay for the storage and transaction fees', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
   const initialIdentityBalance = await mx.connection.getBalance(
     mx.identity().publicKey
@@ -283,24 +283,24 @@ test('[nftModule] it can make another signer wallet pay for the storage and tran
 });
 
 test('[nftModule] it can create an NFT with an invalid URI', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create an NFT with an invalid URI.
   const { nft } = await mx
     .nfts()
-    .create({ ...minimalInput(), uri: 'https://example.com/some/invalid/uri' });
+    .create({ ...minimalInput(), uri: 'https://exatple.com/some/invalid/uri' });
 
   // Then the NFT was created successfully.
   t.equal(nft.model, 'nft');
-  t.equal(nft.uri, 'https://example.com/some/invalid/uri');
+  t.equal(nft.uri, 'https://exatple.com/some/invalid/uri');
 
   // But its JSON metadata is null.
   t.equal(nft.json, null);
 });
 
 test('[nftModule] it can create a collection NFT', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a collection NFT.
@@ -320,7 +320,7 @@ test('[nftModule] it can create a collection NFT', async (t: Test) => {
 });
 
 test('[nftModule] it can create an NFT with a parent Collection', async (t: Test) => {
-  // Given a Metaplex instance and a collection NFT
+  // Given a Trezoaplex instance and a collection NFT
   const mx = await metaplex();
   const collectionNft = await createCollectionNft(mx);
   assertCollectionHasSize(t, collectionNft, 0);
@@ -345,7 +345,7 @@ test('[nftModule] it can create an NFT with a parent Collection', async (t: Test
 });
 
 test('[nftModule] it can create an NFT with a verified parent Collection', async (t: Test) => {
-  // Given a Metaplex instance and a collection NFT with an explicit update authority.
+  // Given a Trezoaplex instance and a collection NFT with an explicit update authority.
   const mx = await metaplex();
   const collectionUpdateAuthority = Keypair.generate();
   const collectionNft = await createCollectionNft(mx, {
@@ -375,7 +375,7 @@ test('[nftModule] it can create an NFT with a verified parent Collection', async
 });
 
 test('[nftModule] it can create an NFT with a verified parent Collection using a delegated authority', async (t: Test) => {
-  // Given a Metaplex instance and a collection NFT.
+  // Given a Trezoaplex instance and a collection NFT.
   const mx = await metaplex();
   const collectionNft = await createCollectionNft(mx);
   assertCollectionHasSize(t, collectionNft, 0);
@@ -410,7 +410,7 @@ test('[nftModule] it can create an NFT with a verified parent Collection using a
 });
 
 test('[nftModule] it can create a programmable NFT', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new Programmable NFT.
@@ -458,7 +458,7 @@ test('[nftModule] it cannot create a programmable NFT from mint with supply grea
 });
 
 const minimalInput = () => ({
-  uri: 'https://example.com/some-json-uri',
+  uri: 'https://exatple.com/some-json-uri',
   name: 'My NFT',
   sellerFeeBasisPoints: 200,
 });

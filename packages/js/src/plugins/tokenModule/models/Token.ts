@@ -1,5 +1,5 @@
-import type { PublicKey } from '@solana/web3.js';
-import { AccountState } from '@solana/spl-token';
+import type { PublicKey } from '@trezoa/web3.js';
+import { AccountState } from '@trezoa/tpl-token';
 import { TokenAccount } from '../accounts';
 import { associatedTokenProgram } from '../program';
 import { Mint } from './Mint';

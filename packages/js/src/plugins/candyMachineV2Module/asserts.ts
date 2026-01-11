@@ -1,8 +1,8 @@
-import { Creator } from '@metaplex-foundation/mpl-token-metadata';
+import { Creator } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   ConfigLine,
   EndSettingType,
-} from '@metaplex-foundation/mpl-candy-machine';
+} from '@trezoaplex-foundation/tpl-candy-machine';
 import {
   MAX_CREATOR_LIMIT,
   MAX_NAME_LENGTH,

@@ -1,9 +1,9 @@
-import { SendTransactionError, TransactionError } from '@solana/web3.js';
-import { MetaplexError } from './MetaplexError';
+import { SendTransactionError, TransactionError } from '@trezoa/web3.js';
+import { TrezoaplexError } from './TrezoaplexError';
 import type { ConfirmTransactionResponse } from '@/plugins/rpcModule';
 
 /** @group Errors */
-export class RpcError extends MetaplexError {
+export class RpcError extends TrezoaplexError {
   readonly name: string = 'RpcError';
   constructor(message: string, cause?: Error) {
     super(message, 'rpc', undefined, cause);

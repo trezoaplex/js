@@ -1,5 +1,5 @@
-import { programGateBeet } from '@metaplex-foundation/mpl-candy-guard';
-import * as beet from '@metaplex-foundation/beet';
+import { programGateBeet } from '@trezoaplex-foundation/tpl-candy-guard';
+import * as beet from '@trezoaplex-foundation/beet';
 import { MaximumOfFiveAdditionalProgramsError } from '../errors';
 import { CandyGuardManifest } from './core';
 import { PublicKey } from '@/types';
@@ -24,8 +24,8 @@ export type ProgramGateGuardSettings = {
    * The mandatory programs are:
    * - Candy Machine
    * - System Program
-   * - SPL Token
-   * - SPL ASsociated Token Account
+   * - TPL Token
+   * - TPL ASsociated Token Account
    */
   additional: PublicKey[];
 };

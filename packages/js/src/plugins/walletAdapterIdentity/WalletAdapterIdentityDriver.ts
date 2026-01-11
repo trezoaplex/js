@@ -1,4 +1,4 @@
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 import { IdentityDriver } from '../identityModule';
 import {
   OperationNotSupportedByWalletAdapterError,
@@ -12,7 +12,7 @@ export type WalletAdapter = {
   signAllTransactions?: (transactions: Transaction[]) => Promise<Transaction[]>;
 };
 
-export class WalletAdapterIdentityDriver implements IdentityDriver {
+export class WalletAdapterIdentityDriver itplements IdentityDriver {
   public readonly walletAdapter: WalletAdapter;
 
   constructor(walletAdapter: WalletAdapter) {

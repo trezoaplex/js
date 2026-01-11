@@ -4,9 +4,9 @@ import {
   SignaturePubkeyPair,
   Transaction,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../plugins/rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import type { OperationOptions, Signer } from '@/types';
 
 export type InstructionWithSigners = {
@@ -191,7 +191,7 @@ export class TransactionBuilder<C extends object = object> {
   }
 
   async sendAndConfirm(
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     confirmOptions?: ConfirmOptions
   ): Promise<{ response: SendAndConfirmTransactionResponse } & C> {
     const response = await metaplex

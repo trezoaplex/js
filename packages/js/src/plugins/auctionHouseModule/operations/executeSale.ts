@@ -5,8 +5,8 @@ import {
   createExecuteSaleInstruction,
   createPrintPurchaseReceiptInstruction,
   ExecutePartialSaleInstructionArgs,
-} from '@metaplex-foundation/mpl-auction-house';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   AuctioneerAuthorityRequiredError,
@@ -33,7 +33,7 @@ import {
   SplTokenAmount,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -45,7 +45,7 @@ const Key = 'ExecuteSaleOperation' as const;
  * Executes a sale on a given bid and listing.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .executeSale({ auctionHouse, bid, listing };
  * ```
@@ -124,7 +124,7 @@ export type ExecuteSaleInput = {
   /**
    * The address of the bookkeeper wallet responsible for the receipt.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   bookkeeper?: Signer;
 
@@ -181,7 +181,7 @@ export type ExecuteSaleOutput = {
  * Executes a sale on a given bid and listing.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .executeSale({ auctionHouse, listing, bid });
@@ -194,20 +194,20 @@ export const executeSaleOperationHandler: OperationHandler<ExecuteSaleOperation>
   {
     async handle(
       operation: ExecuteSaleOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ExecuteSaleOutput> {
       const { auctionHouse } = operation.input;
 
       const output = await executeSaleBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
       scope.throwIfCanceled();
 
       if (output.receipt) {
-        const purchase = await metaplex
+        const purchase = await trezoaplex
           .auctionHouse()
           .findPurchaseByReceipt(
             { auctionHouse, receiptAddress: output.receipt },
@@ -232,7 +232,7 @@ export const executeSaleOperationHandler: OperationHandler<ExecuteSaleOperation>
       };
 
       return {
-        purchase: await metaplex
+        purchase: await trezoaplex
           .auctionHouse()
           .loadPurchase({ lazyPurchase }, scope),
         ...output,
@@ -269,11 +269,11 @@ export type ExecuteSaleBuilderContext = Omit<
  * @category Constructors
  */
 export const executeSaleBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: ExecuteSaleBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<ExecuteSaleBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { auctionHouse, listing, bid, auctioneerAuthority } = params;
   const { sellerAddress, asset } = listing;
   const { buyerAddress } = bid;
@@ -332,12 +332,12 @@ export const executeSaleBuilder = (
   // Accounts.
   const sellerPaymentReceiptAccount = isNative
     ? sellerAddress
-    : metaplex.tokens().pdas().associatedTokenAccount({
+    : trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: treasuryMint.address,
         owner: sellerAddress,
         programs,
       });
-  const buyerReceiptTokenAccount = metaplex
+  const buyerReceiptTokenAccount = trezoaplex
     .tokens()
     .pdas()
     .associatedTokenAccount({
@@ -345,12 +345,12 @@ export const executeSaleBuilder = (
       owner: buyerAddress,
       programs,
     });
-  const escrowPayment = metaplex.auctionHouse().pdas().buyerEscrow({
+  const escrowPayment = trezoaplex.auctionHouse().pdas().buyerEscrow({
     auctionHouse: auctionHouseAddress,
     buyer: buyerAddress,
     programs,
   });
-  const freeTradeState = metaplex
+  const freeTradeState = trezoaplex
     .auctionHouse()
     .pdas()
     .tradeState({
@@ -363,7 +363,7 @@ export const executeSaleBuilder = (
       tokenAccount: asset.token.address,
       programs,
     });
-  const programAsSigner = metaplex.auctionHouse().pdas().programAsSigner();
+  const programAsSigner = trezoaplex.auctionHouse().pdas().programAsSigner();
 
   const accounts = {
     buyer: buyerAddress,
@@ -409,7 +409,7 @@ export const executeSaleBuilder = (
     const auctioneerAccounts: AuctioneerExecuteSaleInstructionAccounts = {
       ...accounts,
       auctioneerAuthority: auctioneerAuthority.publicKey,
-      ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+      ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
         auctionHouse: auctionHouse.address,
         auctioneerAuthority: auctioneerAuthority.publicKey,
         programs,
@@ -430,10 +430,10 @@ export const executeSaleBuilder = (
       isSigner: false,
     });
 
-    // Provide ATA to receive SPL token royalty if is not native SOL sale.
+    // Provide ATA to receive TPL token royalty if is not native TRZ sale.
     if (!isNative) {
       executeSaleInstruction.keys.push({
-        pubkey: metaplex.tokens().pdas().associatedTokenAccount({
+        pubkey: trezoaplex.tokens().pdas().associatedTokenAccount({
           mint: treasuryMint.address,
           owner: address,
           programs,
@@ -451,8 +451,8 @@ export const executeSaleBuilder = (
   const shouldPrintReceipt =
     (params.printReceipt ?? true) &&
     Boolean(listing.receiptAddress && bid.receiptAddress && !isPartialSale);
-  const bookkeeper = params.bookkeeper ?? metaplex.identity();
-  const purchaseReceipt = metaplex.auctionHouse().pdas().purchaseReceipt({
+  const bookkeeper = params.bookkeeper ?? trezoaplex.identity();
+  const purchaseReceipt = trezoaplex.auctionHouse().pdas().purchaseReceipt({
     listingTradeState: listing.tradeStateAddress,
     bidTradeState: bid.tradeStateAddress,
     programs,

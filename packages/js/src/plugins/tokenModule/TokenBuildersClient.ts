@@ -20,7 +20,7 @@ import {
   thawTokensBuilder,
   ThawTokensBuilderParams,
 } from './operations';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { TransactionBuilderOptions } from '@/utils';
 
 /**
@@ -31,7 +31,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class TokenBuildersClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   // -----------------
   // Create

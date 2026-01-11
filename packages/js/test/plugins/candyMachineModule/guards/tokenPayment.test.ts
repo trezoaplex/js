@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -23,7 +23,7 @@ test('[candyMachineModule] tokenPayment guard: it transfers tokens from the paye
 
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       tokenPayment: {
         amount: token(5),
@@ -90,7 +90,7 @@ test('[candyMachineModule] tokenPayment guard: it fails if the payer does not ha
 
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       tokenPayment: {
         amount: token(5),
@@ -133,7 +133,7 @@ test('[candyMachineModule] tokenPayment guard with bot tax: it charges a bot tax
 
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

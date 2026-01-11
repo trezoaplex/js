@@ -1,4 +1,4 @@
-import * as beet from '@metaplex-foundation/beet';
+import * as beet from '@trezoaplex-foundation/beet';
 import { CandyMachineConfigLineSettings, CandyMachineItem } from '..';
 import { deserializeFeatureFlags } from '@/types';
 import { removeEmptyChars } from '@/utils';

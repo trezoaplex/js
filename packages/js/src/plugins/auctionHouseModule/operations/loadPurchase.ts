@@ -1,6 +1,6 @@
 import { assertNftOrSftWithToken } from '../../nftModule';
 import { LazyPurchase, Purchase } from '../models/Purchase';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   amount,
   Operation,
@@ -63,7 +63,7 @@ export const loadPurchaseOperationHandler: OperationHandler<LoadPurchaseOperatio
   {
     handle: async (
       operation: LoadPurchaseOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { lazyPurchase, loadJsonMetadata = true } = operation.input;

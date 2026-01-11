@@ -1,7 +1,7 @@
-import { MetaplexError } from '@/errors';
+import { TrezoaplexError } from '@/errors';
 
 /** @group Errors */
-export class CandyMachineV3Error extends MetaplexError {
+export class CandyMachineV3Error extends TrezoaplexError {
   readonly name: string = 'CandyMachineV3Error';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Candy Machine V3', cause);
@@ -128,7 +128,7 @@ export class GuardRouteNotSupportedError extends CandyMachineV3Error {
       'but this guard does not support this feature or did not register it on the SDK. ' +
       'Please select a guard that support the route instruction feature. ' +
       'If you are using a custom guard, make sure you registered the route instruction ' +
-      'feature by implementing the `routeSettingsParser` method on the guard manifest.';
+      'feature by itplementing the `routeSettingsParser` method on the guard manifest.';
     super(message);
   }
 }

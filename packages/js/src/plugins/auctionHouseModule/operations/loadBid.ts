@@ -1,6 +1,6 @@
 import { assertNftOrSftWithToken } from '../../nftModule';
 import { Bid, LazyBid } from '../models/Bid';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   amount,
   Operation,
@@ -59,7 +59,7 @@ export type LoadBidInput = {
 export const loadBidOperationHandler: OperationHandler<LoadBidOperation> = {
   handle: async (
     operation: LoadBidOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const { lazyBid, loadJsonMetadata = true } = operation.input;

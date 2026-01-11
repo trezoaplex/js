@@ -1,9 +1,9 @@
 import { MockStorageDriver, MockStorageOptions } from './MockStorageDriver';
-import { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
-export const mockStorage = (options?: MockStorageOptions): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const mockStorage = (options?: MockStorageOptions): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     metaplex.storage().setDriver(new MockStorageDriver(options));
   },
 });

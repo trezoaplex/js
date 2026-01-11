@@ -1,5 +1,5 @@
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {

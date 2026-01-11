@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { toAuctioneerAccount, toAuctionHouseAccount } from '../accounts';
 import { AuctioneerAuthorityRequiredError } from '../errors';
 import { AuctionHouse, toAuctionHouse } from '../models/AuctionHouse';
@@ -8,7 +8,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -66,7 +66,7 @@ export const findAuctionHouseByAddressOperationHandler: OperationHandler<FindAuc
   {
     handle: async (
       operation: FindAuctionHouseByAddressOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { programs, commitment } = scope;

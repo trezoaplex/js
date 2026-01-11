@@ -1,7 +1,7 @@
-import { MetaplexError } from './MetaplexError';
+import { TrezoaplexError } from './TrezoaplexError';
 
 /** @group Errors */
-export class IrysError extends MetaplexError {
+export class IrysError extends TrezoaplexError {
   readonly name: string = 'IrysError';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Irys', cause);

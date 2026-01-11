@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import { assertThrows, killStuckProcess, metaplex } from '../../helpers';
 import { token } from '@/index';
@@ -6,7 +6,7 @@ import { token } from '@/index';
 killStuckProcess();
 
 test('[tokenModule] a token owner can revoke an existing token delegate authority', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account containing 42 tokens.
+  // Given a Trezoaplex instance and an existing token account containing 42 tokens.
   const mx = await metaplex();
   const owner = Keypair.generate();
   const { token: tokenWithMint } = await mx.tokens().createTokenWithMint({

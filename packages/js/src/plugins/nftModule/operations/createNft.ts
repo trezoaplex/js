@@ -1,5 +1,5 @@
-import { TokenStandard, Uses } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { TokenStandard, Uses } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { assertNftWithToken, NftWithToken } from '../models';
 import {
@@ -19,7 +19,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -35,7 +35,7 @@ const Key = 'CreateNftOperation' as const;
  *   .nfts()
  *   .create({
  *     name: 'My NFT',
- *     uri: 'https://example.com/my-nft',
+ *     uri: 'https://exatple.com/my-nft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *   };
  * ```
@@ -134,7 +134,7 @@ export type CreateNftInput = {
    * It can be one of the following:
    * - `TokenStandard.NonFungible`: A traditional NFT (master edition).
    * - `TokenStandard.FungibleAsset`: A fungible token with metadata that can also have attributes.
-   * - `TokenStandard.Fungible`: A fungible token with simple metadata.
+   * - `TokenStandard.Fungible`: A fungible token with sitple metadata.
    * - `TokenStandard.NonFungibleEdition`: A limited edition NFT "printed" from a master edition.
    * - `TokenStandard.ProgrammableNonFungible`: A master edition NFT with programmable configuration.
    *
@@ -302,7 +302,7 @@ export type CreateNftOutput = {
 export const createNftOperationHandler: OperationHandler<CreateNftOperation> = {
   handle: async (
     operation: CreateNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const {
@@ -413,7 +413,7 @@ export type CreateNftBuilderContext = Omit<CreateNftOutput, 'response' | 'nft'>;
  *   .builders()
  *   .create({
  *     name: 'My NFT',
- *     uri: 'https://example.com/my-nft',
+ *     uri: 'https://exatple.com/my-nft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *   });
  * ```
@@ -422,7 +422,7 @@ export type CreateNftBuilderContext = Omit<CreateNftOutput, 'response' | 'nft'>;
  * @category Constructors
  */
 export const createNftBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateNftBuilderContext>> => {

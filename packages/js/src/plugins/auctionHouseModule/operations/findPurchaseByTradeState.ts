@@ -1,6 +1,6 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { AuctionHouse, Purchase } from '../models';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -69,7 +69,7 @@ export const findPurchaseByTradeStateOperationHandler: OperationHandler<FindPurc
   {
     handle: async (
       operation: FindPurchaseByTradeStateOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { sellerTradeState, buyerTradeState } = operation.input;

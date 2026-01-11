@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import { createWallet, killStuckProcess, metaplex } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
@@ -11,7 +11,7 @@ test('[candyMachineModule] botTax guard: it does nothing if all conditions are v
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -45,7 +45,7 @@ test('[candyMachineModule] botTax guard: it may charge a bot tax if the mint ins
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

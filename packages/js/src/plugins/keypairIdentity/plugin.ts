@@ -1,10 +1,10 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import { KeypairIdentityDriver } from './KeypairIdentityDriver';
-import { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
-export const keypairIdentity = (keypair: Keypair): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const keypairIdentity = (keypair: Keypair): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     metaplex.identity().setDriver(new KeypairIdentityDriver(keypair));
   },
 });

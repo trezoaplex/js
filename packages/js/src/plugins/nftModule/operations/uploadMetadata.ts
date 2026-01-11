@@ -1,7 +1,7 @@
 import cloneDeep from 'lodash.clonedeep';
-import { isMetaplexFile, MetaplexFile } from '../../storageModule';
+import { isTrezoaplexFile, TrezoaplexFile } from '../../storageModule';
 import { JsonMetadata } from '../models';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -49,7 +49,7 @@ export type UploadMetadataOperation = Operation<
  * @group Operations
  * @category Inputs
  */
-export type UploadMetadataInput = JsonMetadata<MetaplexFile | string>;
+export type UploadMetadataInput = JsonMetadata<TrezoaplexFile | string>;
 
 /**
  * @group Operations
@@ -77,7 +77,7 @@ export const uploadMetadataOperationHandler: OperationHandler<UploadMetadataOper
   {
     handle: async (
       operation: UploadMetadataOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UploadMetadataOutput> => {
       const rawMetadata = operation.input;
@@ -94,11 +94,11 @@ export const uploadMetadataOperationHandler: OperationHandler<UploadMetadataOper
 
 export const getAssetsFromJsonMetadata = (
   input: UploadMetadataInput
-): MetaplexFile[] => {
-  const files: MetaplexFile[] = [];
+): TrezoaplexFile[] => {
+  const files: TrezoaplexFile[] = [];
 
   walk(input, (next, value) => {
-    if (isMetaplexFile(value)) {
+    if (isTrezoaplexFile(value)) {
       files.push(value);
     } else {
       next(value);
@@ -116,7 +116,7 @@ export const replaceAssetsWithUris = (
   let index = 0;
 
   walk(clone, (next, value, key, parent) => {
-    if (isMetaplexFile(value)) {
+    if (isTrezoaplexFile(value)) {
       if (index < replacements.length) {
         parent[key] = replacements[index++];
       }

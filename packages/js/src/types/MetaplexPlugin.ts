@@ -1,5 +1,5 @@
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
-export type MetaplexPlugin = {
-  install(metaplex: Metaplex): void;
+export type TrezoaplexPlugin = {
+  install(metaplex: Trezoaplex): void;
 };

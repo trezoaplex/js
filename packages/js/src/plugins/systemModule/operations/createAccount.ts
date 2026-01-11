@@ -1,6 +1,6 @@
-import { Keypair, PublicKey, SystemProgram } from '@solana/web3.js';
+import { Keypair, PublicKey, SystemProgram } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   assertSol,
   Operation,
@@ -19,7 +19,7 @@ import { TransactionBuilder, TransactionBuilderOptions } from '@/utils';
 const Key = 'CreateAccountOperation' as const;
 
 /**
- * Creates a new uninitialized Solana account.
+ * Creates a new uninitialized Trezoa account.
  *
  * ```ts
  * const { newAccount } = await metaplex
@@ -97,7 +97,7 @@ export const createAccountOperationHandler: OperationHandler<CreateAccountOperat
   {
     async handle(
       operation: CreateAccountOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateAccountOutput> {
       const builder = await createAccountBuilder(
@@ -133,7 +133,7 @@ export type CreateAccountBuilderParams = Omit<
 export type CreateAccountBuilderContext = Omit<CreateAccountOutput, 'response'>;
 
 /**
- * Creates a new uninitialized Solana account.
+ * Creates a new uninitialized Trezoa account.
  *
  * ```ts
  * const transactionBuilder = await metaplex
@@ -150,7 +150,7 @@ export type CreateAccountBuilderContext = Omit<CreateAccountOutput, 'response'>;
  * @category Constructors
  */
 export const createAccountBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateAccountBuilderContext>> => {

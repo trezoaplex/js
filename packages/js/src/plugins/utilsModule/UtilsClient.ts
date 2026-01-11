@@ -1,4 +1,4 @@
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   addAmounts,
   lamports,
@@ -13,11 +13,11 @@ const TRANSACTION_FEE = 5000;
  * @group Modules
  */
 export class UtilsClient {
-  protected readonly metaplex: Metaplex;
+  protected readonly metaplex: Trezoaplex;
   protected cachedRentPerEmptyAccount: SolAmount | null = null;
   protected cachedRentPerByte: SolAmount | null = null;
 
-  constructor(metaplex: Metaplex) {
+  constructor(metaplex: Trezoaplex) {
     this.metaplex = metaplex;
   }
 

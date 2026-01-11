@@ -1,9 +1,9 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { MetadataDelegateType, TokenDelegateType } from './DelegateType';
-import { MetaplexError } from '@/errors';
+import { TrezoaplexError } from '@/errors';
 
 /** @group Errors */
-export class NftError extends MetaplexError {
+export class NftError extends TrezoaplexError {
   readonly name: string = 'NftError';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'NFT', cause);

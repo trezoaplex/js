@@ -2,7 +2,7 @@ import {
   createAuctioneerDepositInstruction,
   createDepositInstruction,
   DepositInstructionAccounts,
-} from '@metaplex-foundation/mpl-auction-house';
+} from '@trezoaplex-foundation/tpl-auction-house';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AuctioneerAuthorityRequiredError } from '../errors';
 import { AuctionHouse } from '../models';
@@ -18,7 +18,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -30,7 +30,7 @@ const Key = 'DepositToBuyerAccountOperation' as const;
  * Adds funds to the user's buyer escrow account for the given auction house.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .depositToBuyerAccount({ auctionHouse, buyer, amount };
  * ```
@@ -78,7 +78,7 @@ export type DepositToBuyerAccountInput = {
    * The buyer who deposits funds.
    * This expects a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   buyer?: Signer;
 
@@ -92,7 +92,7 @@ export type DepositToBuyerAccountInput = {
 
   /**
    * Amount of funds to deposit.
-   * This can either be in SOL or in the SPL token used by the Auction House as a currency.
+   * This can either be in TRZ or in the TPL token used by the Auction House as a currency.
    */
   amount: SolAmount | SplTokenAmount;
 };
@@ -114,14 +114,14 @@ export const depositToBuyerAccountOperationHandler: OperationHandler<DepositToBu
   {
     handle: async (
       operation: DepositToBuyerAccountOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) =>
       depositToBuyerAccountBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions),
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions),
   };
 
 // -----------------
@@ -152,7 +152,7 @@ export type DepositToBuyerAccountBuilderContext = Omit<
  * Adds funds to the user's buyer escrow account for the given auction house.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .depositToBuyerAccount({ auctionHouse, buyer, amount });
@@ -162,18 +162,18 @@ export type DepositToBuyerAccountBuilderContext = Omit<
  * @category Constructors
  */
 export const depositToBuyerAccountBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: DepositToBuyerAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<DepositToBuyerAccountBuilderContext> => {
   // Data.
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     auctionHouse,
     auctioneerAuthority,
     amount,
     instructionKey,
-    buyer = metaplex.identity(),
+    buyer = trezoaplex.identity(),
   } = params;
 
   if (auctionHouse.hasAuctioneer && !auctioneerAuthority) {
@@ -183,7 +183,7 @@ export const depositToBuyerAccountBuilder = (
   // Accounts.
   const paymentAccount = auctionHouse.isNative
     ? toPublicKey(buyer)
-    : metaplex
+    : trezoaplex
         .tokens()
         .pdas()
         .associatedTokenAccount({
@@ -191,7 +191,7 @@ export const depositToBuyerAccountBuilder = (
           owner: toPublicKey(buyer),
           programs,
         });
-  const escrowPayment = metaplex
+  const escrowPayment = trezoaplex
     .auctionHouse()
     .pdas()
     .buyerEscrow({
@@ -220,7 +220,7 @@ export const depositToBuyerAccountBuilder = (
   // Deposit Instruction.
   let depositInstruction = createDepositInstruction(accounts, args);
   if (auctioneerAuthority) {
-    const ahAuctioneerPda = metaplex.auctionHouse().pdas().auctioneer({
+    const ahAuctioneerPda = trezoaplex.auctionHouse().pdas().auctioneer({
       auctionHouse: auctionHouse.address,
       auctioneerAuthority: auctioneerAuthority.publicKey,
       programs,

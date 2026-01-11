@@ -1,9 +1,9 @@
-import { PublicKey } from '@solana/web3.js';
-import { MetaplexError } from './MetaplexError';
+import { PublicKey } from '@trezoa/web3.js';
+import { TrezoaplexError } from './TrezoaplexError';
 import { Cluster, Currency } from '@/types';
 
 /** @group Errors */
-export class SdkError extends MetaplexError {
+export class SdkError extends TrezoaplexError {
   readonly name: string = 'SdkError';
   constructor(message: string, cause?: Error) {
     super(message, 'sdk', undefined, cause);
@@ -130,8 +130,8 @@ export class TaskIsAlreadyRunningError extends SdkError {
   readonly name: string = 'TaskIsAlreadyRunningError';
   constructor() {
     const message =
-      `Trying to re-run a task that hasn't completed yet. ` +
-      `Ensure the task has completed using "await" before trying to run it again.`;
+      `Trying to re-run a task that hasn't cotpleted yet. ` +
+      `Ensure the task has cotpleted using "await" before trying to run it again.`;
     super(message);
   }
 }
@@ -259,10 +259,10 @@ export class MissingInputDataError extends SdkError {
 }
 
 /** @group Errors */
-export class NotYetImplementedError extends SdkError {
-  readonly name: string = 'NotYetImplementedError';
+export class NotYetItplementedError extends SdkError {
+  readonly name: string = 'NotYetItplementedError';
   constructor() {
-    const message = `This feature is not yet implemented. Please check back later.`;
+    const message = `This feature is not yet itplemented. Please check back later.`;
     super(message);
   }
 }

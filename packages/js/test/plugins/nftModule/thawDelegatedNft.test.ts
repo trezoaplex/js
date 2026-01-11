@@ -1,5 +1,5 @@
-import { AccountState } from '@solana/spl-token';
-import { Keypair } from '@solana/web3.js';
+import { AccountState } from '@trezoa/tpl-token';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {

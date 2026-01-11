@@ -1,8 +1,8 @@
 import {
   AuthorityType,
   AuthorizationData,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { Metaplex } from '../../Metaplex';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { Trezoaplex } from '../../Trezoaplex';
 import {
   MetadataDelegateInput,
   parseTokenMetadataDelegateInput,
@@ -94,7 +94,7 @@ export type ParsedTokenMetadataAuthorization = {
 };
 
 export const parseTokenMetadataAuthorization = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   input: {
     mint: PublicKey;
     authority: TokenMetadataAuthority;

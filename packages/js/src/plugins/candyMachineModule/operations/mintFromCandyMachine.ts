@@ -1,11 +1,11 @@
-import { createMintInstruction as createMintFromGuardInstruction } from '@metaplex-foundation/mpl-candy-guard';
-import { createMintInstruction as createMintFromMachineInstruction } from '@metaplex-foundation/mpl-candy-machine-core';
+import { createMintInstruction as createMintFromGuardInstruction } from '@trezoaplex-foundation/tpl-candy-guard';
+import { createMintInstruction as createMintFromMachineInstruction } from '@trezoaplex-foundation/tpl-candy-machine-core';
 import {
   Keypair,
   SYSVAR_INSTRUCTIONS_PUBKEY,
   SYSVAR_SLOT_HASHES_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyMachineBotTaxError } from '../errors';
 import {
@@ -26,7 +26,7 @@ import {
   token as tokenAmount,
 } from '@/types';
 import { NftWithToken } from '@/plugins/nftModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -197,7 +197,7 @@ export const mintFromCandyMachineOperationHandler: OperationHandler<MintFromCand
       MintSettings extends CandyGuardsMintSettings = DefaultCandyGuardMintSettings
     >(
       operation: MintFromCandyMachineOperation<Settings, MintSettings>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MintFromCandyMachineOutput> {
       const builder = await mintFromCandyMachineBuilder<Settings, MintSettings>(
@@ -243,7 +243,7 @@ export const mintFromCandyMachineOperationHandler: OperationHandler<MintFromCand
         }
 
         throw new CandyMachineBotTaxError(
-          metaplex.rpc().getSolanaExporerUrl(output.response.signature),
+          metaplex.rpc().getTrezoaExporerUrl(output.response.signature),
           error as Error
         );
       }
@@ -318,7 +318,7 @@ export const mintFromCandyMachineBuilder = async <
   Settings extends CandyGuardsSettings = DefaultCandyGuardSettings,
   MintSettings extends CandyGuardsMintSettings = DefaultCandyGuardMintSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: MintFromCandyMachineBuilderParams<Settings, MintSettings>,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<MintFromCandyMachineBuilderContext>> => {

@@ -3,12 +3,12 @@ import {
   PrintSupply,
   TokenStandard,
   Uses,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   Keypair,
   PublicKey,
   SYSVAR_INSTRUCTIONS_PUBKEY,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { assertSft, isNonFungible, Sft, SftWithToken } from '../models';
 import { Option, TransactionBuilder, TransactionBuilderOptions } from '@/utils';
@@ -26,7 +26,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -42,7 +42,7 @@ const Key = 'CreateSftOperation' as const;
  *   .nfts()
  *   .createSft({
  *     name: 'My SFT',
- *     uri: 'https://example.com/my-sft',
+ *     uri: 'https://exatple.com/my-sft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *   };
  * ```
@@ -110,7 +110,7 @@ export type CreateSftInput = {
   /**
    * The owner of a token account associated with the SFT to create.
    *
-   * This is completely optional as creating an SFT does not require
+   * This is cotpletely optional as creating an SFT does not require
    * the existence of a token account. When provided, an associated
    * token account will be created from the given owner.
    *
@@ -124,7 +124,7 @@ export type CreateSftInput = {
   /**
    * An explicit token account associated with the SFT to create.
    *
-   * This is completely optional as creating an SFT does not require
+   * This is cotpletely optional as creating an SFT does not require
    * the existence of a token account.
    *
    * When provided, the token account will be created if and only
@@ -162,7 +162,7 @@ export type CreateSftInput = {
    * It can be one of the following:
    * - `TokenStandard.NonFungible`: A traditional NFT (master edition).
    * - `TokenStandard.FungibleAsset`: A fungible token with metadata that can also have attrributes.
-   * - `TokenStandard.Fungible`: A fungible token with simple metadata.
+   * - `TokenStandard.Fungible`: A fungible token with sitple metadata.
    * - `TokenStandard.NonFungibleEdition`: A limited edition NFT "printed" from a master edition.
    * - `TokenStandard.ProgrammableNonFungible`: A master edition NFT with programmable configuration.
    *
@@ -322,7 +322,7 @@ export type CreateSftOutput = {
 export const createSftOperationHandler: OperationHandler<CreateSftOperation> = {
   handle: async (
     operation: CreateSftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const {
@@ -431,7 +431,7 @@ export type CreateSftBuilderContext = Omit<CreateSftOutput, 'response' | 'sft'>;
  *   .builders()
  *   .createSft({
  *     name: 'My SFT',
- *     uri: 'https://example.com/my-sft',
+ *     uri: 'https://exatple.com/my-sft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *   });
  * ```
@@ -440,7 +440,7 @@ export type CreateSftBuilderContext = Omit<CreateSftOutput, 'response' | 'sft'>;
  * @category Constructors
  */
 export const createSftBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateSftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateSftBuilderContext>> => {

@@ -1,7 +1,7 @@
-import { createThawDelegatedAccountInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { createThawDelegatedAccountInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -21,7 +21,7 @@ const Key = 'ThawDelegatedNftOperation' as const;
  * Thaws a NFT via its delegate authority.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .thawDelegatedNft({ mintAddress, delegateAuthority };
  * ```
@@ -51,17 +51,17 @@ export type ThawDelegatedNftInput = {
   mintAddress: PublicKey;
 
   /**
-   * The SPL Token delegate authority.
+   * The TPL Token delegate authority.
    *
    * This authority should have been approved using
-   * `metaplex.tokens().approveDelegateAuthority()` beforehand.
+   * `trezoaplex.tokens().approveDelegateAuthority()` beforehand.
    */
   delegateAuthority: Signer;
 
   /**
    * The owner of the token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   tokenOwner?: PublicKey;
 
@@ -91,11 +91,11 @@ export const thawDelegatedNftOperationHandler: OperationHandler<ThawDelegatedNft
   {
     async handle(
       operation: ThawDelegatedNftOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ThawDelegatedNftOutput> {
-      return thawDelegatedNftBuilder(metaplex, operation.input).sendAndConfirm(
-        metaplex,
+      return thawDelegatedNftBuilder(trezoaplex, operation.input).sendAndConfirm(
+        trezoaplex,
         scope.confirmOptions
       );
     },
@@ -121,7 +121,7 @@ export type ThawDelegatedNftBuilderParams = Omit<
  * Thaws a NFT via its delegate authority.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .thawDelegatedNft({ mintAddress, delegateAuthority });
@@ -131,29 +131,29 @@ export type ThawDelegatedNftBuilderParams = Omit<
  * @category Constructors
  */
 export const thawDelegatedNftBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: ThawDelegatedNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     delegateAuthority,
-    tokenOwner = metaplex.identity().publicKey,
+    tokenOwner = trezoaplex.identity().publicKey,
     tokenAddress,
   } = params;
 
   // Programs.
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
-  const editionAddress = metaplex.nfts().pdas().masterEdition({
+  const editionAddress = trezoaplex.nfts().pdas().masterEdition({
     mint: mintAddress,
     programs,
   });
   const tokenAddressOrAta =
     tokenAddress ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: tokenOwner,
       programs,

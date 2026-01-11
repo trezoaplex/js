@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 import {
   Gatekeeper,
   gatekeeperBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest, CandyGuardsRemainingAccount } from './core';
 import {
   createSerializerFromBeet,
@@ -15,7 +15,7 @@ import {
  * The gatekeeper guard checks whether the minting wallet
  * has a valid Gateway Token from a specified Gateway Network.
  *
- * In most cases, this token will be obtain after completing a
+ * In most cases, this token will be obtain after cotpleting a
  * captcha challenge but any Gateway Network may be used.
  *
  * This object defines the settings that should be

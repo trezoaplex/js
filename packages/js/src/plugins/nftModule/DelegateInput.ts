@@ -1,6 +1,6 @@
-import { DelegateArgs } from '@metaplex-foundation/mpl-token-metadata';
+import { DelegateArgs } from '@trezoaplex-foundation/tpl-token-metadata';
 import { MetadataDelegateType, TokenDelegateType } from './DelegateType';
-import { Metaplex } from '@/index';
+import { Trezoaplex } from '@/index';
 import { isSigner, Program, PublicKey, Signer } from '@/types';
 
 type SplitTypeAndData<
@@ -48,7 +48,7 @@ export type DelegateInputWithData<T extends PublicKey | Signer = PublicKey> =
 export const parseTokenMetadataDelegateInput = <
   T extends PublicKey | Signer = PublicKey
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   mint: PublicKey,
   input: DelegateInput<T>,
   programs?: Program[]

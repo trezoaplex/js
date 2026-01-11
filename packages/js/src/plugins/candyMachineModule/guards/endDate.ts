@@ -1,4 +1,4 @@
-import { EndDate, endDateBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { EndDate, endDateBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   createSerializerFromBeet,

@@ -62,12 +62,12 @@ import {
 } from './operations/updateCandyGuardAuthority';
 import { freezeSolPaymentGuardManifest } from './guards/freezeSolPayment';
 import { freezeTokenPaymentGuardManifest } from './guards/freezeTokenPayment';
-import { MetaplexPlugin, OperationConstructor, Program } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import { TrezoaplexPlugin, OperationConstructor, Program } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
-export const candyMachineModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const candyMachineModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     // Client.
     const client = new CandyMachineClient(metaplex);
     metaplex.candyMachines = () => client;
@@ -172,8 +172,8 @@ export const candyMachineModule = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     candyMachines(): CandyMachineClient;
   }
 }

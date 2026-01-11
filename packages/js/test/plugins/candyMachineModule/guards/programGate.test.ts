@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
 import test from 'tape';
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import {
   assertThrows,
   createWallet,
@@ -28,7 +28,7 @@ test('[candyMachineModule] programGate guard: it allows minting with specified p
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       programGate: {
         additional: [MEMO_PROGRAM_ID],
@@ -67,7 +67,7 @@ test('[candyMachineModule] programGate guard: it forbids minting with unspecifie
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       programGate: {
         additional: [],
@@ -101,7 +101,7 @@ test('[candyMachineModule] programGate guard: it forbids candy machine creation 
   const mx = await metaplex();
   const promise = createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       programGate: {
         additional: Array(6).fill(MEMO_PROGRAM_ID),
@@ -119,7 +119,7 @@ test('[candyMachineModule] programGate guard with bot tax: it charges a bot tax 
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

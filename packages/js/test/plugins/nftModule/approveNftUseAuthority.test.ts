@@ -1,5 +1,5 @@
-import { UseMethod } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+import { UseMethod } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -14,7 +14,7 @@ import { Nft } from '@/index';
 killStuckProcess();
 
 test('[nftModule] it can approve a use authority for a given Nft', async (t: Test) => {
-  // Given we have a Metaplex instance and a usable NFT.
+  // Given we have a Trezoaplex instance and a usable NFT.
   const mx = await metaplex();
   const nft = await createNft(mx, {
     uses: {
@@ -53,7 +53,7 @@ test('[nftModule] it can approve a use authority for a given Nft', async (t: Tes
 });
 
 test('[nftModule] approve use authorities cannot use more than the agreed amount', async (t: Test) => {
-  // Given we have a Metaplex instance and a usable NFT with 10 remaining uses.
+  // Given we have a Trezoaplex instance and a usable NFT with 10 remaining uses.
   const mx = await metaplex();
   const nft = await createNft(mx, {
     uses: {

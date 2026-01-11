@@ -1,52 +1,52 @@
-# Metaplex JavaScript SDK
+# Trezoaplex JavaScript SDK
 
-This SDK helps developers get started with the on-chain tools provided by Metaplex. It focuses its API on common use-cases to provide a smooth developer experience whilst allowing third parties to extend its features via plugins.
+This SDK helps developers get started with the on-chain tools provided by Trezoaplex. It focuses its API on common use-cases to provide a smooth developer experience whilst allowing third parties to extend its features via plugins.
 
-Please note that this SDK has been re-implemented from scratch and is still in active development. This means **some of the core API and interfaces might change from one version to another**. However, feel free to use it and provide some early feedback if you wish to contribute to the direction of this project.
+Please note that this SDK has been re-itplemented from scratch and is still in active development. This means **some of the core API and interfaces might change from one version to another**. However, feel free to use it and provide some early feedback if you wish to contribute to the direction of this trezoa.
 
 ## Installation
 ```sh
-npm install @metaplex-foundation/js @solana/web3.js
+npm install @trezoaplex-foundation/js @trezoa/web3.js
 ```
 
-🔥 **Pro Tip**: Check out our examples and starter kits on the ["JS Examples" repository](https://github.com/metaplex-foundation/js-examples).
+🔥 **Pro Tip**: Check out our exatples and starter kits on the ["JS Exatples" repository](https://github.com/trezoaplex-foundation/js-exatples).
 
 ## Setup
-The entry point to the JavaScript SDK is a `Metaplex` instance that will give you access to its API.
+The entry point to the JavaScript SDK is a `Trezoaplex` instance that will give you access to its API.
 
-It accepts a `Connection` instance from `@solana/web3.js` that will be used to communicate with the cluster.
+It accepts a `Connection` instance from `@trezoa/web3.js` that will be used to communicate with the cluster.
 
 ```ts
-import { Metaplex } from "@metaplex-foundation/js";
-import { Connection, clusterApiUrl } from "@solana/web3.js";
+import { Trezoaplex } from "@trezoaplex-foundation/js";
+import { Connection, clusterApiUrl } from "@trezoa/web3.js";
 
 const connection = new Connection(clusterApiUrl("mainnet-beta"));
-const metaplex = new Metaplex(connection);
+const trezoaplex = new Trezoaplex(connection);
 ```
 
-On top of that, you can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We refer to these as "Identity Drivers" and "Storage Drivers" respectively. You may change these drivers by calling the `use` method on the Metaplex instance like so. We'll see all available drivers in more detail below.
+On top of that, you can customise who the SDK should interact on behalf of and which storage provider to use when uploading assets. We refer to these as "Identity Drivers" and "Storage Drivers" respectively. You may change these drivers by calling the `use` method on the Trezoaplex instance like so. We'll see all available drivers in more detail below.
 
 ```ts
-import { Metaplex, keypairIdentity, irysStorage } from "@metaplex-foundation/js";
-import { Connection, clusterApiUrl, Keypair } from "@solana/web3.js";
+import { Trezoaplex, keypairIdentity, irysStorage } from "@trezoaplex-foundation/js";
+import { Connection, clusterApiUrl, Keypair } from "@trezoa/web3.js";
 
 const connection = new Connection(clusterApiUrl("mainnet-beta"));
 const wallet = Keypair.generate();
 
-const metaplex = Metaplex.make(connection)
+const trezoaplex = Trezoaplex.make(connection)
     .use(keypairIdentity(wallet))
     .use(irysStorage());
 ```
 
-Notice how you can create a `Metaplex` instance using `Metaplex.make(...)` instead of `new Metaplex(...)` in order to make the fluent API more readable.
+Notice how you can create a `Trezoaplex` instance using `Trezoaplex.make(...)` instead of `new Trezoaplex(...)` in order to make the fluent API more readable.
 
 ## Usage
-Once properly configured, that `Metaplex` instance can be used to access modules providing different sets of features. Currently, there is only one documented NFT module that can be accessed via the `nfts()` method. From that module, you will be able to find, create and update NFTs with more features to come.
+Once properly configured, that `Trezoaplex` instance can be used to access modules providing different sets of features. Currently, there is only one documented NFT module that can be accessed via the `nfts()` method. From that module, you will be able to find, create and update NFTs with more features to come.
 
 For instance, here is how you can fetch an NFT by its mint address.
 
 ```ts
-const nft = await metaplex.nfts().findByMint({ mintAddress });
+const nft = await trezoaplex.nfts().findByMint({ mintAddress });
 ```
 
 We call `findByMint` an **Operation** on the NFT Module. Each operation accepts an input object as its first argument that is defined by the operation itself. Additionally, each operation accepts a second optional argument that is shared by all operations and used for more generic options. For instance, you may pass an `AbortSignal` to this second argument to cancel the operation before it finishes — similarly to how you would cancel an HTTP request.
@@ -57,7 +57,7 @@ const abortController = new AbortController();
 setTimeout(() => abortController.abort(), 100);
 
 // Pass the AbortController's signal to the operation.
-const nft = await metaplex.nfts().findByMint({ mintAddress }, {
+const nft = await trezoaplex.nfts().findByMint({ mintAddress }, {
     signal: abortController.signal
 });
 ```
@@ -65,7 +65,7 @@ const nft = await metaplex.nfts().findByMint({ mintAddress }, {
 Now, let’s look into the NFT module in a bit more detail before moving on to the identity and storage drivers.
 
 ## NFTs
-The NFT module can be accessed via `metaplex.nfts()` and provides the following methods.
+The NFT module can be accessed via `trezoaplex.nfts()` and provides the following methods.
 
 - [`findByMint`](#findByMint)
 - [`findAllByMintList`](#findAllByMintList)
@@ -82,7 +82,7 @@ And the following model, either returned or used by the above methods.
 
 - [The `Nft` model](#the-nft-model)
 
-You may also be interested in browsing [the API References of that module](https://metaplex-foundation.github.io/js/classes/js.NftClient.html).
+You may also be interested in browsing [the API References of that module](https://trezoaplex-foundation.github.io/js/classes/js.NftClient.html).
 
 ### findByMint
 
@@ -91,7 +91,7 @@ The `findByMint` method accepts a `mintAddress` public key and returns [an `Nft`
 ```ts
 const mintAddress = new PublicKey("ATe3DymKZadrUoqAMn7HSpraxE4gB88uo1L9zLGmzJeL");
 
-const nft = await metaplex.nfts().findByMint({ mintAddress });
+const nft = await trezoaplex.nfts().findByMint({ mintAddress });
 ```
 
 The returned `Nft` object will have its JSON metadata already loaded so you can, for instance, access its image URL like so (provided it is present in the downloaded metadata).
@@ -123,7 +123,7 @@ The `findAllByMintList` operation accepts an array of mint addresses and returns
 Note that this is much more efficient than calling `findByMint` for each mint in the list as the SDK can optimise the query and fetch multiple NFTs in much fewer requests.
 
 ```ts
-const [nftA, nftB] = await metaplex.nfts().findAllByMintList({
+const [nftA, nftB] = await trezoaplex.nfts().findAllByMintList({
     mints: [mintA, mintB]
 });
 ```
@@ -132,7 +132,7 @@ NFTs retrieved via `findAllByMintList` may be of type `Metadata` rather than `Nf
 
 What this means is they won't have their JSON metadata loaded because this would require one request per NFT and could be inefficient if you provide a long list of mint addresses. Additionally, you might want to fetch these on-demand, as the NFTs are being displayed on your web app for instance. The same goes for the `edition` property which requires an extra account to fetch and might be irrelevant until the user clicks on the NFT.
 
-Note that, since plugins can swap operation handlers with their own implementations, it is possible that a plugin relying on indexers return an array of `Nft`s directly instead of `Metadata`s. The default implementation though, will return `Metadata`s.
+Note that, since plugins can swap operation handlers with their own itplementations, it is possible that a plugin relying on indexers return an array of `Nft`s directly instead of `Metadata`s. The default itplementation though, will return `Metadata`s.
 
 Thus, if you want to load the `json` and/or `edition` properties of an NFT, you need to load that `Metadata` into an `Nft`. Which you can do with the next operation.
 
@@ -141,7 +141,7 @@ Thus, if you want to load the `json` and/or `edition` properties of an NFT, you 
 For performance reasons, when fetching NFTs in bulk, you may received `Metadata`s which exclude the JSON Metadata and the Edition information of the NFT. In order to transform a `Metadata` into an `Nft`, you may use the `load` operation like so.
 
 ```ts
-const nft = await metaplex.nfts().load({ metadata });
+const nft = await trezoaplex.nfts().load({ metadata });
 ```
 
 This will give you access to the `json` and `edition` properties of the NFT as explained in [the NFT model documentation](#the-nft-model).
@@ -151,8 +151,8 @@ This will give you access to the `json` and `edition` properties of the NFT as e
 The `findAllByOwner` method accepts a public key and returns all NFTs owned by that public key.
 
 ```ts
-const myNfts = await metaplex.nfts().findAllByOwner({
-    owner: metaplex.identity().publicKey
+const myNfts = await trezoaplex.nfts().findAllByOwner({
+    owner: trezoaplex.identity().publicKey
 });
 ```
 
@@ -163,9 +163,9 @@ Similarly to `findAllByMintList`, the returned NFTs may be `Metadata`s.
 The `findAllByCreator` method accepts a public key and returns all NFTs that have that public key registered as their first creator. Additionally, you may provide an optional position parameter to match the public key at a specific position in the creator list.
 
 ```ts
-const nfts = await metaplex.nfts().findAllByCreator({ creator });
-const nfts = await metaplex.nfts().findAllByCreator({ creator, position: 1 }); // Equivalent to the previous line.
-const nfts = await metaplex.nfts().findAllByCreator({ creator, position: 2 }); // Now matching the second creator field.
+const nfts = await trezoaplex.nfts().findAllByCreator({ creator });
+const nfts = await trezoaplex.nfts().findAllByCreator({ creator, position: 1 }); // Equivalent to the previous line.
+const nfts = await trezoaplex.nfts().findAllByCreator({ creator, position: 2 }); // Now matching the second creator field.
 ```
 
 Similarly to `findAllByMintList`, the returned NFTs may be `Metadata`s.
@@ -177,7 +177,7 @@ When creating or updating an NFT, you will need a URI pointing to some JSON Meta
 If your JSON metadata is not already uploaded, you may do this using the SDK via the `uploadMetadata` method. It accepts a metadata object and returns the URI of the uploaded metadata. Where exactly the metadata will be uploaded depends on the selected `StorageDriver`.
 
 ```ts
-const { uri } = await metaplex.nfts().uploadMetadata({
+const { uri } = await trezoaplex.nfts().uploadMetadata({
     name: "My NFT",
     description: "My description",
     image: "https://arweave.net/123",
@@ -186,22 +186,22 @@ const { uri } = await metaplex.nfts().uploadMetadata({
 console.log(uri) // https://arweave.net/789
 ```
 
-Some properties inside that metadata object will also require you to upload some assets to provide their URI — such as the `image` property on the example above.
+Some properties inside that metadata object will also require you to upload some assets to provide their URI — such as the `image` property on the exatple above.
 
-To make this process easier, the `uploadMetadata` method will recognise any instances of `MetaplexFile` within the provided object and upload them in bulk to the current storage driver. It will then create a new version of the provided metadata where all instances of `MetaplexFile` are replaced with their URI. Finally, it will upload that replaced metadata to the storage driver and return it.
+To make this process easier, the `uploadMetadata` method will recognise any instances of `TrezoaplexFile` within the provided object and upload them in bulk to the current storage driver. It will then create a new version of the provided metadata where all instances of `TrezoaplexFile` are replaced with their URI. Finally, it will upload that replaced metadata to the storage driver and return it.
 
 ```ts
 // Assuming the user uploaded two assets via an input field of type "file".
 const browserFiles = event.target.files;
 
-const { uri, metadata } = await metaplex.nfts().uploadMetadata({
+const { uri, metadata } = await trezoaplex.nfts().uploadMetadata({
     name: "My NFT",
-    image: await toMetaplexFileFromBrowser(browserFiles[0]),
+    image: await toTrezoaplexFileFromBrowser(browserFiles[0]),
     properties: {
         files: [
             {
                 type: "video/mp4",
-                uri: await toMetaplexFileFromBrowser(browserFiles[1]),
+                uri: await toTrezoaplexFileFromBrowser(browserFiles[1]),
             },
         ]
     }
@@ -212,16 +212,16 @@ console.log(metadata.properties.files[0].uri) // https://arweave.net/456
 console.log(uri) // https://arweave.net/789
 ```
 
-Note that `MetaplexFile`s can be created in various different ways based on where the file is coming from. You can [read more about `MetaplexFile` objects and how to use them here](#MetaplexFile).
+Note that `TrezoaplexFile`s can be created in various different ways based on where the file is coming from. You can [read more about `TrezoaplexFile` objects and how to use them here](#TrezoaplexFile).
 
 ### create
 
-The `create` method accepts [a variety of parameters](https://metaplex-foundation.github.io/js/types/js.CreateNftInput.html) that define the on-chain data of the NFT. The only parameters required are its `name`, its `sellerFeeBasisPoints` — i.e. royalties — and the `uri` pointing to its JSON metadata — remember that you can use `uploadMetadata` to get that URI. All other parameters are optional as the SDK will do its best to provide sensible default values.
+The `create` method accepts [a variety of parameters](https://trezoaplex-foundation.github.io/js/types/js.CreateNftInput.html) that define the on-chain data of the NFT. The only parameters required are its `name`, its `sellerFeeBasisPoints` — i.e. royalties — and the `uri` pointing to its JSON metadata — remember that you can use `uploadMetadata` to get that URI. All other parameters are optional as the SDK will do its best to provide sensible default values.
 
 Here's how you can create a new NFT with minimum configuration.
 
 ```ts
-const { nft } = await metaplex.nfts().create({
+const { nft } = await trezoaplex.nfts().create({
     uri: "https://arweave.net/123",
     name: "My NFT",
     sellerFeeBasisPoints: 500, // Represents 5.00%.
@@ -235,7 +235,7 @@ Additionally, since no other optional parameters were provided, it will do its b
 - It will also default to setting the identity as the first and only creator with a 100% share.
 - It will default to making the NFT mutable — meaning the update authority will be able to update it later on.
 
-If some of these default parameters are not suitable for your use case, you may provide them explicitly when creating the NFT. [Here is the exhaustive list of parameters](https://metaplex-foundation.github.io/js/types/js.CreateNftInput.html) accepted by the `create` method.
+If some of these default parameters are not suitable for your use case, you may provide them explicitly when creating the NFT. [Here is the exhaustive list of parameters](https://trezoaplex-foundation.github.io/js/types/js.CreateNftInput.html) accepted by the `create` method.
 
 ### update
 
@@ -244,7 +244,7 @@ The `update` method accepts an `Nft` object and a set of parameters to update on
 For instance, here is how you would change the on-chain name of an NFT.
 
 ```ts
-await metaplex.nfts().update({ 
+await trezoaplex.nfts().update({ 
     nftOrSft: nft,
     name: "My Updated Name"
 });
@@ -253,19 +253,19 @@ await metaplex.nfts().update({
 Anything that you don’t provide in the parameters will stay unchanged. Note that it will not fetch the updated NFT in order to avoid the extra HTTP call if you don't need it. If you do need to refresh the NFT instance to access the latest data, you may do that using the `refresh` operation.
 
 ```ts
-const updatedNft = await metaplex.nfts().refresh(nft);
+const updatedNft = await trezoaplex.nfts().refresh(nft);
 ```
 
 If you’d like to change the JSON metadata of the NFT, you’d first need to upload a new metadata object using the `uploadMetadata` method and then use the provided URI to update the NFT.
 
 ```ts
-const { uri: newUri } = await metaplex.nfts().uploadMetadata({
+const { uri: newUri } = await trezoaplex.nfts().uploadMetadata({
     ...nft.json,
     name: "My Updated Metadata Name",
     description: "My Updated Metadata Description",
 });
 
-await metaplex.nfts().update({ 
+await trezoaplex.nfts().update({ 
     nftOrSft: nft,
     uri: newUri
 });
@@ -278,7 +278,7 @@ The `printNewEdition` method requires the mint address of the original NFT and r
 This is how you would print a new edition of the `originalNft` NFT.
 
 ```ts
-const { nft: printedNft } = await metaplex.nfts().printNewEdition({
+const { nft: printedNft } = await trezoaplex.nfts().printNewEdition({
     originalMint: originalNft.mint
 });
 ```
@@ -286,7 +286,7 @@ const { nft: printedNft } = await metaplex.nfts().printNewEdition({
 By default, it will print using the token account of the original NFT as proof of ownership, and it will do so using the current `identity` of the SDK. You may customise all of these parameters by providing them explicitly.
 
 ```ts
-await metaplex.nfts().printNewEdition({
+await trezoaplex.nfts().printNewEdition({
     originalMint,
     newMint,                   // Defaults to a brand-new Keypair.
     newUpdateAuthority,        // Defaults to the current identity.
@@ -296,10 +296,10 @@ await metaplex.nfts().printNewEdition({
 });
 ```
 
-Notice that, by default, update authority will be transfered to the metaplex identity. If you want the printed edition to retain the update authority of the original edition, you might want to provide it explicitly like so.
+Notice that, by default, update authority will be transfered to the trezoaplex identity. If you want the printed edition to retain the update authority of the original edition, you might want to provide it explicitly like so.
 
 ```ts
-await metaplex.nfts().printNewEdition({
+await trezoaplex.nfts().printNewEdition({
     originalMint,
     newUpdateAuthority: originalNft.updateAuthorityAddress,
 });
@@ -307,7 +307,7 @@ await metaplex.nfts().printNewEdition({
 
 ### useNft
 
-The `use` method requires [a usable NFT](https://docs.metaplex.com/programs/token-metadata/using-nfts) and will decrease the amount of uses by one. You may also provide the `numberOfUses` parameter, if you'd like to use it more than once in the same instruction.
+The `use` method requires [a usable NFT](https://docs.trezoaplex.com/programs/token-metadata/using-nfts) and will decrease the amount of uses by one. You may also provide the `numberOfUses` parameter, if you'd like to use it more than once in the same instruction.
 
 ```ts
 await mx.nfts().use({ mintAddress: nft.address }); // Use once.
@@ -385,7 +385,7 @@ Additionally, The SDK may sometimes return a `Metadata` instead of an `Nft` obje
 You may obtain an `Nft` object from a `Metadata` object by using [the `load` method](#load) explained above,
 
 ## Candy Machines
-The Candy Machine module can be accessed via `metaplex.candyMachinesV2()` and provides the following documented methods.
+The Candy Machine module can be accessed via `trezoaplex.candyMachinesV2()` and provides the following documented methods.
 
 - [`findMintedNfts(candyMachine, options)`](#findMintedNfts)
 
@@ -398,17 +398,17 @@ The `findMintedNfts` method accepts the public key of a Candy Machine and return
 By default, it will assume you're providing the public key of a Candy Machine v2. If you want to use a different version, you can provide the version as the second parameter.
 
 ```ts
-const nfts = await metaplex.candyMachinesV2().findMintedNfts({ candyMachine });
-const nfts = await metaplex.candyMachinesV2().findMintedNfts({ candyMachine, version: 2 }); // Equivalent to the previous line.
-const nfts = await metaplex.candyMachinesV2().findMintedNfts({ candyMachine, version: 1 }); // Now finding NFTs for Candy Machine v1.
+const nfts = await trezoaplex.candyMachinesV2().findMintedNfts({ candyMachine });
+const nfts = await trezoaplex.candyMachinesV2().findMintedNfts({ candyMachine, version: 2 }); // Equivalent to the previous line.
+const nfts = await trezoaplex.candyMachinesV2().findMintedNfts({ candyMachine, version: 1 }); // Now finding NFTs for Candy Machine v1.
 ```
 
-Note that the current implementation of this method delegates to `nfts().findAllByCreator()` whilst fetching the appropriate PDA for Candy Machines v2.
+Note that the current itplementation of this method delegates to `nfts().findAllByCreator()` whilst fetching the appropriate PDA for Candy Machines v2.
 
 Similarly to `findAllByMintList`, the returned NFTs may be `Metadata`s.
 
 ## Identity
-The current identity of a `Metaplex` instance can be accessed via `metaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
+The current identity of a `Trezoaplex` instance can be accessed via `trezoaplex.identity()` and provide information on the wallet we are acting on behalf of when interacting with the SDK.
 
 This method returns an identity client with the following interface.
 
@@ -427,7 +427,7 @@ class IdentityClient {
 }
 ```
 
-The `IdentityClient` delegates to whichever `IdentityDriver` is currently set to provide this set of methods. Thus, the implementation of these methods depends on the concrete identity driver being used. For instance, in the CLI, these methods will directly use a key pair whereas, in the browser, they will delegate to a wallet adapter.
+The `IdentityClient` delegates to whichever `IdentityDriver` is currently set to provide this set of methods. Thus, the itplementation of these methods depends on the concrete identity driver being used. For instance, in the CLI, these methods will directly use a key pair whereas, in the browser, they will delegate to a wallet adapter.
 
 Let’s have a quick look at the concrete identity drivers available to us.
 
@@ -436,9 +436,9 @@ Let’s have a quick look at the concrete identity drivers available to us.
 The `guestIdentity` driver is the default driver and requires no parameter. It is essentially a `null` driver that can be useful when we don’t need to send any signed transactions.
 
 ```ts
-import { guestIdentity } from "@metaplex-foundation/js";
+import { guestIdentity } from "@trezoaplex-foundation/js";
 
-metaplex.use(guestIdentity());
+trezoaplex.use(guestIdentity());
 ```
 
 If we try to sign a message or a transaction using this driver, an error will be thrown.
@@ -448,75 +448,75 @@ If we try to sign a message or a transaction using this driver, an error will be
 The `keypairIdentity` driver accepts a `Keypair` object as a parameter. This is useful when using the SDK locally such as within CLI applications.
 
 ```ts
-import { keypairIdentity } from "@metaplex-foundation/js";
-import { Keypair } from "@solana/web3.js";
+import { keypairIdentity } from "@trezoaplex-foundation/js";
+import { Keypair } from "@trezoa/web3.js";
 
 // Load a local keypair.
-const keypairFile = fs.readFileSync('/Users/username/.config/solana/id.json');
+const keypairFile = fs.readFileSync('/Users/username/.config/trezoa/id.json');
 const keypair = Keypair.fromSecretKey(Buffer.from(JSON.parse(keypairFile.toString())));
 
 // Use it in the SDK.
-metaplex.use(keypairIdentity(keypair));
+trezoaplex.use(keypairIdentity(keypair));
 ```
 
 ### walletAdapterIdentity
 
-The `walletAdapterIdentity` driver accepts a wallet adapter as defined by the [“wallet-adapter” repo from Solana Labs](https://github.com/solana-labs/wallet-adapter). This is useful when using the SDK in a web application that requires the user to manually approve transactions.
+The `walletAdapterIdentity` driver accepts a wallet adapter as defined by the [“wallet-adapter” repo from Trezoa Labs](https://github.com/trezoa-labs/wallet-adapter). This is useful when using the SDK in a web application that requires the user to manually approve transactions.
 
 ```ts
-import { walletAdapterIdentity } from "@metaplex-foundation/js";
-import { useWallet } from '@solana/wallet-adapter-react';
+import { walletAdapterIdentity } from "@trezoaplex-foundation/js";
+import { useWallet } from '@trezoa/wallet-adapter-react';
 
 const wallet = useWallet();
-metaplex.use(walletAdapterIdentity(wallet));
+trezoaplex.use(walletAdapterIdentity(wallet));
 ```
 
 ## Storage
-You may access the storage client using `metaplex.storage()` which will give you access to the following interface.
+You may access the storage client using `trezoaplex.storage()` which will give you access to the following interface.
 
 ```ts
 class StorageClient {
     driver(): StorageDriver
     setDriver(newDriver: StorageDriver): void;
     getUploadPriceForBytes(bytes: number): Promise<Amount>;
-    getUploadPriceForFile(file: MetaplexFile): Promise<Amount>;
-    getUploadPriceForFiles(files: MetaplexFile[]): Promise<Amount>;
-    upload(file: MetaplexFile): Promise<string>;
-    uploadAll(files: MetaplexFile[]): Promise<string[]>;
+    getUploadPriceForFile(file: TrezoaplexFile): Promise<Amount>;
+    getUploadPriceForFiles(files: TrezoaplexFile[]): Promise<Amount>;
+    upload(file: TrezoaplexFile): Promise<string>;
+    uploadAll(files: TrezoaplexFile[]): Promise<string[]>;
     uploadJson<T extends object = object>(json: T): Promise<string>;
-    download(uri: string, options?: RequestInit): Promise<MetaplexFile>;
+    download(uri: string, options?: RequestInit): Promise<TrezoaplexFile>;
     downloadJson<T extends object = object>(uri: string, options?: RequestInit): Promise<T>;
 }
 ```
 
-Similarly to the `IdentityClient`, the `StorageClient` delegates to the current `StorageDriver` when executing these methods. We'll take a look at the storage drivers available to us, but first, let's talk about the `MetaplexFile` type which is being used throughout the `StorageClient` API.
+Similarly to the `IdentityClient`, the `StorageClient` delegates to the current `StorageDriver` when executing these methods. We'll take a look at the storage drivers available to us, but first, let's talk about the `TrezoaplexFile` type which is being used throughout the `StorageClient` API.
 
-### MetaplexFile
+### TrezoaplexFile
 
-The `MetaplexFile` type is a simple wrapper around `Buffer` that adds additional context relevant to files and assets such as their filename, content type, extension, etc. It contains the following data.
+The `TrezoaplexFile` type is a sitple wrapper around `Buffer` that adds additional context relevant to files and assets such as their filename, content type, extension, etc. It contains the following data.
 
 ```ts
-type MetaplexFile = Readonly<{
+type TrezoaplexFile = Readonly<{
     buffer: Buffer;
     fileName: string;
     displayName: string;
     uniqueName: string;
     contentType: string | null;
     extension: string | null;
-    tags: MetaplexFileTag[];
+    tags: TrezoaplexFileTag[];
 }>
 ```
 
-You may use the `toMetaplexFile` function to create a `MetaplexFile` object from a `Buffer` instance (or content `string`) and a filename. The filename is necessary to infer the extension and the mime type of the provided file.
+You may use the `toTrezoaplexFile` function to create a `TrezoaplexFile` object from a `Buffer` instance (or content `string`) and a filename. The filename is necessary to infer the extension and the mime type of the provided file.
 
 ```ts
-const file = toMetaplexFile('The content of my file', 'my-file.txt');
+const file = toTrezoaplexFile('The content of my file', 'my-file.txt');
 ```
 
 You may also explicitly provide these options by passing a third parameter to the constructor.
 
 ```ts
-const file = toMetaplexFile('The content of my file', 'my-file.txt', {
+const file = toTrezoaplexFile('The content of my file', 'my-file.txt', {
     displayName = 'A Nice Title For My File'; // Defaults to the filename.
     uniqueName = 'my-company/files/some-identifier'; // Defaults to a random string.
     contentType = 'text/plain'; // Infer it from filename by default.
@@ -525,24 +525,24 @@ const file = toMetaplexFile('The content of my file', 'my-file.txt', {
 });
 ```
 
-Note that if you want to create a `MetaplexFile` directly from a JSON object, there's a `toMetaplexFileFromJson` helper method that you can use like so.
+Note that if you want to create a `TrezoaplexFile` directly from a JSON object, there's a `toTrezoaplexFileFromJson` helper method that you can use like so.
 
 ```ts
-const file = toMetaplexFileFromJson({ foo: 42 });
+const file = toTrezoaplexFileFromJson({ foo: 42 });
 ```
 
-In practice, you will most likely be creating `MetaplexFile`s from files either present on your computer or uploaded by some user on the browser. You can do the former by using `fs.readFileSync`.
+In practice, you will most likely be creating `TrezoaplexFile`s from files either present on your computer or uploaded by some user on the browser. You can do the former by using `fs.readFileSync`.
 
 ```ts
 const buffer = fs.readFileSync('/path/to/my-file.txt');
-const file = toMetaplexFile(buffer, 'my-file.txt');
+const file = toTrezoaplexFile(buffer, 'my-file.txt');
 ```
 
-And the latter by using the `toMetaplexFileFromBrowser` helper method which accepts a `File` object as defined in the browser.
+And the latter by using the `toTrezoaplexFileFromBrowser` helper method which accepts a `File` object as defined in the browser.
 
 ```ts
 const browserFile: File = event.target.files[0];
-const file: MetaplexFile = await toMetaplexFileFromBrowser(browserFile);
+const file: TrezoaplexFile = await toTrezoaplexFileFromBrowser(browserFile);
 ```
 
 Okay, now let’s talk about the concrete storage drivers available to us and how to set them up.
@@ -551,16 +551,16 @@ Okay, now let’s talk about the concrete storage drivers available to us and ho
 
 The `irysStorage` driver is the default driver and uploads assets on Arweave using [Irys](https://irys.xyz/).
 
-By default, it will use the same RPC endpoint used by the `Metaplex` instance as a `providerUrl` and the mainnet address `"https://node1.irys.xyz"` as the Irys address.
+By default, it will use the same RPC endpoint used by the `Trezoaplex` instance as a `providerUrl` and the mainnet address `"https://node1.irys.xyz"` as the Irys address.
 
 You may customise these by passing a parameter object to the `irysStorage` method. For instance, here’s how you can use Irys on devnet.
 
 ```ts
-import { irysStorage } from "@metaplex-foundation/js";
+import { irysStorage } from "@trezoaplex-foundation/js";
 
-metaplex.use(irysStorage({
+trezoaplex.use(irysStorage({
     address: 'https://devnet.irys.xyz',
-    providerUrl: 'https://api.devnet.solana.com',
+    providerUrl: 'https://api.devnet.trezoa.com',
     timeout: 60000,
 }));
 ```
@@ -568,13 +568,13 @@ metaplex.use(irysStorage({
 To fund your irys storage account you can cast it in TypeScript like so:
 
 ```ts
-const irysStorage = metaplex.storage().driver() as IrysStorageDriver;
+const irysStorage = trezoaplex.storage().driver() as IrysStorageDriver;
 ```
 
 This gives you access to useful public methods such as:
 
 ```ts
-irysStorage.fund([metaplexFile1, metaplexFile2]); // Fund using file size.
+irysStorage.fund([trezoaplexFile1, trezoaplexFile2]); // Fund using file size.
 irysStorage.fund(1000); // Fund using byte size.
 (await irysStorage.irys()).fund(1000); // Fund using lamports directly.
 ```
@@ -584,32 +584,32 @@ irysStorage.fund(1000); // Fund using byte size.
 The `mockStorage` driver is a fake driver mostly used for testing purposes. It will not actually upload the assets anywhere but instead will generate random URLs and keep track of their content in a local dictionary. That way, once uploaded, an asset can be retrieved using the `download` method.
 
 ```ts
-import { mockStorage } from "@metaplex-foundation/js";
+import { mockStorage } from "@trezoaplex-foundation/js";
 
-metaplex.use(mockStorage());
+trezoaplex.use(mockStorage());
 ```
 
 ### Additional Storage Drivers
 
 The following storage drivers are available as separate packages and must be installed separately.
 
-- [`js-plugin-aws`](https://github.com/metaplex-foundation/js/tree/main/packages/js-plugin-aws) Uploads files to AWS.
-- [`js-plugin-nft-storage`](https://github.com/metaplex-foundation/js/tree/main/packages/js-plugin-nft-storage) Uploads files to IPFS via NFT.Storage.
+- [`js-plugin-aws`](https://github.com/trezoaplex-foundation/js/tree/main/packages/js-plugin-aws) Uploads files to AWS.
+- [`js-plugin-nft-storage`](https://github.com/trezoaplex-foundation/js/tree/main/packages/js-plugin-nft-storage) Uploads files to IPFS via NFT.Storage.
 
 ## Programmable NFTs
 
-Starting from version `0.18.0`, you can now create and maintain programmable NFTs via the JS SDK. Here are some quick examples using the latest instructions from Token Metadata which can be used for all token standards (not only programmable NFTs).
+Starting from version `0.18.0`, you can now create and maintain programmable NFTs via the JS SDK. Here are some quick exatples using the latest instructions from Token Metadata which can be used for all token standards (not only programmable NFTs).
 
-Note that managing rulesets is not yet supported on the JS SDK and you will need to use [the Token Auth Rules library](https://github.com/metaplex-foundation/mpl-token-auth-rules/tree/main/packages/sdk) for that purpose.
+Note that managing rulesets is not yet supported on the JS SDK and you will need to use [the Token Auth Rules library](https://github.com/trezoaplex-foundation/tpl-token-auth-rules/tree/main/packages/sdk) for that purpose.
 
 ### Create
 
-Create all the required accounts of an NFT. Namely, the mint account (if it doesn't already exist), the metadata account and the master edition account. Setting the `tokenStandard` to `ProgrammableNonFungible` in the example below is what makes the created NFT a programmable one. You may also provide a `ruleSet` account at this point.
+Create all the required accounts of an NFT. Namely, the mint account (if it doesn't already exist), the metadata account and the master edition account. Setting the `tokenStandard` to `ProgrammableNonFungible` in the exatple below is what makes the created NFT a programmable one. You may also provide a `ruleSet` account at this point.
 
 Note that `createSft` can be used for fungible standards.
 
 ```ts
-await metaplex.nfts().createNft({
+await trezoaplex.nfts().createNft({
     tokenStandard: TokenStandard.ProgrammableNonFungible,
     // ...
 });
@@ -622,7 +622,7 @@ Mint new tokens. From 0 to 1 for NFTs or any for SFTs.
 This will create the token account if it doesn't already exist.
 
 ```ts
-await metaplex.nfts().mint({
+await trezoaplex.nfts().mint({
     nftOrSft: sft,
     toOwner,
     amount: token(1),
@@ -634,7 +634,7 @@ await metaplex.nfts().mint({
 Update the metadata and/or master edition accounts of an asset. You may also update the `ruleSet` account for programmable NFTs.
 
 ```ts
-await metaplex.nfts().update({
+await trezoaplex.nfts().update({
     nftOrSft,
     name: "My new NFT name",
     ruleSet: ruleSet.publicKey,
@@ -643,10 +643,10 @@ await metaplex.nfts().update({
 
 ### Transfer
 
-Transfer an asset fully or partially (for SFTs). For programmable NFTs, it will ensure that the transfer is allowed by the ruleset. For the other token standards, it will delegate the transfer to the SPL token program.
+Transfer an asset fully or partially (for SFTs). For programmable NFTs, it will ensure that the transfer is allowed by the ruleset. For the other token standards, it will delegate the transfer to the TPL token program.
 
 ```ts
-await metaplex.nfts().transfer({
+await trezoaplex.nfts().transfer({
     nftOrSft,
     authority: ownerA,
     fromOwner: ownerA.publicKey,
@@ -661,11 +661,11 @@ Approves a new delegate authority for a given role. There are two types of deleg
 - Metadata delegates are approved by the update authority of the NFT and each manages one aspect of the metadata account. There can be multiple metadata delegates for the same asset.
 - Token delegates are approved by the owner of an NFT and are used to transfer, lock and/or burn tokens. There can be only one token delegate per token account.
 
-You can read more about delegates and their roles in the [Programmable NFT Guide](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#--delegates).
+You can read more about delegates and their roles in the [Programmable NFT Guide](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/ProgrammableNFTGuide.md#--delegates).
 
 ```ts
 // Metadata delegate.
-await metaplex.nfts().delegate({
+await trezoaplex.nfts().delegate({
     nftOrSft,
     authority: updateAuthority,
     delegate: {
@@ -676,7 +676,7 @@ await metaplex.nfts().delegate({
 });
 
 // Token delegate (for programmable NFTs only).
-await metaplex.nfts().delegate({
+await trezoaplex.nfts().delegate({
     nftOrSft,
     authority: nftOwner,
     delegate: {
@@ -694,7 +694,7 @@ Revoke a delegated authority. Note that only metadata delegates can be self-revo
 
 ```ts
 // Metadata delegate.
-await metaplex.nfts().revoke({
+await trezoaplex.nfts().revoke({
     nftOrSft,
     authority: updateAuthority,
     delegate: {
@@ -705,7 +705,7 @@ await metaplex.nfts().revoke({
 });
 
 // Token delegate (for programmable NFTs only).
-await metaplex.nfts().revoke({
+await trezoaplex.nfts().revoke({
     nftOrSft,
     authority: nftOwner,
     delegate: {
@@ -716,7 +716,7 @@ await metaplex.nfts().revoke({
 });
 
 // Metadata delegate self-revoke.
-await metaplex.nfts().revoke({
+await trezoaplex.nfts().revoke({
     nftOrSft,
     authority: { __kind: 'self', delegate: collectionDelegate },
     delegate: {
@@ -733,7 +733,7 @@ Allow specific delegates to lock and unlock programmable NFTs. This is for progr
 
 ```ts
 // Lock an NFT using a utility delegate.
-await metaplex.nfts().lock({
+await trezoaplex.nfts().lock({
     nftOrSft: nft,
     authority: {
         __kind: 'tokenDelegate',
@@ -744,7 +744,7 @@ await metaplex.nfts().lock({
 });
 
 // Unlock an NFT using a utility delegate.
-await metaplex.nfts().unlock({
+await trezoaplex.nfts().unlock({
     nftOrSft: nft,
     authority: {
         __kind: 'tokenDelegate',

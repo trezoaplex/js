@@ -1,10 +1,10 @@
 import {
   createWithdrawFromFeeInstruction,
   WithdrawFromFeeInstructionAccounts,
-} from '@metaplex-foundation/mpl-auction-house';
+} from '@trezoaplex-foundation/tpl-auction-house';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AuctionHouse } from '../models';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -24,10 +24,10 @@ const Key = 'WithdrawFromFeeAccountOperation' as const;
 
 /**
  * Transfers funds from Auction House Fee Wallet to the Fee Withdrawal Destination Wallet.
- * By default Fee Withdrawal Destination Wallet is set to `metaplex.identity()`.
+ * By default Fee Withdrawal Destination Wallet is set to `trezoaplex.identity()`.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .withdrawFromFeeAccount({ auctionHouse, amount };
  * ```
@@ -68,13 +68,13 @@ export type WithdrawFromFeeAccountInput = {
   /**
    * The Auction House authority.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
   /**
    * Amount of funds to withdraw.
-   * This can either be in SOL or in the SPL token used by the Auction House as a currency.
+   * This can either be in TRZ or in the TPL token used by the Auction House as a currency.
    */
   amount: SolAmount | SplTokenAmount;
 };
@@ -96,14 +96,14 @@ export const withdrawFromFeeAccountOperationHandler: OperationHandler<WithdrawFr
   {
     handle: async (
       operation: WithdrawFromFeeAccountOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) =>
       withdrawFromFeeAccountBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions),
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions),
   };
 
 // -----------------
@@ -132,10 +132,10 @@ export type WithdrawFromFeeAccountBuilderContext = Omit<
 
 /**
  * Transfers funds from Auction House Fee Wallet to the Fee Withdrawal Destination Wallet.
- * By default Fee Withdrawal Destination Wallet is set to `metaplex.identity()`.
+ * By default Fee Withdrawal Destination Wallet is set to `trezoaplex.identity()`.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .withdrawFromFeeAccount({ auctionHouse, amount });
@@ -145,17 +145,17 @@ export type WithdrawFromFeeAccountBuilderContext = Omit<
  * @category Constructors
  */
 export const withdrawFromFeeAccountBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: WithdrawFromFeeAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<WithdrawFromFeeAccountBuilderContext> => {
   // Data.
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     auctionHouse,
     amount,
     instructionKey,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
   } = params;
 
   // Accounts.

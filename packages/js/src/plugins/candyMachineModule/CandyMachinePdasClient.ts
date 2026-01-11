@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { Pda, Program, PublicKey } from '@/types';
 
 /**
@@ -9,7 +9,7 @@ import { Pda, Program, PublicKey } from '@/types';
  * @group Module Pdas
  */
 export class CandyMachinePdasClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** Finds the Authority PDA for the given Candy Machine. */
   authority({

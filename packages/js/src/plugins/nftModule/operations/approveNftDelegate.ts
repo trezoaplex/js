@@ -1,8 +1,8 @@
 import {
   createDelegateInstruction,
   DelegateArgs,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   parseTokenMetadataAuthorization,
@@ -26,7 +26,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 const TOKEN_AUTH_RULES_ID = new PublicKey(
   'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
@@ -126,7 +126,7 @@ export const approveNftDelegateOperationHandler: OperationHandler<ApproveNftDele
   {
     handle: async (
       operation: ApproveNftDelegateOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveNftDelegateOutput> => {
       return approveNftDelegateBuilder(
@@ -171,7 +171,7 @@ export type ApproveNftDelegateBuilderParams = Omit<
  * @category Constructors
  */
 export const approveNftDelegateBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: ApproveNftDelegateBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

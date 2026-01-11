@@ -6,7 +6,7 @@ import {
   Token,
   TokenWithMint,
 } from '@/index';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 export const assertTokenHasAmount = (
   t: Test,
@@ -21,7 +21,7 @@ export const assertTokenHasAmount = (
 
 export const assertRefreshedTokenHasAmount = async (
   t: Test,
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   token: Token | TokenWithMint,
   amount: SplTokenAmount
 ) => {
@@ -30,7 +30,7 @@ export const assertRefreshedTokenHasAmount = async (
 };
 
 export const refreshToken = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   token: Token | TokenWithMint
 ) => {
   return metaplex.tokens().findTokenByAddress({ address: token.address });

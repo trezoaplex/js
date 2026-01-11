@@ -1,5 +1,5 @@
-import { AccountState } from '@solana/spl-token';
-import { Keypair } from '@solana/web3.js';
+import { AccountState } from '@trezoa/tpl-token';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import { assertThrows, killStuckProcess, metaplex } from '../../helpers';
 import { refreshToken } from './helpers';
@@ -8,7 +8,7 @@ import { token } from '@/index';
 killStuckProcess();
 
 test('[tokenModule] the freeze authority can freeze any token account', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account.
+  // Given a Trezoaplex instance and an existing token account.
   const mx = await metaplex();
   const freezeAuthority = Keypair.generate();
   const owner = Keypair.generate();
@@ -30,7 +30,7 @@ test('[tokenModule] the freeze authority can freeze any token account', async (t
 });
 
 test('[tokenModule] a frozen account cannot send tokens', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account.
+  // Given a Trezoaplex instance and an existing token account.
   const mx = await metaplex();
   const freezeAuthority = Keypair.generate();
   const owner = Keypair.generate();

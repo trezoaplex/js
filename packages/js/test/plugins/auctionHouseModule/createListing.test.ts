@@ -1,9 +1,9 @@
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
-import { Keypair } from '@solana/web3.js';
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import spok, { Specifications } from 'spok';
 import {
-  metaplex,
+  trezoaplex,
   killStuckProcess,
   createNft,
   spokSamePubkey,
@@ -12,27 +12,27 @@ import {
   createWallet,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { Listing, AccountNotFoundError, Pda, sol, token } from '@/index';
+import { Listing, AccountNotFoundError, Pda, trz, token } from '@/index';
 
 killStuckProcess();
 
 test('[auctionHouseModule] create a new listing on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we list that NFT for 6.5 SOL.
+  // When we list that NFT for 6.5 TRZ.
   const { listing, sellerTradeState } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(6.5),
+    price: trz(6.5),
   });
 
   // Then we created and returned the new Listing with appropriate defaults.
   const expectedListing = {
     tradeStateAddress: spokSamePubkey(sellerTradeState),
-    price: spokSameAmount(sol(6.5)),
+    price: spokSameAmount(trz(6.5)),
     tokens: spokSameAmount(token(1)),
     auctionHouse: {
       address: spokSamePubkey(auctionHouse.address),
@@ -68,17 +68,17 @@ test('[auctionHouseModule] create a new listing on an Auction House', async (t: 
 
 test('[auctionHouseModule] create a new listing using external seller on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we list that NFT for 1 SOL.
+  // When we list that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     seller,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then listing has correct seller.
@@ -87,7 +87,7 @@ test('[auctionHouseModule] create a new listing using external seller on an Auct
 
 test('[auctionHouseModule] create receipt-less listings but can fetch them afterwards by default', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
@@ -95,13 +95,13 @@ test('[auctionHouseModule] create receipt-less listings but can fetch them after
   const { listing, sellerTradeState } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
     printReceipt: false,
   });
 
   // Then we still get a listing model.
   t.equal(listing.tradeStateAddress, sellerTradeState);
-  t.same(listing.price, sol(1));
+  t.same(listing.price, trz(1));
   t.same(listing.tokens, token(1));
   t.false(listing.receiptAddress);
 
@@ -125,12 +125,12 @@ test('[auctionHouseModule] create receipt-less listings but can fetch them after
 
 test('[auctionHouseModule] create a new receipt-less Auctioneer listing on an Auction House', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();
 
-  // Create a simple Auctioneer Auction House.
+  // Create a sitple Auctioneer Auction House.
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
   // When we list that NFT.
@@ -147,12 +147,12 @@ test('[auctionHouseModule] create a new receipt-less Auctioneer listing on an Au
 
 test('[auctionHouseModule] create a new receipt-less Auctioneer listing on an Auction House with late Auctioneer delegation', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();
 
-  // Create a simple Auction House.
+  // Create a sitple Auction House.
   const auctionHouse = await createAuctionHouse(mx);
   // Delegate Auctioneer on update.
   await mx.auctionHouse().update({
@@ -176,7 +176,7 @@ test('[auctionHouseModule] create a new receipt-less Auctioneer listing on an Au
 
 test('[auctionHouseModule] it throws an error if Sell is not included in Auctioneer scopes', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();
@@ -203,7 +203,7 @@ test('[auctionHouseModule] it throws an error if Sell is not included in Auction
 
 test('[auctionHouseModule] it allows to List after Auctioneer scope update', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();
@@ -233,7 +233,7 @@ test('[auctionHouseModule] it allows to List after Auctioneer scope update', asy
 
 test('[auctionHouseModule] it throws an error if Auctioneer Authority is not provided in Auctioneer Listing', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();

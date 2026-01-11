@@ -1,8 +1,8 @@
-import { createUtilizeInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { createUtilizeInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { ExpectedSignerError } from '@/errors';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   Operation,
@@ -97,7 +97,7 @@ export type UseNftOutput = {
 export const useNftOperationHandler: OperationHandler<UseNftOperation> = {
   handle: async (
     operation: UseNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UseNftOutput> => {
     return useNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -134,7 +134,7 @@ export type UseNftBuilderParams = Omit<UseNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const useNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UseNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

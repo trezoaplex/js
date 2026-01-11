@@ -5,5 +5,5 @@ TODO
 ## Installation
 
 ```sh
-npm install @metaplex-foundation/{{package-name}}
+npm install @trezoaplex-foundation/{{package-name}}
 ```

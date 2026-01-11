@@ -1,4 +1,4 @@
-import { createAddConfigLinesInstruction } from '@metaplex-foundation/mpl-candy-machine';
+import { createAddConfigLinesInstruction } from '@trezoaplex-foundation/tpl-candy-machine';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   assertAllConfigLineConstraints,
@@ -15,7 +15,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -32,9 +32,9 @@ const Key = 'InsertItemsToCandyMachineV2Operation' as const;
  *   .insertItems({
  *     candyMachine,
  *     items: [
- *       { name: 'My NFT #1', uri: 'https://example.com/nft1' },
- *       { name: 'My NFT #2', uri: 'https://example.com/nft2' },
- *       { name: 'My NFT #3', uri: 'https://example.com/nft3' },
+ *       { name: 'My NFT #1', uri: 'https://exatple.com/nft1' },
+ *       { name: 'My NFT #2', uri: 'https://exatple.com/nft2' },
+ *       { name: 'My NFT #3', uri: 'https://exatple.com/nft3' },
  *     ],
  *   };
  * ```
@@ -88,7 +88,7 @@ export type InsertItemsToCandyMachineV2Input = {
    * The index we should use to insert the new items. This refers to the
    * index of the first item to insert and the others will follow after it.
    *
-   * By defaults, this uses the `itemsLoaded` property so items are simply
+   * By defaults, this uses the `itemsLoaded` property so items are sitply
    * appended to the current items.
    *
    * @defaultValue `candyMachine.itemsLoaded`
@@ -113,7 +113,7 @@ export const InsertItemsToCandyMachineV2OperationHandler: OperationHandler<Inser
   {
     async handle(
       operation: InsertItemsToCandyMachineV2Operation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<InsertItemsToCandyMachineV2Output> {
       return insertItemsToCandyMachineV2Builder(
@@ -153,7 +153,7 @@ export type InsertItemsToCandyMachineV2BuilderParams = Omit<
  * @category Constructors
  */
 export const insertItemsToCandyMachineV2Builder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: InsertItemsToCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

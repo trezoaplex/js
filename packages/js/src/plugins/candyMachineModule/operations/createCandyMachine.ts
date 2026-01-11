@@ -1,5 +1,5 @@
-import { createInitializeInstruction } from '@metaplex-foundation/mpl-candy-machine-core';
-import { Keypair } from '@solana/web3.js';
+import { createInitializeInstruction } from '@trezoaplex-foundation/tpl-candy-machine-core';
+import { Keypair } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import {
@@ -23,7 +23,7 @@ import {
   toBigNumber,
   toPublicKey,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { ExpectedSignerError } from '@/errors';
 
 // -----------------
@@ -107,7 +107,7 @@ export type CreateCandyMachineInput<
    * The Collection NFT that all NFTs minted from this Candy Machine should be part of.
    * This must include its address and the update authority as a Signer.
    *
-   * @example
+   * @exatple
    * If you do not have a Collection NFT yet, you can create one using
    * the `create` method of the NFT module and setting `isCollection` to `true`.
    *
@@ -129,7 +129,7 @@ export type CreateCandyMachineInput<
   /**
    * The royalties that should be set on minted NFTs in basis points.
    *
-   * @example
+   * @exatple
    * ```ts
    * { sellerFeeBasisPoints: 250 } // For 2.5% royalties.
    * ```
@@ -139,7 +139,7 @@ export type CreateCandyMachineInput<
   /**
    * The total number of items availble in the Candy Machine, minted or not.
    *
-   * @example
+   * @exatple
    * ```ts
    * { itemsAvailable: toBigNumber(1000) } // For 1000 items.
    * ```
@@ -292,7 +292,7 @@ export const createCandyMachineOperationHandler: OperationHandler<CreateCandyMac
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: CreateCandyMachineOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) {
       const builder = await createCandyMachineBuilder(
@@ -379,7 +379,7 @@ export type CreateCandyMachineBuilderContext = Omit<
 export const createCandyMachineBuilder = async <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateCandyMachineBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateCandyMachineBuilderContext>> => {

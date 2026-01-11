@@ -9,15 +9,15 @@ import {
   Signer as Web3Signer,
   Transaction,
   TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
-  getBytesFromMetaplexFiles,
-  MetaplexFile,
-  MetaplexFileTag,
+  getBytesFromTrezoaplexFiles,
+  TrezoaplexFile,
+  TrezoaplexFileTag,
   StorageDriver,
 } from '../storageModule';
 import { KeypairIdentityDriver } from '../keypairIdentity';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Amount,
   IdentitySigner,
@@ -62,12 +62,12 @@ const HEADER_SIZE = 2_000;
 /// Minimum file size for cost calculation
 const MINIMUM_SIZE = 80_000;
 
-export class IrysStorageDriver implements StorageDriver {
-  protected _metaplex: Metaplex;
+export class IrysStorageDriver itplements StorageDriver {
+  protected _metaplex: Trezoaplex;
   protected _irys: WebIrys | NodeIrys | null = null;
   protected _options: IrysOptions;
 
-  constructor(metaplex: Metaplex, options: IrysOptions = {}) {
+  constructor(metaplex: Trezoaplex, options: IrysOptions = {}) {
     this._metaplex = metaplex;
     this._options = {
       providerUrl: metaplex.connection.rpcEndpoint,
@@ -84,7 +84,7 @@ export class IrysStorageDriver implements StorageDriver {
     );
   }
 
-  async getUploadPriceForFiles(files: MetaplexFile[]): Promise<Amount> {
+  async getUploadPriceForFiles(files: TrezoaplexFile[]): Promise<Amount> {
     const bytes: number = files.reduce((sum, file) => {
       return sum + HEADER_SIZE + Math.max(MINIMUM_SIZE, file.buffer.byteLength);
     }, 0);
@@ -92,22 +92,22 @@ export class IrysStorageDriver implements StorageDriver {
     return this.getUploadPrice(bytes);
   }
 
-  async upload(file: MetaplexFile): Promise<string> {
+  async upload(file: TrezoaplexFile): Promise<string> {
     const [uri] = await this.uploadAll([file]);
 
     return uri;
   }
 
-  async uploadAll(files: MetaplexFile[]): Promise<string[]> {
+  async uploadAll(files: TrezoaplexFile[]): Promise<string[]> {
     const irys = await this.irys();
     const amount = await this.getUploadPrice(
-      getBytesFromMetaplexFiles(...files)
+      getBytesFromTrezoaplexFiles(...files)
     );
     await this.fund(amount);
 
     const promises = files.map(async (file) => {
       const irysTx = irys.createTransaction(file.buffer, {
-        tags: getMetaplexFileTagsWithContentType(file),
+        tags: getTrezoaplexFileTagsWithContentType(file),
       });
       await irysTx.sign();
 
@@ -184,7 +184,7 @@ export class IrysStorageDriver implements StorageDriver {
   }
 
   async initIrys(): Promise<WebIrys | NodeIrys> {
-    const currency = 'solana';
+    const currency = 'trezoa';
     const address = this._options?.address ?? 'https://node1.irys.xyz';
     const options = {
       timeout: this._options.timeout,
@@ -301,9 +301,9 @@ const amountToBigNumber = (amount: Amount): BigNumber => {
   return new BigNumber(amount.basisPoints.toString());
 };
 
-const getMetaplexFileTagsWithContentType = (
-  file: MetaplexFile
-): MetaplexFileTag[] => {
+const getTrezoaplexFileTagsWithContentType = (
+  file: TrezoaplexFile
+): TrezoaplexFileTag[] => {
   if (!file.contentType) {
     return file.tags;
   }

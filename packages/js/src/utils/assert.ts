@@ -1,4 +1,4 @@
-import { MetaplexError } from '../errors';
+import { TrezoaplexError } from '../errors';
 
 /**
  * Error indicating that an assertion failed.
@@ -51,7 +51,7 @@ export function assertObjectHasDefinedKeys<
 >(
   input: T,
   keys: K[],
-  onError: (missingKeys: K[]) => MetaplexError
+  onError: (missingKeys: K[]) => TrezoaplexError
 ): asserts input is { [key in keyof T]: T[key] } & { [key in K]-?: T[key] } {
   const missingKeys = keys.filter(
     (property) => input?.[property] === undefined

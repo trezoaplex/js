@@ -45,7 +45,7 @@ import {
   updateCandyGuardAuthorityOperation,
 } from './operations/updateCandyGuardAuthority';
 import { OperationOptions, toPublicKey } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /**
  * This is a client for the Candy Machine V3 module.
@@ -54,15 +54,15 @@ import type { Metaplex } from '@/Metaplex';
  * in order to create, update, delete and mint from Candy Machines as well as
  * registering your own custom Candy Guards.
  *
- * You may access this client via the `candyMachines()` method of your `Metaplex` instance.
+ * You may access this client via the `candyMachines()` method of your `Trezoaplex` instance.
  *
  * ```ts
  * const candyMachineClient = metaplex.candyMachines();
  * ```
  *
- * @example
+ * @exatple
  * You can create a new Candy Machine with minimum input like so.
- * By default, the current identity of the Metaplex instance will be
+ * By default, the current identity of the Trezoaplex instance will be
  * the authority of the Candy Machine and it will immediately create
  * a Candy Guard linked to the new Candy Machine.
  *
@@ -85,7 +85,7 @@ import type { Metaplex } from '@/Metaplex';
 export class CandyMachineClient {
   protected readonly guardsClient: CandyMachineGuardsClient;
 
-  constructor(readonly metaplex: Metaplex) {
+  constructor(readonly metaplex: Trezoaplex) {
     this.guardsClient = new CandyMachineGuardsClient(metaplex);
   }
 

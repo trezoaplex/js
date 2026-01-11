@@ -1,8 +1,8 @@
-import { MetaplexError } from '@/errors';
+import { TrezoaplexError } from '@/errors';
 import { Amount, formatAmount } from '@/types';
 
 /** @group Errors */
-export class AuctionHouseError extends MetaplexError {
+export class AuctionHouseError extends TrezoaplexError {
   readonly name: string = 'AuctionHouseError';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Auction House', cause);
@@ -20,7 +20,7 @@ export class TreasuryDestinationOwnerRequiredError extends AuctionHouseError {
       'Thus, if you wish to keep the same treasury withdrawal, you must provide it explicilty. ' +
       'Please provide the current "treasuryWithdrawalDestinationOwner" parameter so you can update the other fields.' +
       'Note that we keep that parameter optional because no Associate Token Account is needed for Auction Houses ' +
-      'whose treasury is the native SOL.';
+      'whose treasury is the native TRZ.';
     super(message);
   }
 }
@@ -138,7 +138,7 @@ export class FindAllSupportsOnlyThreeFiltersMaxError extends AuctionHouseError {
   readonly name: string = 'FindAllSupportsOnlyThreeFiltersMaxError';
   constructor() {
     const message =
-      'Solana filter allows only to provide four custom filters, ' +
+      'Trezoa filter allows only to provide four custom filters, ' +
       'one of the filters is internal so it is only possible to provide 3 custom filters. ' +
       'Please provide less filters to the find all query.';
     super(message);

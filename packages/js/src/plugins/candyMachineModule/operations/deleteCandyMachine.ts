@@ -1,6 +1,6 @@
-import { createWithdrawInstruction } from '@metaplex-foundation/mpl-candy-machine-core';
+import { createWithdrawInstruction } from '@trezoaplex-foundation/tpl-candy-machine-core';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -100,7 +100,7 @@ export const deleteCandyMachineOperationHandler: OperationHandler<DeleteCandyMac
   {
     async handle(
       operation: DeleteCandyMachineOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<DeleteCandyMachineOutput> {
       return deleteCandyMachineBuilder(
@@ -145,7 +145,7 @@ export type DeleteCandyMachineBuilderParams = Omit<
  * @category Constructors
  */
 export const deleteCandyMachineBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: DeleteCandyMachineBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

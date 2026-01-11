@@ -3,7 +3,7 @@ import {
   CandyMachine as MplCandyMachine,
   candyMachineBeet,
   CandyMachineData,
-} from '@metaplex-foundation/mpl-candy-machine-core';
+} from '@trezoaplex-foundation/tpl-candy-machine-core';
 import { CANDY_MACHINE_HIDDEN_SECTION } from '../constants';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import { deserializeCandyMachineHiddenSection } from './CandyMachineHiddenSection';
@@ -184,14 +184,14 @@ export type CandyMachine<
  * - First, it allows the creation of larger drops (20k+), since
  *   the JSON metadata URIs are not stored on-chain for each item.
  * - In turn, this also allows the creation of hide-and-reveal drops,
- *   where users discover which items they minted after the mint is complete.
+ *   where users discover which items they minted after the mint is cotplete.
  *
  * Once hidden settings are enabled, every minted NFT will have the same URI and the
  * name will be created by appending the mint number (e.g., “#45”) to the specified
  * name. The hash is expected to be a 32 character string corresponding to
  * the hash of a cache file that has the mapping between a mint number and the
  * actual metadata URI. This allows the order of the mint to be verified by
- * others after the mint is complete.
+ * others after the mint is cotplete.
  *
  * Since the metadata URIs are not on-chain, it is possible to create very large
  * drops. The only caveat is that there is a need for an off-chain process to
@@ -225,7 +225,7 @@ export type CandyMachineHiddenSettings = {
   /**
    * A 32-character hash. In most cases this is the hash of the
    * cache file with the mapping between mint numbers and metadata URIs
-   * so that the order can be verified when the mint is complete.
+   * so that the order can be verified when the mint is cotplete.
    */
   readonly hash: number[];
 };
@@ -237,7 +237,7 @@ export type CandyMachineHiddenSettings = {
  * This introduces `name` and `uri` prefixes that will be used for each
  * item inserted.
  *
- * @example
+ * @exatple
  * For instance, say all inserted items will have the following structure,
  * where zeros represent the dynamic part of the name and URI:
  * - name: "My NFT Project #0000"
@@ -252,7 +252,7 @@ export type CandyMachineHiddenSettings = {
  * - uriLength: 20
  *
  * We could even go one step further and set the `nameLength` to zero by
- * relying on template variables in the name prefix:
+ * relying on tetplate variables in the name prefix:
  * - prefixName: "My NFT Project #$ID+1$"
  * - nameLength: 0
  *
@@ -268,7 +268,7 @@ export type CandyMachineConfigLineSettings = {
   /**
    * The prefix of the name of each item.
    *
-   * The following template variables can be used:
+   * The following tetplate variables can be used:
    * - `$ID$`: The index of the item (starting at 0).
    * - `$ID+1$`: The number of the item (starting at 1).
    */
@@ -286,7 +286,7 @@ export type CandyMachineConfigLineSettings = {
   /**
    * The prefix of the URI of each item.
    *
-   * The following template variables can be used:
+   * The following tetplate variables can be used:
    * - `$ID$`: The index of the item (starting at 0).
    * - `$ID+1$`: The number of the item (starting at 1).
    */

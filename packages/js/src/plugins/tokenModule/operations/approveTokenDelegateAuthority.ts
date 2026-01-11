@@ -1,7 +1,7 @@
-import { createApproveInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createApproveInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -111,7 +111,7 @@ export const approveTokenDelegateAuthorityOperationHandler: OperationHandler<App
   {
     handle: async (
       operation: ApproveTokenDelegateAuthorityOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveTokenDelegateAuthorityOutput> => {
       return approveTokenDelegateAuthorityBuilder(
@@ -155,7 +155,7 @@ export type ApproveTokenDelegateAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const approveTokenDelegateAuthorityBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: ApproveTokenDelegateAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

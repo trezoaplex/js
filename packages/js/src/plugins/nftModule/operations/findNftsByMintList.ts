@@ -1,7 +1,7 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { toMetadataAccount } from '../accounts';
 import { Metadata, Nft, Sft, toMetadata } from '../models';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -64,7 +64,7 @@ export const findNftsByMintListOperationHandler: OperationHandler<FindNftsByMint
   {
     handle: async (
       operation: FindNftsByMintListOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftsByMintListOutput> => {
       const { commitment, programs } = scope;

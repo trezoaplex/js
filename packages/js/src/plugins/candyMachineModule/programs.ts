@@ -1,11 +1,11 @@
 import {
   cusper as defaultCandyGuardCusper,
   PROGRAM_ID as DEFAULT_CANDY_GUARD_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import {
   cusper as candyMachineCusper,
   PROGRAM_ID as CANDY_MACHINE_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-candy-machine-core';
+} from '@trezoaplex-foundation/tpl-candy-machine-core';
 import { defaultCandyGuardNames } from './guards';
 import { assert } from '@/utils';
 import { ErrorWithLogs, Program, PublicKey } from '@/types';

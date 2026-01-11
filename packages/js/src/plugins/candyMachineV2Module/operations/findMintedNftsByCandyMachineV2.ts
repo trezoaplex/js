@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { Metadata, Nft } from '../../nftModule';
 import { findCandyMachineV2CreatorPda } from '../pdas';
 import {
@@ -7,7 +7,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -70,7 +70,7 @@ export const findMintedNftsByCandyMachineV2OperationHandler: OperationHandler<Fi
   {
     handle: async (
       operation: FindMintedNftsByCandyMachineV2Operation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { candyMachine, version = 2 } = operation.input;

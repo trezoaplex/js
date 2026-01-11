@@ -1,4 +1,4 @@
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 
 export type Signer = KeypairSigner | IdentitySigner;
 

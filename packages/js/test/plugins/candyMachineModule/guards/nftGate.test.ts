@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -30,7 +30,7 @@ test('[candyMachineModule] nftGate guard: it allows minting when the payer owns 
   // And a loaded Candy Machine with an nftGate guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollection.address,
@@ -79,7 +79,7 @@ test('[candyMachineModule] nftGate guard: it allows minting when the NFT is not 
   // And a loaded Candy Machine with an nftGate guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollection.address,
@@ -136,7 +136,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer does
   // And a loaded Candy Machine with an nftGate guard on that collection.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollection.address,
@@ -182,7 +182,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer trie
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollectionB.address,
@@ -224,7 +224,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer trie
   // And a loaded Candy Machine with an nftGate guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollection.address,
@@ -258,7 +258,7 @@ test('[candyMachineModule] nftGate guard with bot tax: it charges a bot tax when
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -314,7 +314,7 @@ test('[candyMachineModule] nftGate guard: it fails if no mint settings are provi
   // And a loaded Candy Machine with an nftGate guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftGate: {
         requiredCollection: nftGateCollection.address,

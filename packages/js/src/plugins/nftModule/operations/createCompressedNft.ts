@@ -1,20 +1,20 @@
 import {
   Uses,
   PROGRAM_ID as TOKEN_METADATA_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   TokenProgramVersion,
   createMintToCollectionV1Instruction,
   getLeafAssetId,
   TokenStandard,
   PROGRAM_ID as BUBBLEGUM_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
   deserializeChangeLogEventV1,
-} from '@solana/spl-account-compression';
-import { PublicKey } from '@solana/web3.js';
+} from '@trezoa/spl-account-compression';
+import { PublicKey } from '@trezoa/web3.js';
 import { BN } from 'bn.js';
 import base58 from 'bs58';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
@@ -30,7 +30,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -46,7 +46,7 @@ const Key = 'CreateCompressedNftOperation' as const;
  *   .nfts()
  *   .createNft({
  *     name: 'My SFT',
- *     uri: 'https://example.com/my-nft',
+ *     uri: 'https://exatple.com/my-nft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *     tree: merkleTreeAccount
  *   };
@@ -98,7 +98,7 @@ export type CreateCompressedNftInput = {
   /**
    * The owner of a token account associated with the SFT to create.
    *
-   * This is completely optional as creating an SFT does not require
+   * This is cotpletely optional as creating an SFT does not require
    * the existence of a token account. When provided, an associated
    * token account will be created from the given owner.
    *
@@ -219,7 +219,7 @@ export const createCompressedNftOperationHandler: OperationHandler<CreateCompres
   {
     handle: async (
       operation: CreateCompressedNftOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const builder = await createCompressedNftBuilder(
@@ -381,7 +381,7 @@ export type CreateCompressedNftBuilderContext = Omit<
  *   .builders()
  *   .createCompressedNft({
  *     name: 'My SFT',
- *     uri: 'https://example.com/my-nft',
+ *     uri: 'https://exatple.com/my-nft',
  *     sellerFeeBasisPoints: 250, // 2.5%
  *     tree: merkleTreeAccount
  *   });
@@ -391,7 +391,7 @@ export type CreateCompressedNftBuilderContext = Omit<
  * @category Constructors
  */
 export const createCompressedNftBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateCompressedNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateCompressedNftBuilderContext>> => {

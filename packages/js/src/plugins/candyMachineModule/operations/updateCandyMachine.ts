@@ -4,7 +4,7 @@ import {
   createSetCollectionInstruction,
   createSetMintAuthorityInstruction,
   createUpdateInstruction as createUpdateCandyMachineInstruction,
-} from '@metaplex-foundation/mpl-candy-machine-core';
+} from '@trezoaplex-foundation/tpl-candy-machine-core';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import {
@@ -15,7 +15,7 @@ import {
   toCandyMachineData,
 } from '../models';
 import { MissingInputDataError, NoInstructionsToSendError } from '@/errors';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   BigNumber,
   Creator,
@@ -304,7 +304,7 @@ export const updateCandyMachineOperationHandler: OperationHandler<UpdateCandyMac
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: UpdateCandyMachineOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyMachineOutput> {
       const builder = updateCandyMachineBuilder(
@@ -371,7 +371,7 @@ export type UpdateCandyMachineBuilderParams<
 export const updateCandyMachineBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
@@ -446,7 +446,7 @@ export const updateCandyMachineBuilder = <
 const updateCandyMachineDataBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -502,7 +502,7 @@ const updateCandyMachineDataBuilder = <
 const updateCandyMachineCollectionBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   payer: Signer,
@@ -587,7 +587,7 @@ const updateCandyMachineCollectionBuilder = <
 const updateCandyGuardsBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   candyGuardAuthority: Signer,
   payer: Signer,
@@ -651,7 +651,7 @@ const updateCandyGuardsBuilder = <
 const updateCandyMachineMintAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -679,7 +679,7 @@ const updateCandyMachineMintAuthorityBuilder = <
 const updateCandyMachineAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -707,7 +707,7 @@ const updateCandyMachineAuthorityBuilder = <
 const updateCandyGuardAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   candyGuardAuthority: Signer,
   payer: Signer,

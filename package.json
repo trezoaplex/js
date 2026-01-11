@@ -1,19 +1,19 @@
 {
-  "name": "@metaplex-foundation/js",
+  "name": "@trezoaplex-foundation/js",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
   "license": "MIT",
-  "description": "Metaplex JavaScript SDK",
+  "description": "Trezoaplex JavaScript SDK",
   "keywords": [
     "nft",
     "metaplex",
-    "solana",
+    "trezoa",
     "blockchain"
   ],
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
-  "homepage": "https://metaplex.com",
+  "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
+  "homepage": "https://trezoaplex.com",
   "repository": {
     "url": "https://github.com/metaplex-foundation/js.git"
   },
@@ -42,11 +42,11 @@
     "@babel/preset-env": "^7.17.10",
     "@babel/preset-typescript": "^7.16.7",
     "@changesets/cli": "^2.24.4",
-    "@identity.com/solana-gateway-ts": "^0.9.0",
-    "@metaplex-foundation/amman": "^0.12.0",
-    "@metaplex-foundation/amman-client": "^0.2.2",
-    "@metaplex-foundation/beet": "^0.7.1",
-    "@metaplex-foundation/beet-solana": "^0.4.0",
+    "@identity.com/trezoa-gateway-ts": "^0.9.0",
+    "@trezoaplex-foundation/amman": "^0.12.0",
+    "@trezoaplex-foundation/amman-client": "^0.2.2",
+    "@trezoaplex-foundation/beet": "^0.7.1",
+    "@trezoaplex-foundation/beet-trezoa": "^0.4.0",
     "@rollup/plugin-babel": "^5.3.1",
     "@rollup/plugin-commonjs": "^22.0.0",
     "@rollup/plugin-json": "^4.1.0",

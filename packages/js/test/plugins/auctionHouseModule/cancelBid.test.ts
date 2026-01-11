@@ -1,30 +1,30 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
-  metaplex,
+  trezoaplex,
   killStuckProcess,
   createNft,
   assertThrows,
   createWallet,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { sol } from '@/types';
+import { trz } from '@/types';
 
 killStuckProcess();
 
 test('[auctionHouseModule] cancel a Private Bid on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we put a private bid on that NFT for 1 SOL.
+  // And we put a private bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
     tokenAccount: nft.token.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   t.false(bid.canceledAt);
@@ -47,16 +47,16 @@ test('[auctionHouseModule] cancel a Private Bid on an Auction House', async (t: 
 
 test('[auctionHouseModule] cancel a Public Bid on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we put a public bid on that NFT for 1 SOL.
+  // And we put a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we cancel the given bid.
@@ -69,19 +69,19 @@ test('[auctionHouseModule] cancel a Public Bid on an Auction House', async (t: T
 
 test('[auctionHouseModule] cancel a Private Bid on an Auctioneer Auction House', async (t: Test) => {
   // Given we have an Auctioneer Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const nft = await createNft(mx);
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // And we put a private bid on that NFT for 1 SOL.
+  // And we put a private bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
     tokenAccount: nft.token.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we cancel the given bid.
@@ -94,18 +94,18 @@ test('[auctionHouseModule] cancel a Private Bid on an Auctioneer Auction House',
 
 test('[auctionHouseModule] cancel a Public Bid on an Auctioneer Auction House', async (t: Test) => {
   // Given we have an Auctioneer Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const nft = await createNft(mx);
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // And we put a public bid on that NFT for 1 SOL.
+  // And we put a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we cancel the given bid.
@@ -118,25 +118,25 @@ test('[auctionHouseModule] cancel a Public Bid on an Auctioneer Auction House', 
 
 test('[auctionHouseModule] it throws an error if executing a sale with a canceled Bid', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we put a public bid on that NFT for 1 SOL.
+  // And we put a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // And we cancel the given bid.
@@ -162,18 +162,18 @@ test('[auctionHouseModule] it throws an error if executing a sale with a cancele
 
 test('[auctionHouseModule] it throws an error if Auctioneer Authority is not provided in Bid Cancel', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // And we put a public bid on that NFT for 1 SOL.
+  // And we put a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we cancel the bid but without providing Auctioneer Authority.

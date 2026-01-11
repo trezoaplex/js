@@ -1,4 +1,4 @@
-import { SystemProgram } from '@solana/web3.js';
+import { SystemProgram } from '@trezoa/web3.js';
 import { ProgramClient } from '../programModule';
 import {
   createAccountOperation,
@@ -7,15 +7,15 @@ import {
   transferSolOperationHandler,
 } from './operations';
 import { SystemClient } from './SystemClient';
-import type { MetaplexPlugin, Program } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { TrezoaplexPlugin, Program } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /**
  * @group Plugins
  */
 /** @group Plugins */
-export const systemModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const systemModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     // Program.
     const systemProgram = {
       name: 'SystemProgram',
@@ -40,8 +40,8 @@ export const systemModule = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     system(): SystemClient;
   }
 }

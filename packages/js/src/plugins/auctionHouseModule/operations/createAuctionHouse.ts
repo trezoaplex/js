@@ -2,8 +2,8 @@ import {
   AuthorityScope,
   createCreateAuctionHouseInstruction,
   createDelegateAuctioneerInstruction,
-} from '@metaplex-foundation/mpl-auction-house';
-import { PublicKey } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { WRAPPED_SOL_MINT } from '../../tokenModule';
 import { AUCTIONEER_ALL_SCOPES } from '../constants';
@@ -20,7 +20,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { ExpectedSignerError } from '@/errors';
 
 // -----------------
@@ -88,7 +88,7 @@ export type CreateAuctionHouseInput = {
 
   /**
    * The list of scopes available to the user in the Auctioneer.
-   * For example Bid, List, Execute Sale.
+   * For exatple Bid, List, Execute Sale.
    *
    * Only takes place when Auction House has Auctioneer enabled.
    *
@@ -167,7 +167,7 @@ export const createAuctionHouseOperationHandler: OperationHandler<CreateAuctionH
   {
     async handle(
       operation: CreateAuctionHouseOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateAuctionHouseOutput> {
       const builder = createAuctionHouseBuilder(
@@ -234,7 +234,7 @@ export type CreateAuctionHouseBuilderContext = Omit<
  * @category Constructors
  */
 export const createAuctionHouseBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateAuctionHouseBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateAuctionHouseBuilderContext> => {

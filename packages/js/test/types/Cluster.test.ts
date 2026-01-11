@@ -1,4 +1,4 @@
-import { clusterApiUrl } from '@solana/web3.js';
+import { clusterApiUrl } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import { Cluster, resolveClusterFromEndpoint } from '@/index';
 
@@ -9,40 +9,40 @@ const assertCluster = (t: Test, endpoint: string, expected: Cluster) => {
 test('[Cluster] it can be resolved from the connection', async (t: Test) => {
   // It can resolve the mainnet cluster.
   assertCluster(t, clusterApiUrl('mainnet-beta'), 'mainnet-beta');
-  assertCluster(t, 'https://api.mainnet-beta.solana.com', 'mainnet-beta');
-  assertCluster(t, 'https://api.mainnet-beta.solana.com/', 'mainnet-beta');
+  assertCluster(t, 'https://api.mainnet-beta.trezoa.com', 'mainnet-beta');
+  assertCluster(t, 'https://api.mainnet-beta.trezoa.com/', 'mainnet-beta');
   assertCluster(
     t,
-    'https://api.mainnet-beta.solana.com?foo=bar',
+    'https://api.mainnet-beta.trezoa.com?foo=bar',
     'mainnet-beta'
   );
-  assertCluster(t, 'http://api.mainnet-beta.solana.com', 'mainnet-beta');
-  assertCluster(t, 'http://api.mainnet-beta.solana.com/', 'mainnet-beta');
+  assertCluster(t, 'http://api.mainnet-beta.trezoa.com', 'mainnet-beta');
+  assertCluster(t, 'http://api.mainnet-beta.trezoa.com/', 'mainnet-beta');
   assertCluster(t, 'https://ssc-dao.genesysgo.net', 'mainnet-beta');
-  assertCluster(t, 'http://mainnet.solana.com/', 'custom');
+  assertCluster(t, 'http://mainnet.trezoa.com/', 'custom');
 
   // It can resolve the devnet cluster.
   assertCluster(t, clusterApiUrl('devnet'), 'devnet');
-  assertCluster(t, 'https://api.devnet.solana.com', 'devnet');
-  assertCluster(t, 'https://api.devnet.solana.com/', 'devnet');
-  assertCluster(t, 'https://api.devnet.solana.com?foo=bar', 'devnet');
-  assertCluster(t, 'http://api.devnet.solana.com', 'devnet');
-  assertCluster(t, 'http://api.devnet.solana.com/', 'devnet');
+  assertCluster(t, 'https://api.devnet.trezoa.com', 'devnet');
+  assertCluster(t, 'https://api.devnet.trezoa.com/', 'devnet');
+  assertCluster(t, 'https://api.devnet.trezoa.com?foo=bar', 'devnet');
+  assertCluster(t, 'http://api.devnet.trezoa.com', 'devnet');
+  assertCluster(t, 'http://api.devnet.trezoa.com/', 'devnet');
   assertCluster(
     t,
     'https://psytrbhymqlkfrhudd.dev.genesysgo.net:8899',
     'devnet'
   );
-  assertCluster(t, 'http://devnet.solana.com/', 'custom');
+  assertCluster(t, 'http://devnet.trezoa.com/', 'custom');
 
   // It can resolve the testnet cluster.
   assertCluster(t, clusterApiUrl('testnet'), 'testnet');
-  assertCluster(t, 'https://api.testnet.solana.com', 'testnet');
-  assertCluster(t, 'https://api.testnet.solana.com/', 'testnet');
-  assertCluster(t, 'https://api.testnet.solana.com?foo=bar', 'testnet');
-  assertCluster(t, 'http://api.testnet.solana.com', 'testnet');
-  assertCluster(t, 'http://api.testnet.solana.com/', 'testnet');
-  assertCluster(t, 'http://testnet.solana.com/', 'custom');
+  assertCluster(t, 'https://api.testnet.trezoa.com', 'testnet');
+  assertCluster(t, 'https://api.testnet.trezoa.com/', 'testnet');
+  assertCluster(t, 'https://api.testnet.trezoa.com?foo=bar', 'testnet');
+  assertCluster(t, 'http://api.testnet.trezoa.com', 'testnet');
+  assertCluster(t, 'http://api.testnet.trezoa.com/', 'testnet');
+  assertCluster(t, 'http://testnet.trezoa.com/', 'custom');
 
   // It can resolve local clusters.
   assertCluster(t, 'http://localhost', 'localnet');

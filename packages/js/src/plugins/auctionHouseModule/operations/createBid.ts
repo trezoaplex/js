@@ -5,8 +5,8 @@ import {
   createBuyInstruction,
   createPrintBidReceiptInstruction,
   createPublicBuyInstruction,
-} from '@metaplex-foundation/mpl-auction-house';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AuctioneerAuthorityRequiredError } from '../errors';
 import { AuctionHouse, Bid, LazyBid } from '../models';
@@ -28,7 +28,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -202,7 +202,7 @@ export type CreateBidOutput = {
 export const createBidOperationHandler: OperationHandler<CreateBidOperation> = {
   async handle(
     operation: CreateBidOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<CreateBidOutput> {
     const { auctionHouse } = operation.input;
@@ -290,7 +290,7 @@ export type CreateBidBuilderContext = Omit<CreateBidOutput, 'response' | 'bid'>;
  * @category Constructors
  */
 export const createBidBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateBidBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateBidBuilderContext>> => {
@@ -425,7 +425,7 @@ export const createBidBuilder = async (
     isSigner
   );
 
-  // Update the accounts to be signers since it's not covered properly by MPL due to its dynamic nature.
+  // Update the accounts to be signers since it's not covered properly by TPL due to its dynamic nature.
   buySigners.forEach((signer) => {
     const signerKeyIndex = buyInstruction.keys.findIndex(({ pubkey }) =>
       pubkey.equals(signer.publicKey)

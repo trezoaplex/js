@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test from 'tape';
 import {
@@ -23,7 +23,7 @@ import {
 killStuckProcess();
 
 test('[candyMachineModule] create candy guard with no guards', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new Candy Guard with no guards.
@@ -50,7 +50,7 @@ test('[candyMachineModule] create candy guard with no guards', async (t) => {
 });
 
 test('[candyMachineModule] create candy guard with all guards', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new Candy Guard with all guards.
@@ -197,7 +197,7 @@ test('[candyMachineModule] create candy guard with all guards', async (t) => {
 });
 
 test('[candyMachineModule] create candy guard with guard groups', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new Candy Guard with no guards.
@@ -329,7 +329,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
 });
 
 test('[candyMachineModule] it fails to create a group with a label that is too long', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // When we create a new Candy Guard with a group label that is too long.
@@ -352,7 +352,7 @@ test('[candyMachineModule] it fails to create a group with a label that is too l
 });
 
 test('[candyMachineModule] create candy guard with explicit authority', async (t) => {
-  // Given a Metaplex instance and an authority.
+  // Given a Trezoaplex instance and an authority.
   const mx = await metaplex();
   const authority = Keypair.generate().publicKey;
 
@@ -370,7 +370,7 @@ test('[candyMachineModule] create candy guard with explicit authority', async (t
 });
 
 test('[candyMachineModule] create candy guard with explicit payer', async (t) => {
-  // Given a Metaplex instance and a payer with some SOLs.
+  // Given a Trezoaplex instance and a payer with some SOLs.
   const mx = await metaplex();
   const payer = await createWallet(mx);
 

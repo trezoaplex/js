@@ -1,10 +1,10 @@
 import {
   createWithdrawFromTreasuryInstruction,
   WithdrawFromTreasuryInstructionAccounts,
-} from '@metaplex-foundation/mpl-auction-house';
+} from '@trezoaplex-foundation/tpl-auction-house';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { AuctionHouse } from '../models';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -24,10 +24,10 @@ const Key = 'WithdrawFromTreasuryAccountOperation' as const;
 
 /**
  * Transfers funds from Auction House Treasury Wallet to the Treasury Withdrawal Destination Wallet set on an Auction House creation.
- * By default Treasury Withdrawal Destination Wallet is set to `metaplex.identity()`.
+ * By default Treasury Withdrawal Destination Wallet is set to `trezoaplex.identity()`.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .withdrawFromTreasuryAccount({ auctionHouse, amount };
  * ```
@@ -69,13 +69,13 @@ export type WithdrawFromTreasuryAccountInput = {
   /**
    * The Auction House authority.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
   /**
    * Amount of funds to withdraw.
-   * This can either be in SOL or in the SPL token used by the Auction House as a currency.
+   * This can either be in TRZ or in the TPL token used by the Auction House as a currency.
    */
   amount: SolAmount | SplTokenAmount;
 };
@@ -97,14 +97,14 @@ export const withdrawFromTreasuryAccountOperationHandler: OperationHandler<Withd
   {
     handle: async (
       operation: WithdrawFromTreasuryAccountOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) =>
       withdrawFromTreasuryAccountBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions),
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions),
   };
 
 // -----------------
@@ -133,10 +133,10 @@ export type WithdrawFromTreasuryAccountBuilderContext = Omit<
 
 /**
  * Transfers funds from Auction House Treasury Wallet to the Treasury Withdrawal Destination Wallet set on an Auction House creation.
- * By default Treasury Withdrawal Destination Wallet is set to `metaplex.identity()`.
+ * By default Treasury Withdrawal Destination Wallet is set to `trezoaplex.identity()`.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .withdrawFromTreasuryAccount({ auctionHouse, amount });
@@ -146,21 +146,21 @@ export type WithdrawFromTreasuryAccountBuilderContext = Omit<
  * @category Constructors
  */
 export const withdrawFromTreasuryAccountBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: WithdrawFromTreasuryAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<WithdrawFromTreasuryAccountBuilderContext> => {
   // Data.
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     auctionHouse,
     amount,
     instructionKey,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
   } = params;
 
   // Accounts.
-  const auctionHouseTreasury = metaplex.auctionHouse().pdas().treasury({
+  const auctionHouseTreasury = trezoaplex.auctionHouse().pdas().treasury({
     auctionHouse: auctionHouse.address,
     programs,
   });

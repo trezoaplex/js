@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { toTokenAccount } from '../accounts';
 import { Token, toToken } from '../models/Token';
 import {
@@ -7,7 +7,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -55,7 +55,7 @@ export const findTokenByAddressOperationHandler: OperationHandler<FindTokenByAdd
   {
     handle: async (
       operation: FindTokenByAddressOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<Token> => {
       const { commitment } = scope;

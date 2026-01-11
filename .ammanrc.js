@@ -1,9 +1,9 @@
-const { LOCALHOST, tmpLedgerDir } = require('@metaplex-foundation/amman');
-const mplTokenMetadata = require('@metaplex-foundation/mpl-token-metadata');
-const mplCandyMachine = require('@metaplex-foundation/mpl-candy-machine');
-const mplAuctionHouse = require('@metaplex-foundation/mpl-auction-house');
-const mplCandyMachineCore = require('@metaplex-foundation/mpl-candy-machine-core');
-const mplCandyGuard = require('@metaplex-foundation/mpl-candy-guard');
+const { LOCALHOST, tmpLedgerDir } = require('@trezoaplex-foundation/amman');
+const tplTokenMetadata = require('@trezoaplex-foundation/tpl-token-metadata');
+const tplCandyMachine = require('@trezoaplex-foundation/tpl-candy-machine');
+const tplAuctionHouse = require('@trezoaplex-foundation/tpl-auction-house');
+const tplCandyMachineCore = require('@trezoaplex-foundation/tpl-candy-machine-core');
+const tplCandyGuard = require('@trezoaplex-foundation/tpl-candy-guard');
 const path = require('path');
 const MOCK_STORAGE_ID = 'js-next-sdk';
 
@@ -14,38 +14,38 @@ function localDeployPath(programName) {
 const programs = [
   {
     label: 'Token Metadata',
-    programId: mplTokenMetadata.PROGRAM_ADDRESS,
-    deployPath: localDeployPath('mpl_token_metadata'),
+    programId: tplTokenMetadata.PROGRAM_ADDRESS,
+    deployPath: localDeployPath('tpl_token_metadata'),
   },
   {
     label: 'Candy Machine V2',
-    programId: mplCandyMachine.PROGRAM_ADDRESS,
-    deployPath: localDeployPath('mpl_candy_machine'),
+    programId: tplCandyMachine.PROGRAM_ADDRESS,
+    deployPath: localDeployPath('tpl_candy_machine'),
   },
   {
     label: 'Auction House',
-    programId: mplAuctionHouse.PROGRAM_ADDRESS,
-    deployPath: localDeployPath('mpl_auction_house'),
+    programId: tplAuctionHouse.PROGRAM_ADDRESS,
+    deployPath: localDeployPath('tpl_auction_house'),
   },
   {
     label: 'Candy Machine V3',
-    programId: mplCandyMachineCore.PROGRAM_ADDRESS,
-    deployPath: localDeployPath('mpl_candy_machine_core'),
+    programId: tplCandyMachineCore.PROGRAM_ADDRESS,
+    deployPath: localDeployPath('tpl_candy_machine_core'),
   },
   {
     label: 'Candy Guard',
-    programId: mplCandyGuard.PROGRAM_ADDRESS,
-    deployPath: localDeployPath('mpl_candy_guard'),
+    programId: tplCandyGuard.PROGRAM_ADDRESS,
+    deployPath: localDeployPath('tpl_candy_guard'),
   },
   {
     label: 'Gateway',
     programId: 'gatem74V238djXdzWnJf94Wo1DcnuGkfijbf3AuBhfs',
-    deployPath: localDeployPath('solana_gateway_program'),
+    deployPath: localDeployPath('trezoa_gateway_program'),
   },
   {
     label: 'Token Auth Rules',
     programId: 'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg',
-    deployPath: localDeployPath('mpl_token_auth_rules'),
+    deployPath: localDeployPath('tpl_token_auth_rules'),
   },
 ];
 
@@ -62,11 +62,11 @@ module.exports = {
   },
   relay: {
     accountProviders: {
-      ...mplTokenMetadata.accountProviders,
-      ...mplCandyMachine.accountProviders,
-      // ...mplAuctionHouse.accountProviders,
-      ...mplCandyMachineCore.accountProviders,
-      ...mplCandyGuard.accountProviders,
+      ...tplTokenMetadata.accountProviders,
+      ...tplCandyMachine.accountProviders,
+      // ...tplAuctionHouse.accountProviders,
+      ...tplCandyMachineCore.accountProviders,
+      ...tplCandyGuard.accountProviders,
     },
   },
   storage: {

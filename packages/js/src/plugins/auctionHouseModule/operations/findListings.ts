@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { toListingReceiptAccount } from '../accounts';
 import { ListingReceiptGpaBuilder } from '../gpaBuilders';
 import { AuctionHouse, LazyListing, Listing, toLazyListing } from '../models';
@@ -8,7 +8,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -82,7 +82,7 @@ export const findListingsOperationHandler: OperationHandler<FindListingsOperatio
   {
     handle: async (
       operation: FindListingsOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindListingsOutput> => {
       const { commitment, programs } = scope;

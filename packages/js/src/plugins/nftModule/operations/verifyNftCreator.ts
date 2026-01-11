@@ -1,10 +1,10 @@
 import {
   VerificationArgs,
   createVerifyInstruction,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -78,7 +78,7 @@ export const verifyNftCreatorOperationHandler: OperationHandler<VerifyNftCreator
   {
     handle: async (
       operation: VerifyNftCreatorOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<VerifyNftCreatorOutput> => {
       return verifyNftCreatorBuilder(
@@ -119,7 +119,7 @@ export type VerifyNftCreatorBuilderParams = Omit<
  * @category Constructors
  */
 export const verifyNftCreatorBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: VerifyNftCreatorBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

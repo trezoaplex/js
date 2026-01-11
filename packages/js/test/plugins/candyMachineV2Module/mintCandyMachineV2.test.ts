@@ -1,12 +1,12 @@
 import test from 'tape';
 import spok, { Specifications } from 'spok';
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata';
-import { WhitelistMintMode } from '@metaplex-foundation/mpl-candy-machine';
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata';
+import { WhitelistMintMode } from '@trezoaplex-foundation/tpl-candy-machine';
 import {
   createNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
   spokSamePubkey,
 } from '../../helpers';
@@ -25,14 +25,14 @@ killStuckProcess();
 
 test('[candyMachineV2Module] it can mint from candy machine', async (t) => {
   // Given an existing Candy Machine with 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(2),
     symbol: 'CANDY',
     sellerFeeBasisPoints: 123,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -46,7 +46,7 @@ test('[candyMachineV2Module] it can mint from candy machine', async (t) => {
     model: 'nft',
     name: 'Degen #1',
     symbol: 'CANDY',
-    uri: 'https://example.com/degen/1',
+    uri: 'https://exatple.com/degen/1',
     sellerFeeBasisPoints: 123,
     tokenStandard: TokenStandard.NonFungible,
     isMutable: true,
@@ -85,13 +85,13 @@ test('[candyMachineV2Module] it can mint from candy machine', async (t) => {
 
 test('[candyMachineV2Module] it can mint from candy machine with a collection', async (t) => {
   // Given a Candy Machine with a set Collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collection = await createNft(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     goLiveDate: toDateTime(now().subn(24 * 60 * 60)), // Yesterday.
     itemsAvailable: toBigNumber(1),
     collection: collection.address,
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
   });
 
   // When we mint an NFT from that candy machine.
@@ -111,14 +111,14 @@ test('[candyMachineV2Module] it can mint from candy machine with a collection', 
 
 test('[candyMachineV2Module] it can mint from candy machine as another payer', async (t) => {
   // Given a loaded Candy Machine
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     goLiveDate: toDateTime(now().subn(24 * 60 * 60)), // Yesterday.
     itemsAvailable: toBigNumber(1),
     symbol: 'CANDY',
     sellerFeeBasisPoints: 123,
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
   });
 
   // When we mint an NFT from the candy machine.
@@ -146,11 +146,11 @@ test('[candyMachineV2Module] it can mint from candy machine as another payer', a
   );
 });
 
-test('[candyMachineV2Module] it can mint from candy machine with an SPL treasury', async (t) => {
+test('[candyMachineV2Module] it can mint from candy machine with an TPL treasury', async (t) => {
   // Given a mint accounts with two token accounts:
   // - One for the payer with an initial supply of 10 tokens "payerTokenAccount".
   // - One for the candy machine "treasuryTokenAccount".
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx);
   const { token: payerTokenAccount } = await mx
     .tokens()
@@ -171,8 +171,8 @@ test('[candyMachineV2Module] it can mint from candy machine with an SPL treasury
     tokenMint: mintTreasury.address,
     wallet: treasuryTokenAccount.address,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -204,7 +204,7 @@ test('[candyMachineV2Module] it can mint from candy machine even when we max out
   // Given a mint accounts with two token accounts:
   // - One for the payer with an initial supply of 10 tokens "payerTokenAccount".
   // - One for the candy machine "treasuryTokenAccount".
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx);
   const { token: payerTokenAccount } = await mx
     .tokens()
@@ -242,8 +242,8 @@ test('[candyMachineV2Module] it can mint from candy machine even when we max out
     whitelistMintSettings,
     collection: collection.address,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 

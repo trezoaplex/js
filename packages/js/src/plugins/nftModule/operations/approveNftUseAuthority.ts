@@ -1,7 +1,7 @@
-import { createApproveUseAuthorityInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { createApproveUseAuthorityInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -95,7 +95,7 @@ export const approveNftUseAuthorityOperationHandler: OperationHandler<ApproveNft
   {
     handle: async (
       operation: ApproveNftUseAuthorityOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveNftUseAuthorityOutput> => {
       return approveNftUseAuthorityBuilder(
@@ -136,7 +136,7 @@ export type ApproveNftUseAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const approveNftUseAuthorityBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: ApproveNftUseAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

@@ -1,15 +1,15 @@
 import { Blob, NFTStorage } from 'nft.storage';
 import { MemoryBlockStore } from 'ipfs-car/blockstore/memory';
-import { NFTStorageMetaplexor } from '@nftstorage/metaplex-auth';
+import { NFTStorageTrezoaplexor } from '@nftstorage/metaplex-auth';
 import {
-  MetaplexFile,
+  TrezoaplexFile,
   StorageDriver,
   lamports,
   Amount,
-  Metaplex,
+  Trezoaplex,
   Signer,
   isKeypairSigner,
-} from '@metaplex-foundation/js';
+} from '@trezoaplex-foundation/js';
 import {
   toDagPbLink,
   toDirectoryBlock,
@@ -27,8 +27,8 @@ export type NftStorageDriverOptions = {
   useGatewayUrls?: boolean;
 };
 
-export class NftStorageDriver implements StorageDriver {
-  readonly metaplex: Metaplex;
+export class NftStorageDriver itplements StorageDriver {
+  readonly metaplex: Trezoaplex;
   readonly identity?: Signer;
   readonly token?: string;
   readonly endpoint?: URL;
@@ -37,7 +37,7 @@ export class NftStorageDriver implements StorageDriver {
   batchSize: number;
   useGatewayUrls: boolean;
 
-  constructor(metaplex: Metaplex, options: NftStorageDriverOptions = {}) {
+  constructor(metaplex: Trezoaplex, options: NftStorageDriverOptions = {}) {
     this.metaplex = metaplex;
     this.identity = options.identity;
     this.token = options.token;
@@ -56,11 +56,11 @@ export class NftStorageDriver implements StorageDriver {
     return lamports(0);
   }
 
-  async upload(file: MetaplexFile): Promise<string> {
+  async upload(file: TrezoaplexFile): Promise<string> {
     return (await this.uploadAll([file]))[0];
   }
 
-  async uploadAll(files: MetaplexFile[]): Promise<string[]> {
+  async uploadAll(files: TrezoaplexFile[]): Promise<string[]> {
     if (this.batchSize <= 0) {
       throw new Error('batchSize must be greater than 0');
     }
@@ -69,7 +69,7 @@ export class NftStorageDriver implements StorageDriver {
     const blockstore = new MemoryBlockStore();
     const uris: string[] = [];
     const numBatches = Math.ceil(files.length / this.batchSize);
-    const batches: MetaplexFile[][] = new Array(numBatches)
+    const batches: TrezoaplexFile[][] = new Array(numBatches)
       .fill([])
       .map((_, i) => files.slice(i * this.batchSize, (i + 1) * this.batchSize));
 
@@ -92,7 +92,7 @@ export class NftStorageDriver implements StorageDriver {
       const { cid, car } = await toEncodedCar(batchBlock, blockstore);
 
       const options = { onStoredChunk: this.onStoredChunk };
-      const promise = isNFTStorageMetaplexor(client)
+      const promise = isNFTStorageTrezoaplexor(client)
         ? client.storeCar(cid, car, options)
         : client.storeCar(car, options);
 
@@ -102,7 +102,7 @@ export class NftStorageDriver implements StorageDriver {
     return uris;
   }
 
-  async client(): Promise<NFTStorage | NFTStorageMetaplexor> {
+  async client(): Promise<NFTStorage | NFTStorageTrezoaplexor> {
     if (this.token) {
       return new NFTStorage({
         token: this.token,
@@ -112,14 +112,14 @@ export class NftStorageDriver implements StorageDriver {
 
     const signer: Signer = this.identity ?? this.metaplex.identity();
     const authOptions = {
-      mintingAgent: '@metaplex-foundation/js-plugin-nft-storage',
-      solanaCluster: this.metaplex.cluster,
+      mintingAgent: '@trezoaplex-foundation/js-plugin-nft-storage',
+      trezoaCluster: this.metaplex.cluster,
       endpoint: this.endpoint,
     };
 
     return isKeypairSigner(signer)
-      ? NFTStorageMetaplexor.withSecretKey(signer.secretKey, authOptions)
-      : NFTStorageMetaplexor.withSigner(
+      ? NFTStorageTrezoaplexor.withSecretKey(signer.secretKey, authOptions)
+      : NFTStorageTrezoaplexor.withSigner(
           signer.signMessage.bind(signer),
           signer.publicKey.toBuffer(),
           authOptions
@@ -127,8 +127,8 @@ export class NftStorageDriver implements StorageDriver {
   }
 }
 
-const isNFTStorageMetaplexor = (
-  client: NFTStorage | NFTStorageMetaplexor
-): client is NFTStorageMetaplexor => {
+const isNFTStorageTrezoaplexor = (
+  client: NFTStorage | NFTStorageTrezoaplexor
+): client is NFTStorageTrezoaplexor => {
   return 'storeNFTFromFilesystem' in client;
 };

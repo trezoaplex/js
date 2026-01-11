@@ -2,19 +2,19 @@ import test from 'tape';
 
 import {
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   createNft,
   createWallet,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { sol } from '@/types';
+import { trz } from '@/types';
 import { LazyListing } from '@/plugins';
 
 killStuckProcess();
 
 test('[auctionHouseModule] find all listings', async (t) => {
   // Given we have an Auction House and 2 NFTs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const secondSeller = await createWallet(mx);
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
@@ -22,26 +22,26 @@ test('[auctionHouseModule] find all listings', async (t) => {
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And given we create a listing on first NFT for 1 SOL.
+  // And given we create a listing on first NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on second NFT for 1 SOL.
+  // And given we create a listing on second NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on third NFT for 1 SOL from different wallet.
+  // And given we create a listing on third NFT for 1 TRZ from different wallet.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: thirdNft.address,
     seller: secondSeller,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When I find all listings.
@@ -63,7 +63,7 @@ test('[auctionHouseModule] find all listings', async (t) => {
 
 test('[auctionHouseModule] find all lazy listings by seller', async (t) => {
   // Given we have an Auction House and 2 NFTs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const secondSeller = await createWallet(mx);
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
@@ -71,26 +71,26 @@ test('[auctionHouseModule] find all lazy listings by seller', async (t) => {
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And given we create a listing on first NFT for 1 SOL.
+  // And given we create a listing on first NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on second NFT for 1 SOL.
+  // And given we create a listing on second NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on third NFT for 1 SOL from different wallet.
+  // And given we create a listing on third NFT for 1 TRZ from different wallet.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: thirdNft.address,
     seller: secondSeller,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When I find all listings by seller.
@@ -113,24 +113,24 @@ test('[auctionHouseModule] find all lazy listings by seller', async (t) => {
 
 test('[auctionHouseModule] find all lazy listings by metadata', async (t) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And given we create a listing on first NFT for 1 SOL.
+  // And given we create a listing on first NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on second NFT for 1 SOL.
+  // And given we create a listing on second NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When I find all listings by metadata.
@@ -153,24 +153,24 @@ test('[auctionHouseModule] find all lazy listings by metadata', async (t) => {
 
 test('[auctionHouseModule] find all listings by mint', async (t) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And given we create a listing on first NFT for 1 SOL.
+  // And given we create a listing on first NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on second NFT for 1 SOL.
+  // And given we create a listing on second NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When I find all listings by mint.
@@ -193,7 +193,7 @@ test('[auctionHouseModule] find all listings by mint', async (t) => {
 
 test('[auctionHouseModule] when finding all lazy listings by seller, metadata & mint then metadata criteria is ignored', async (t) => {
   // Given we have an Auction House and 2 NFTs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const secondSeller = await createWallet(mx);
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
@@ -201,26 +201,26 @@ test('[auctionHouseModule] when finding all lazy listings by seller, metadata & 
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And given we create a listing on first NFT for 1 SOL.
+  // And given we create a listing on first NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on second NFT for 1 SOL.
+  // And given we create a listing on second NFT for 1 TRZ.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And given we create a listing on third NFT for 1 SOL from different wallet.
+  // And given we create a listing on third NFT for 1 TRZ from different wallet.
   await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: thirdNft.address,
     seller: secondSeller,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When I find all listings by seller, metadata and mint.

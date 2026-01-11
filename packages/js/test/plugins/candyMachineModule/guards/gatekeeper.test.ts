@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   addGatekeeper,
@@ -8,7 +8,7 @@ import {
   NetworkFeature,
   UserTokenExpiry,
   GatewayTokenData,
-} from '@identity.com/solana-gateway-ts';
+} from '@identity.com/trezoa-gateway-ts';
 import {
   assertThrows,
   createWallet,
@@ -20,7 +20,7 @@ import {
   assertAccountExists,
   DateTime,
   isEqualToAmount,
-  Metaplex,
+  Trezoaplex,
   now,
   Pda,
   PublicKey,
@@ -53,7 +53,7 @@ test('[candyMachineModule] gatekeeper guard: it allows minting via a gatekeeper 
   // And a loaded Candy Machine with a gatekeeper guard on that network.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -103,7 +103,7 @@ test('[candyMachineModule] gatekeeper guard: it defaults to calculating the gate
   // And a loaded Candy Machine with a gatekeeper guard on that network.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -142,7 +142,7 @@ test('[candyMachineModule] gatekeeper guard: it forbids minting when providing t
   // Given a loaded Candy Machine with a gatekeeper guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -189,7 +189,7 @@ test('[candyMachineModule] gatekeeper guard: it allows minting using gateway tok
   // And a loaded Candy Machine with a gatekeeper guard on that network.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -240,7 +240,7 @@ test('[candyMachineModule] gatekeeper guard: it forbids minting using gateway to
   // And a loaded Candy Machine with a gatekeeper guard on that network.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -292,7 +292,7 @@ test('[candyMachineModule] gatekeeper guard: it may immediately mark gateway tok
   // that mark tokens as expire after using them.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       gatekeeper: {
         network: gatekeeperNetwork.publicKey,
@@ -348,7 +348,7 @@ test('[candyMachineModule] gatekeeper guard with bot tax: it charges a bot tax w
   // Given a loaded Candy Machine with a gatekeeper guard and a botTax guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -387,7 +387,7 @@ test('[candyMachineModule] gatekeeper guard with bot tax: it charges a bot tax w
 });
 
 const createGatekeeperNetwork = async (
-  mx: Metaplex
+  mx: Trezoaplex
 ): Promise<{
   gatekeeperNetwork: Signer;
   gatekeeperAuthority: Signer;
@@ -432,7 +432,7 @@ const createGatekeeperNetwork = async (
 };
 
 const issueGatewayToken = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   gatekeeperNetwork: PublicKey,
   gatekeeperAuthority: Signer,
   payer: Signer,
@@ -471,7 +471,7 @@ const issueGatewayToken = async (
 };
 
 const getGatewayTokenData = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   gatewayTokenAccount: PublicKey
 ): Promise<GatewayTokenData> => {
   const account = await mx.rpc().getAccount(gatewayTokenAccount);

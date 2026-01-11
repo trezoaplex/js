@@ -1,10 +1,10 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import spok, { Specifications } from 'spok';
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
 import {
   assertThrows,
-  metaplex,
+  trezoaplex,
   killStuckProcess,
   createNft,
   spokSamePubkey,
@@ -12,29 +12,29 @@ import {
   createWallet,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { Pda, sol, token, Bid } from '@/index';
+import { Pda, trz, token, Bid } from '@/index';
 
 killStuckProcess();
 
 test('[auctionHouseModule] create a new public bid on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we create a public bid on that NFT for 6.5 SOL.
+  // When we create a public bid on that NFT for 6.5 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(6.5),
+    price: trz(6.5),
   });
 
   // Then we created and returned the new Bid with appropriate defaults.
   const expectedBid = {
     tradeStateAddress: spokSamePubkey(buyerTradeState),
-    price: spokSameAmount(sol(6.5)),
+    price: spokSameAmount(trz(6.5)),
     tokens: spokSameAmount(token(1)),
     auctionHouse: {
       address: spokSamePubkey(auctionHouse.address),
@@ -66,7 +66,7 @@ test('[auctionHouseModule] create a new public bid on an Auction House', async (
 
 test('[auctionHouseModule] create a new private bid by token account on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
   const auctionHouse = await createAuctionHouse(mx);
@@ -75,18 +75,18 @@ test('[auctionHouseModule] create a new private bid by token account on an Aucti
     owner: seller.publicKey,
   });
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
     tokenAccount: tokenAddress,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we created and returned the new Bid with appropriate defaults.
   const expectedBid = {
     tradeStateAddress: spokSamePubkey(buyerTradeState),
-    price: spokSameAmount(sol(1)),
+    price: spokSameAmount(trz(1)),
     tokens: spokSameAmount(token(1)),
     auctionHouse: {
       address: spokSamePubkey(auctionHouse.address),
@@ -113,24 +113,24 @@ test('[auctionHouseModule] create a new private bid by token account on an Aucti
 
 test('[auctionHouseModule] create a new private bid by seller account on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we created and returned the new Bid with appropriate defaults.
   const expectedBid = {
     tradeStateAddress: spokSamePubkey(buyerTradeState),
-    price: spokSameAmount(sol(1)),
+    price: spokSameAmount(trz(1)),
     tokens: spokSameAmount(token(1)),
     auctionHouse: {
       address: spokSamePubkey(auctionHouse.address),
@@ -157,24 +157,24 @@ test('[auctionHouseModule] create a new private bid by seller account on an Auct
 
 test('[auctionHouseModule] create private receipt-less bid but cannot fetch it afterwards by default', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
     printReceipt: false,
   });
 
   // Then we still get a bid model.
   t.equal(bid.tradeStateAddress, buyerTradeState);
-  t.same(bid.price, sol(1));
+  t.same(bid.price, trz(1));
   t.same(bid.tokens, token(1));
   t.false(bid.isPublic);
   t.false(bid.receiptAddress);
@@ -194,23 +194,23 @@ test('[auctionHouseModule] create private receipt-less bid but cannot fetch it a
 
 test('[auctionHouseModule] create public receipt-less bid but cannot fetch it afterwards by default', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // When we create a public bid on that NFT for 1 SOL.
+  // When we create a public bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
     printReceipt: false,
   });
 
   // Then we still get a bid model.
   t.equal(bid.tradeStateAddress, buyerTradeState);
-  t.same(bid.price, sol(1));
+  t.same(bid.price, trz(1));
   t.same(bid.tokens, token(1));
   t.ok(bid.isPublic);
 
@@ -229,7 +229,7 @@ test('[auctionHouseModule] create public receipt-less bid but cannot fetch it af
 
 test('[auctionHouseModule] create private receipt-less Auctioneer bid', async (t: Test) => {
   // Given we have an Auctioneer Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
@@ -237,18 +237,18 @@ test('[auctionHouseModule] create private receipt-less Auctioneer bid', async (t
 
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we created and returned the new Bid with appropriate defaults.
   t.equal(bid.tradeStateAddress, buyerTradeState);
-  t.same(bid.price, sol(1));
+  t.same(bid.price, trz(1));
   t.same(bid.tokens, token(1));
   t.false(bid.isPublic);
   t.false(bid.receiptAddress);
@@ -256,7 +256,7 @@ test('[auctionHouseModule] create private receipt-less Auctioneer bid', async (t
 
 test('[auctionHouseModule] create public receipt-less Auctioneer bid', async (t: Test) => {
   // Given we have an Auctioneer Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
@@ -264,24 +264,24 @@ test('[auctionHouseModule] create public receipt-less Auctioneer bid', async (t:
 
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // When we create a public bid on that NFT for 1 SOL.
+  // When we create a public bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we created and returned the new Bid with appropriate defaults.
   t.equal(bid.tradeStateAddress, buyerTradeState);
-  t.same(bid.price, sol(1));
+  t.same(bid.price, trz(1));
   t.same(bid.tokens, token(1));
   t.ok(bid.isPublic);
 });
 
 test('[auctionHouseModule] it throws an error if Buy is not included in Auctioneer scopes', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
@@ -292,13 +292,13 @@ test('[auctionHouseModule] it throws an error if Buy is not included in Auctione
     auctioneerScopes: [AuthorityScope.Sell],
   });
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const promise = mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we expect an error.
@@ -311,7 +311,7 @@ test('[auctionHouseModule] it throws an error if Buy is not included in Auctione
 
 test('[auctionHouseModule] it allows to Buy after Auctioneer scope update', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
@@ -329,13 +329,13 @@ test('[auctionHouseModule] it allows to Buy after Auctioneer scope update', asyn
     auctioneerScopes: [AuthorityScope.Sell, AuthorityScope.Buy],
   });
 
-  // When we create a private bid on that NFT for 1 SOL.
+  // When we create a private bid on that NFT for 1 TRZ.
   const { bid, buyerTradeState } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we still get a listing model.
@@ -344,7 +344,7 @@ test('[auctionHouseModule] it allows to Buy after Auctioneer scope update', asyn
 
 test('[auctionHouseModule] it throws an error if Auctioneer Authority is not provided in Auctioneer Bid', async (t: Test) => {
   // Given we have an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const seller = await createWallet(mx);
   const nft = await createNft(mx, { tokenOwner: seller.publicKey });
 
@@ -352,12 +352,12 @@ test('[auctionHouseModule] it throws an error if Auctioneer Authority is not pro
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // And we create a private bid on that NFT for 1 SOL without providing auctioneerAuthority.
+  // And we create a private bid on that NFT for 1 TRZ without providing auctioneerAuthority.
   const promise = mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: nft.address,
     seller: seller.publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // Then we expect an error.

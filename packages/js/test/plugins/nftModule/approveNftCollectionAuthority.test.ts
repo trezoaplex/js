@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
@@ -14,7 +14,7 @@ import { Nft } from '@/index';
 killStuckProcess();
 
 test('[nftModule] it can approve a collection authority for a given NFT', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with an unverified collection.

@@ -1,10 +1,10 @@
 import { Buffer } from 'buffer';
-import * as beet from '@metaplex-foundation/beet';
+import * as beet from '@trezoaplex-foundation/beet';
 import {
   FreezeInstruction,
   FreezeSolPayment,
   freezeSolPaymentBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import {
   MintOwnerMustBeMintPayerError,
   UnrecognizePathForRouteInstructionError,
@@ -26,7 +26,7 @@ import {
 
 /**
  * The freezeSolPayment guard allows minting frozen NFTs by charging
- * the payer an amount in SOL. Frozen NFTs cannot be transferred
+ * the payer an amount in TRZ. Frozen NFTs cannot be transferred
  * or listed on any marketplaces until thawed.
  *
  * The funds are transferred to a freeze escrow until all NFTs are thaw,
@@ -41,7 +41,7 @@ import {
  * the instructions that can be executed against this guard.
  */
 export type FreezeSolPaymentGuardSettings = {
-  /** The amount in SOL to charge for. */
+  /** The amount in TRZ to charge for. */
   amount: SolAmount;
 
   /** The configured destination address to send the funds to. */
@@ -58,7 +58,7 @@ export type FreezeSolPaymentGuardSettings = {
  * any NFTs can be minted.
  *
  * ```ts
- * await metaplex.candyMachines().callGuardRoute({
+ * await trezoaplex.candyMachines().callGuardRoute({
  *   candyMachine,
  *   guard: 'freezeSolPayment',
  *   settings: {
@@ -80,7 +80,7 @@ export type FreezeSolPaymentGuardSettings = {
  * thaw all NFTs as soon as possible.
  *
  * ```ts
- * await metaplex.candyMachines().callGuardRoute({
+ * await trezoaplex.candyMachines().callGuardRoute({
  *   candyMachine,
  *   guard: 'freezeSolPayment',
  *   settings: {
@@ -96,7 +96,7 @@ export type FreezeSolPaymentGuardSettings = {
  * configured destination address once all NFTs have been thawed.
  *
  * ```ts
- * await metaplex.candyMachines().callGuardRoute({
+ * await trezoaplex.candyMachines().callGuardRoute({
  *   candyMachine,
  *   guard: 'freezeSolPayment',
  *   settings: {
@@ -161,7 +161,7 @@ export const freezeSolPaymentGuardManifest: CandyGuardManifest<
     })
   ),
   mintSettingsParser: ({
-    metaplex,
+    trezoaplex,
     settings,
     owner,
     payer,
@@ -174,13 +174,13 @@ export const freezeSolPaymentGuardManifest: CandyGuardManifest<
       throw new MintOwnerMustBeMintPayerError('freezeSolPayment');
     }
 
-    const freezeEscrow = metaplex.candyMachines().pdas().freezeEscrow({
+    const freezeEscrow = trezoaplex.candyMachines().pdas().freezeEscrow({
       destination: settings.destination,
       candyMachine,
       candyGuard,
       programs,
     });
-    const nftAta = metaplex.tokens().pdas().associatedTokenAccount({
+    const nftAta = trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mint.publicKey,
       owner: payer.publicKey,
       programs,
@@ -221,7 +221,7 @@ export const freezeSolPaymentGuardManifest: CandyGuardManifest<
 };
 
 function initializeRouteInstruction({
-  metaplex,
+  trezoaplex,
   settings,
   routeSettings,
   candyMachine,
@@ -232,13 +232,13 @@ function initializeRouteInstruction({
   FreezeSolPaymentGuardRouteSettings
 >) {
   assert(routeSettings.path === 'initialize');
-  const freezeEscrow = metaplex.candyMachines().pdas().freezeEscrow({
+  const freezeEscrow = trezoaplex.candyMachines().pdas().freezeEscrow({
     destination: settings.destination,
     candyMachine,
     candyGuard,
     programs,
   });
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   const args = Buffer.alloc(9);
   beet.u8.write(args, 0, FreezeInstruction.Initialize);
@@ -267,7 +267,7 @@ function initializeRouteInstruction({
 }
 
 function thawRouteInstruction({
-  metaplex,
+  trezoaplex,
   settings,
   routeSettings,
   candyMachine,
@@ -278,23 +278,23 @@ function thawRouteInstruction({
   FreezeSolPaymentGuardRouteSettings
 >) {
   assert(routeSettings.path === 'thaw');
-  const freezeEscrow = metaplex.candyMachines().pdas().freezeEscrow({
+  const freezeEscrow = trezoaplex.candyMachines().pdas().freezeEscrow({
     destination: settings.destination,
     candyMachine,
     candyGuard,
     programs,
   });
-  const nftAta = metaplex.tokens().pdas().associatedTokenAccount({
+  const nftAta = trezoaplex.tokens().pdas().associatedTokenAccount({
     mint: routeSettings.nftMint,
     owner: routeSettings.nftOwner,
     programs,
   });
-  const nftEdition = metaplex.nfts().pdas().masterEdition({
+  const nftEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: routeSettings.nftMint,
     programs,
   });
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   const args = Buffer.alloc(1);
   beet.u8.write(args, 0, FreezeInstruction.Thaw);
@@ -342,7 +342,7 @@ function thawRouteInstruction({
 }
 
 function unlockFundsRouteInstruction({
-  metaplex,
+  trezoaplex,
   settings,
   routeSettings,
   candyMachine,
@@ -353,13 +353,13 @@ function unlockFundsRouteInstruction({
   FreezeSolPaymentGuardRouteSettings
 >) {
   assert(routeSettings.path === 'unlockFunds');
-  const freezeEscrow = metaplex.candyMachines().pdas().freezeEscrow({
+  const freezeEscrow = trezoaplex.candyMachines().pdas().freezeEscrow({
     destination: settings.destination,
     candyMachine,
     candyGuard,
     programs,
   });
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   const args = Buffer.alloc(1);
   beet.u8.write(args, 0, FreezeInstruction.UnlockFunds);

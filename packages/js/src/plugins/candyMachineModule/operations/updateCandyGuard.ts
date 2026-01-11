@@ -1,10 +1,10 @@
-import { createUpdateInstruction } from '@metaplex-foundation/mpl-candy-guard';
-import type { PublicKey } from '@solana/web3.js';
+import { createUpdateInstruction } from '@trezoaplex-foundation/tpl-candy-guard';
+import type { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import { TransactionBuilder, TransactionBuilderOptions } from '@/utils';
 import { Operation, OperationHandler, OperationScope, Signer } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -115,7 +115,7 @@ export const updateCandyGuardOperationHandler: OperationHandler<UpdateCandyGuard
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: UpdateCandyGuardOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyGuardOutput> {
       return updateCandyGuardBuilder<T>(
@@ -168,7 +168,7 @@ export type UpdateCandyGuardBuilderParams<
 export const updateCandyGuardBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyGuardBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

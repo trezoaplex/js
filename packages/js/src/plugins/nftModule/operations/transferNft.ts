@@ -1,5 +1,5 @@
-import { createTransferInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+import { createTransferInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   getSignerFromTokenMetadataAuthority,
@@ -25,7 +25,7 @@ import {
   useOperation,
   TransferNftCompressionParam,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 const TOKEN_AUTH_RULES_ID = new PublicKey(
   'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
@@ -155,7 +155,7 @@ export const transferNftOperationHandler: OperationHandler<TransferNftOperation>
   {
     handle: async (
       operation: TransferNftOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TransferNftOutput> => {
       // handle the case of transferring compressed nfts
@@ -217,7 +217,7 @@ export type TransferNftBuilderParams = Omit<
  * @category Constructors
  */
 export const transferNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: TransferNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

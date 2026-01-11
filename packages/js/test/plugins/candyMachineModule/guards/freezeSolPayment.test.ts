@@ -1,13 +1,13 @@
-import { Keypair, PublicKey } from '@solana/web3.js';
-import { FreezeEscrow } from '@metaplex-foundation/mpl-candy-guard';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
+import { FreezeEscrow } from '@trezoaplex-foundation/tpl-candy-guard';
 import test, { Test } from 'tape';
-import { AccountState } from '@solana/spl-token';
+import { AccountState } from '@trezoa/tpl-token';
 import spok from 'spok';
 import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
   spokSamePubkey,
 } from '../../../helpers';
@@ -19,28 +19,28 @@ import {
 import {
   CandyMachine,
   isEqualToAmount,
-  Metaplex,
+  Trezoaplex,
   Signer,
-  sol,
+  trz,
   toBigNumber,
 } from '@/index';
 
 killStuckProcess();
 
-test('[candyMachineModule] freezeSolPayment guard: it transfers SOL to an escrow account and freezes the NFT', async (t) => {
+test('[candyMachineModule] freezeSolPayment guard: it transfers TRZ to an escrow account and freezes the NFT', async (t) => {
   // Given a loaded Candy Machine with a freezeSolPayment guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -86,7 +86,7 @@ test('[candyMachineModule] freezeSolPayment guard: it transfers SOL to an escrow
   const treasuryEscrow = getFreezeEscrow(mx, candyMachine, treasury);
   const treasuryEscrowBalance = await mx.rpc().getBalance(treasuryEscrow);
   t.true(
-    isEqualToAmount(treasuryEscrowBalance, sol(1), sol(0.1)),
+    isEqualToAmount(treasuryEscrowBalance, trz(1), trz(0.1)),
     'treasury escrow received SOLs'
   );
 
@@ -108,20 +108,20 @@ test('[candyMachineModule] freezeSolPayment guard: it transfers SOL to an escrow
 
   // And the payer lost SOLs.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(9), sol(0.1)), 'payer lost SOLs');
+  t.true(isEqualToAmount(payerBalance, trz(9), trz(0.1)), 'payer lost SOLs');
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it can thaw an NFT once all NFTs are minted', async (t) => {
   // Given a loaded Candy Machine with an initialized
   // freezeSolPayment guard with only one item.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -143,14 +143,14 @@ test('[candyMachineModule] freezeSolPayment guard: it can thaw an NFT once all N
 
 test('[candyMachineModule] freezeSolPayment guard: it can unlock funds once all NFTs have been thawed', async (t) => {
   // Given a loaded Candy Machine with an initialized freezeSolPayment guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -175,7 +175,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can unlock funds once all 
   // Then the destination wallet received the funds.
   const treasuryBalance = await mx.rpc().getBalance(treasury.publicKey);
   t.true(
-    isEqualToAmount(treasuryBalance, sol(1), sol(0.1)),
+    isEqualToAmount(treasuryBalance, trz(1), trz(0.1)),
     'treasury received SOLs'
   );
 
@@ -183,21 +183,21 @@ test('[candyMachineModule] freezeSolPayment guard: it can unlock funds once all 
   const treasuryEscrow = getFreezeEscrow(mx, candyMachine, treasury);
   const treasuryEscrowBalance = await mx.rpc().getBalance(treasuryEscrow);
   t.true(
-    isEqualToAmount(treasuryEscrowBalance, sol(0)),
+    isEqualToAmount(treasuryEscrowBalance, trz(0)),
     'treasury escrow received SOLs'
   );
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it cannot unlock funds if not all NFTs have been thawed', async (t) => {
   // Given a loaded Candy Machine with an initialized freezeSolPayment guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -227,7 +227,7 @@ test('[candyMachineModule] freezeSolPayment guard: it cannot unlock funds if not
 
   // And the destination wallet did not receive any funds.
   const treasuryBalance = await mx.rpc().getBalance(treasury.publicKey);
-  t.true(isEqualToAmount(treasuryBalance, sol(0)), 'treasury received no SOLs');
+  t.true(isEqualToAmount(treasuryBalance, trz(0)), 'treasury received no SOLs');
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze escrow and reuse the same ones', async (t) => {
@@ -236,7 +236,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
   // - Group A and Group B use the same destination (and thus freeze escrow).
   // - Group C uses a different destination than group A and B.
   // - Group D does not use a freezeSolPayment guard at all.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryAB = Keypair.generate();
   const treasuryC = Keypair.generate();
   const treasuryD = Keypair.generate();
@@ -244,10 +244,10 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
     itemsAvailable: toBigNumber(4),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-      { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+      { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
     ],
     guards: {},
     groups: [
@@ -255,7 +255,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
         label: 'GROUPA',
         guards: {
           freezeSolPayment: {
-            amount: sol(0.5),
+            amount: trz(0.5),
             destination: treasuryAB.publicKey,
           },
         },
@@ -264,7 +264,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
         label: 'GROUPB',
         guards: {
           freezeSolPayment: {
-            amount: sol(1),
+            amount: trz(1),
             destination: treasuryAB.publicKey,
           },
         },
@@ -273,7 +273,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
         label: 'GROUPC',
         guards: {
           freezeSolPayment: {
-            amount: sol(2),
+            amount: trz(2),
             destination: treasuryC.publicKey,
           },
         },
@@ -282,7 +282,7 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
         label: 'GROUPD',
         guards: {
           solPayment: {
-            amount: sol(3),
+            amount: trz(3),
             destination: treasuryD.publicKey,
           },
         },
@@ -304,10 +304,10 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
 
   // When we mint all 4 NFTs via each group.
   const payer = await createWallet(mx, 10);
-  const nftA = await mintNft(mx, candyMachine, collection, payer, 'GROUPA'); // 0.5 SOL
-  const nftB = await mintNft(mx, candyMachine, collection, payer, 'GROUPB'); // 1 SOL
-  const nftC = await mintNft(mx, candyMachine, collection, payer, 'GROUPC'); // 2 SOL
-  const nftD = await mintNft(mx, candyMachine, collection, payer, 'GROUPD'); // 3 SOL
+  const nftA = await mintNft(mx, candyMachine, collection, payer, 'GROUPA'); // 0.5 TRZ
+  const nftB = await mintNft(mx, candyMachine, collection, payer, 'GROUPB'); // 1 TRZ
+  const nftC = await mintNft(mx, candyMachine, collection, payer, 'GROUPC'); // 2 TRZ
+  const nftD = await mintNft(mx, candyMachine, collection, payer, 'GROUPD'); // 3 TRZ
 
   // Then all NFTs except for group D have been frozen.
   t.equal(nftA.token.state, AccountState.Frozen, 'NFT A is frozen');
@@ -321,18 +321,18 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
   const treasuryEscrowBalanceAB = await mx.rpc().getBalance(treasuryEscrowAB);
   const treasuryEscrowBalanceC = await mx.rpc().getBalance(treasuryEscrowC);
   t.true(
-    isEqualToAmount(treasuryEscrowBalanceAB, sol(1.5), sol(0.1)),
+    isEqualToAmount(treasuryEscrowBalanceAB, trz(1.5), trz(0.1)),
     'treasury AB escrow received SOLs'
   );
   t.true(
-    isEqualToAmount(treasuryEscrowBalanceC, sol(2), sol(0.1)),
+    isEqualToAmount(treasuryEscrowBalanceC, trz(2), trz(0.1)),
     'treasury C escrow received SOLs'
   );
 
   // And the payer lost SOLs.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(10 - 6.5), sol(0.1)),
+    isEqualToAmount(payerBalance, trz(10 - 6.5), trz(0.1)),
     'payer lost SOLs'
   );
 
@@ -372,15 +372,15 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
   const treasuryBalanceC = await mx.rpc().getBalance(treasuryC.publicKey);
   const treasuryBalanceD = await mx.rpc().getBalance(treasuryD.publicKey);
   t.true(
-    isEqualToAmount(treasuryBalanceAB, sol(1.5), sol(0.1)),
+    isEqualToAmount(treasuryBalanceAB, trz(1.5), trz(0.1)),
     'treasury AB received the funds'
   );
   t.true(
-    isEqualToAmount(treasuryBalanceC, sol(2), sol(0.1)),
+    isEqualToAmount(treasuryBalanceC, trz(2), trz(0.1)),
     'treasury C  received the funds'
   );
   t.true(
-    isEqualToAmount(treasuryBalanceD, sol(3), sol(0.1)),
+    isEqualToAmount(treasuryBalanceD, trz(3), trz(0.1)),
     'treasury D  received the funds'
   );
 
@@ -388,25 +388,25 @@ test('[candyMachineModule] freezeSolPayment guard: it can have multiple freeze e
   const newEscrowBalanceAB = await mx.rpc().getBalance(treasuryEscrowAB);
   const newEscrowBalanceC = await mx.rpc().getBalance(treasuryEscrowC);
   t.true(
-    isEqualToAmount(newEscrowBalanceAB, sol(0)),
+    isEqualToAmount(newEscrowBalanceAB, trz(0)),
     'treasury AB escrow is empty'
   );
   t.true(
-    isEqualToAmount(newEscrowBalanceC, sol(0)),
+    isEqualToAmount(newEscrowBalanceC, trz(0)),
     'treasury C escrow is empty'
   );
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the freeze escrow was not initialized', async (t) => {
   // Given a loaded Candy Machine with a freezeSolPayment guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -425,29 +425,29 @@ test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the freez
   // Then we expect an error.
   await assertThrows(t, promise, /Freeze must be initialized/);
 
-  // And the payer didn't loose any SOL.
+  // And the payer didn't loose any TRZ.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(10)), 'payer did not lose SOLs');
+  t.true(isEqualToAmount(payerBalance, trz(10)), 'payer did not lose SOLs');
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the payer does not have enough funds', async (t) => {
   // Given a loaded Candy Machine with an initialized
   // freezeSolPayment guard costing 5 SOLs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(5),
+        amount: trz(5),
         destination: treasury.publicKey,
       },
     },
   });
   await initFreezeEscrow(mx, candyMachine);
 
-  // When we mint from it using a payer that only has 4 SOL.
+  // When we mint from it using a payer that only has 4 TRZ.
   const payer = await createWallet(mx, 4);
   const promise = mx.candyMachines().mint(
     {
@@ -458,23 +458,23 @@ test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the payer
   );
 
   // Then we expect an error.
-  await assertThrows(t, promise, /Not enough SOL to pay for the mint/);
+  await assertThrows(t, promise, /Not enough TRZ to pay for the mint/);
 
-  // And the payer didn't loose any SOL.
+  // And the payer didn't loose any TRZ.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(4)), 'payer did not lose SOLs');
+  t.true(isEqualToAmount(payerBalance, trz(4)), 'payer did not lose SOLs');
 });
 
 test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the owner is not the payer', async (t) => {
   // Given a loaded Candy Machine with an initialized freezeSolPayment guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -503,18 +503,18 @@ test('[candyMachineModule] freezeSolPayment guard: it fails to mint if the owner
 
 test('[candyMachineModule] freezeSolPayment guard with bot tax: it charges a bot tax if something goes wrong', async (t) => {
   // Given a loaded Candy Machine with a freezeSolPayment guard and a botTax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       freezeSolPayment: {
-        amount: sol(1),
+        amount: trz(1),
         destination: treasury.publicKey,
       },
     },
@@ -536,13 +536,13 @@ test('[candyMachineModule] freezeSolPayment guard with bot tax: it charges a bot
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });
 
 const getFreezeEscrow = (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   destination: Signer
 ) => {
@@ -554,7 +554,7 @@ const getFreezeEscrow = (
 };
 
 const getFrozenCount = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   destination: Signer
 ) => {
@@ -568,7 +568,7 @@ const getFrozenCount = async (
 
 const assertFrozenCount = async (
   t: Test,
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   destination: Signer,
   expected: number
@@ -578,7 +578,7 @@ const assertFrozenCount = async (
 };
 
 const initFreezeEscrow = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   group?: string
 ) => {
@@ -595,7 +595,7 @@ const initFreezeEscrow = async (
 };
 
 const mintNft = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   collection: { updateAuthority: Signer },
   payer?: Signer,
@@ -613,7 +613,7 @@ const mintNft = async (
 };
 
 const thawNft = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   nftMint: PublicKey,
   nftOwner: PublicKey,
@@ -632,7 +632,7 @@ const thawNft = async (
 };
 
 const unlockFunds = async (
-  mx: Metaplex,
+  mx: Trezoaplex,
   candyMachine: CandyMachine,
   group?: string
 ) => {

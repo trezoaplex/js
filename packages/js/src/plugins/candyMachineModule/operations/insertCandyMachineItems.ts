@@ -1,4 +1,4 @@
-import { createAddConfigLinesInstruction } from '@metaplex-foundation/mpl-candy-machine-core';
+import { createAddConfigLinesInstruction } from '@trezoaplex-foundation/tpl-candy-machine-core';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { assertAllItemConstraints, assertCanAdd } from '../asserts';
 import { CandyMachine, CandyMachineItem } from '../models';
@@ -10,7 +10,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -30,9 +30,9 @@ const Key = 'InsertCandyMachineItemsOperation' as const;
  *   .insertItems({
  *     candyMachine,
  *     items: [
- *       { name: 'My NFT #1', uri: 'https://example.com/nft1' },
- *       { name: 'My NFT #2', uri: 'https://example.com/nft2' },
- *       { name: 'My NFT #3', uri: 'https://example.com/nft3' },
+ *       { name: 'My NFT #1', uri: 'https://exatple.com/nft1' },
+ *       { name: 'My NFT #2', uri: 'https://exatple.com/nft2' },
+ *       { name: 'My NFT #3', uri: 'https://exatple.com/nft3' },
  *     ],
  *   };
  * ```
@@ -85,9 +85,9 @@ export type InsertCandyMachineItemsInput = {
    * Important: If your config line settings use prefixes, you must
    * only provide the part of the name or URI that comes after theses prefixes.
    *
-   * For example, if your config line settings use the following prefixes:
+   * For exatple, if your config line settings use the following prefixes:
    * - `prefixName`: `My NFT #`
-   * - `prefixUri`: `https://example.com/nfts/`
+   * - `prefixUri`: `https://exatple.com/nfts/`
    *
    * Then, an item to insert could be: `{ name: '1', uri: '1.json' }`.
    *
@@ -99,7 +99,7 @@ export type InsertCandyMachineItemsInput = {
    * The index we should use to insert the new items. This refers to the
    * index of the first item to insert and the others will follow after it.
    *
-   * By defaults, this uses the `itemsLoaded` property so items are simply
+   * By defaults, this uses the `itemsLoaded` property so items are sitply
    * appended to the current items.
    *
    * @defaultValue `candyMachine.itemsLoaded`
@@ -124,7 +124,7 @@ export const insertCandyMachineItemsOperationHandler: OperationHandler<InsertCan
   {
     async handle(
       operation: InsertCandyMachineItemsOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<InsertCandyMachineItemsOutput> {
       return insertCandyMachineItemsBuilder(
@@ -167,7 +167,7 @@ export type InsertCandyMachineItemsBuilderParams = Omit<
  * @category Constructors
  */
 export const insertCandyMachineItemsBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: InsertCandyMachineItemsBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

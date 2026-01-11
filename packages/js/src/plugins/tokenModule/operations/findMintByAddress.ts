@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import { toMintAccount } from '../accounts';
 import { Mint, toMint } from '../models/Mint';
 import {
@@ -7,7 +7,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -55,7 +55,7 @@ export const findMintByAddressOperationHandler: OperationHandler<FindMintByAddre
   {
     handle: async (
       operation: FindMintByAddressOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { commitment } = scope;

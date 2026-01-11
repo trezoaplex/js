@@ -3,10 +3,10 @@ import {
   createVerifyCollectionInstruction,
   createVerifyInstruction,
   createVerifySizedCollectionItemInstruction,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -117,7 +117,7 @@ export const verifyNftCollectionOperationHandler: OperationHandler<VerifyNftColl
   {
     handle: async (
       operation: VerifyNftCollectionOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<VerifyNftCollectionOutput> => {
       return verifyNftCollectionBuilder(
@@ -158,7 +158,7 @@ export type VerifyNftCollectionBuilderParams = Omit<
  * @category Constructors
  */
 export const verifyNftCollectionBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: VerifyNftCollectionBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

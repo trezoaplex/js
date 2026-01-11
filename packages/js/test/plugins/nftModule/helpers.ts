@@ -1,5 +1,5 @@
 import { Test } from 'tape';
-import { Metaplex, Nft } from '@/index';
+import { Trezoaplex, Nft } from '@/index';
 
 export const assertCollectionHasSize = (
   t: Test,
@@ -15,7 +15,7 @@ export const assertCollectionHasSize = (
 
 export const assertRefreshedCollectionHasSize = async (
   t: Test,
-  mx: Metaplex,
+  mx: Trezoaplex,
   collectionNft: Nft,
   expectedSize: number
 ) => {

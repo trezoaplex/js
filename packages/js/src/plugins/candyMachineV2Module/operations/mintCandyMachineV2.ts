@@ -1,14 +1,14 @@
 import {
   createMintNftInstruction,
   createSetCollectionDuringMintInstruction,
-} from '@metaplex-foundation/mpl-candy-machine';
+} from '@trezoaplex-foundation/tpl-candy-machine';
 import {
   Keypair,
   PublicKey,
   SYSVAR_CLOCK_PUBKEY,
   SYSVAR_INSTRUCTIONS_PUBKEY,
   SYSVAR_SLOT_HASHES_PUBKEY,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { NftWithToken } from '../../nftModule';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { parseCandyMachineV2CollectionAccount } from '../accounts';
@@ -30,7 +30,7 @@ import {
   token,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -42,7 +42,7 @@ const Key = 'MintCandyMachineV2Operation' as const;
  * Mint an NFT from an existing Candy Machine.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .candyMachinesV2()
  *   .mint({ candyMachine };
  * ```
@@ -102,7 +102,7 @@ export type MintCandyMachineV2Input = {
   /**
    * The owner of the minted NFT.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   newOwner?: PublicKey;
 
@@ -122,7 +122,7 @@ export type MintCandyMachineV2Input = {
    * The token account that should pay for the minted NFT.
    *
    * This is only relevant when the Candy Machine uses a mint treasury
-   * (i.e. payments are made using SPL tokens and not SOL).
+   * (i.e. payments are made using TPL tokens and not TRZ).
    *
    * @defaultValue associated token address of `payer` and
    * `candyMachine.tokenMintAddress`.
@@ -167,28 +167,28 @@ export const mintCandyMachineV2OperationHandler: OperationHandler<MintCandyMachi
   {
     async handle(
       operation: MintCandyMachineV2Operation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MintCandyMachineV2Output> {
       assertCanMintCandyMachineV2(operation.input.candyMachine, scope.payer);
 
       const builder = await mintCandyMachineV2Builder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
       let nft: NftWithToken;
       try {
-        nft = (await metaplex.nfts().findByMint(
+        nft = (await trezoaplex.nfts().findByMint(
           {
             mintAddress: output.mintSigner.publicKey,
             tokenAddress: output.tokenAddress,
@@ -197,7 +197,7 @@ export const mintCandyMachineV2OperationHandler: OperationHandler<MintCandyMachi
         )) as NftWithToken;
       } catch (error) {
         throw new CandyMachineV2BotTaxError(
-          metaplex.rpc().getSolanaExporerUrl(output.response.signature),
+          trezoaplex.rpc().getTrezoaExporerUrl(output.response.signature),
           error as Error
         );
       }
@@ -256,7 +256,7 @@ export type MintCandyMachineV2BuilderContext = Omit<
  * Mint an NFT from an existing Candy Machine.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachinesV2()
  *   .builders()
  *   .mint({ candyMachine });
@@ -266,27 +266,27 @@ export type MintCandyMachineV2BuilderContext = Omit<
  * @category Constructors
  */
 export const mintCandyMachineV2Builder = async (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: MintCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<MintCandyMachineV2BuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyMachine,
     newMint = Keypair.generate(),
-    newOwner = metaplex.identity().publicKey,
+    newOwner = trezoaplex.identity().publicKey,
     newToken,
   } = params;
 
-  const tokenMetadataProgram = metaplex
+  const tokenMetadataProgram = trezoaplex
     .programs()
     .getTokenMetadata(programs).address;
 
-  const newMetadata = metaplex.nfts().pdas().metadata({
+  const newMetadata = trezoaplex.nfts().pdas().metadata({
     mint: newMint.publicKey,
     programs,
   });
-  const newEdition = metaplex.nfts().pdas().masterEdition({
+  const newEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: newMint.publicKey,
     programs,
   });
@@ -297,10 +297,10 @@ export const mintCandyMachineV2Builder = async (
     candyMachine.address
   );
   const candyMachineCollectionAccount = parseCandyMachineV2CollectionAccount(
-    await metaplex.rpc().getAccount(candyMachineCollectionAddress)
+    await trezoaplex.rpc().getAccount(candyMachineCollectionAddress)
   );
 
-  const tokenWithMintBuilder = await metaplex
+  const tokenWithMintBuilder = await trezoaplex
     .tokens()
     .builders()
     .createTokenWithMint(
@@ -348,7 +348,7 @@ export const mintCandyMachineV2Builder = async (
   if (candyMachine.whitelistMintSettings) {
     const whitelistToken =
       params.whitelistToken ??
-      metaplex.tokens().pdas().associatedTokenAccount({
+      trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: candyMachine.whitelistMintSettings.mint,
         owner: payer.publicKey,
       });
@@ -375,7 +375,7 @@ export const mintCandyMachineV2Builder = async (
   if (candyMachine.tokenMintAddress) {
     const payerToken =
       params.payerToken ??
-      metaplex.tokens().pdas().associatedTokenAccount({
+      trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: candyMachine.tokenMintAddress,
         owner: payer.publicKey,
       });
@@ -416,15 +416,15 @@ export const mintCandyMachineV2Builder = async (
       .when(candyMachineCollectionAccount.exists, (builder) => {
         assertAccountExists(candyMachineCollectionAccount);
         const collectionMint = candyMachineCollectionAccount.data.mint;
-        const collectionMetadata = metaplex.nfts().pdas().metadata({
+        const collectionMetadata = trezoaplex.nfts().pdas().metadata({
           mint: collectionMint,
           programs,
         });
-        const collectionMasterEdition = metaplex.nfts().pdas().masterEdition({
+        const collectionMasterEdition = trezoaplex.nfts().pdas().masterEdition({
           mint: collectionMint,
           programs,
         });
-        const collectionAuthorityRecord = metaplex
+        const collectionAuthorityRecord = trezoaplex
           .nfts()
           .pdas()
           .collectionAuthorityRecord({

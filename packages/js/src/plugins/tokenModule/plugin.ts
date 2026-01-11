@@ -29,14 +29,14 @@ import {
 } from './operations';
 import { associatedTokenProgram, tokenProgram } from './program';
 import { TokenClient } from './TokenClient';
-import type { MetaplexPlugin, Program } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { TrezoaplexPlugin, Program } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
 /**
  * @group Plugins
  */
 /** @group Plugins */
-export const tokenModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const tokenModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     // Token Program.
     metaplex.programs().register(tokenProgram);
     metaplex.programs().getToken = function (
@@ -95,8 +95,8 @@ export const tokenModule = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     tokens(): TokenClient;
   }
 }

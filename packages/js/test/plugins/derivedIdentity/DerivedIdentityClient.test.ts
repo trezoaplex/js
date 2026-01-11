@@ -1,12 +1,12 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { amman, killStuckProcess, metaplex } from '../../helpers';
+import { amman, killStuckProcess, trezoaplex } from '../../helpers';
 import {
-  Metaplex,
+  Trezoaplex,
   derivedIdentity,
   keypairIdentity,
   KeypairIdentityDriver,
-  sol,
+  trz,
   isEqualToAmount,
 } from '@/index';
 
@@ -19,7 +19,7 @@ const init = async (
     derivedAirdrop?: number;
   } = {}
 ) => {
-  const mx = await metaplex({ solsToAirdrop: options.identityAirdrop });
+  const mx = await trezoaplex({ solsToAirdrop: options.identityAirdrop });
   mx.use(derivedIdentity());
 
   if (options.message != null) {
@@ -37,7 +37,7 @@ const init = async (
   return mx;
 };
 
-const getBalances = async (mx: Metaplex) => {
+const getBalances = async (mx: Trezoaplex) => {
   const identityBalance = await mx.rpc().getBalance(mx.identity().publicKey);
   const derivedBalance = await mx
     .rpc()
@@ -47,7 +47,7 @@ const getBalances = async (mx: Metaplex) => {
 };
 
 test('[derivedIdentity] it derives a Keypair from the current identity', async (t: Test) => {
-  // Given a Metaplex instance using the derived identity plugin.
+  // Given a Trezoaplex instance using the derived identity plugin.
   const mx = await init();
 
   // When we derive the identity using a message.
@@ -65,7 +65,7 @@ test('[derivedIdentity] it derives a Keypair from the current identity', async (
 });
 
 test('[derivedIdentity] it keeps track of the identity it originates from', async (t: Test) => {
-  // Given a Metaplex instance using the derived identity plugin.
+  // Given a Trezoaplex instance using the derived identity plugin.
   const mx = await init();
   const identityPublicKey = mx.identity().publicKey;
 
@@ -91,7 +91,7 @@ test('[derivedIdentity] it keeps track of the identity it originates from', asyn
 });
 
 test('[derivedIdentity] it can derive a Keypair from an explicit IdentitySigner', async (t: Test) => {
-  // Given a Metaplex instance and a custom IdentitySigner.
+  // Given a Trezoaplex instance and a custom IdentitySigner.
   const mx = await init();
   const signer = new KeypairIdentityDriver(Keypair.generate());
 
@@ -112,7 +112,7 @@ test('[derivedIdentity] it can derive a Keypair from an explicit IdentitySigner'
 });
 
 test('[derivedIdentity] it derives the same address when using the same message', async (t: Test) => {
-  // Given a Metaplex instance using the derived identity plugin.
+  // Given a Trezoaplex instance using the derived identity plugin.
   const mx = await init();
 
   // When we derive the identity twice with the same message.
@@ -130,7 +130,7 @@ test('[derivedIdentity] it derives the same address when using the same message'
 });
 
 test('[derivedIdentity] it derives different addresses from different messages', async (t: Test) => {
-  // Given a Metaplex instance using the derived identity plugin.
+  // Given a Trezoaplex instance using the derived identity plugin.
   const mx = await init();
 
   // When we derive the identity twice with different messages.
@@ -148,26 +148,26 @@ test('[derivedIdentity] it derives different addresses from different messages',
 });
 
 test('[derivedIdentity] it can fund the derived identity', async (t: Test) => {
-  // Given a Metaplex instance with:
+  // Given a Trezoaplex instance with:
   // - an identity airdropped with 5 SOLs.
   // - a derived identity with no SOLs.
   const mx = await init({ message: 'fund', identityAirdrop: 5 });
 
-  // When we fund the derived identity by 1 SOL.
-  await mx.derivedIdentity().fund(sol(1));
+  // When we fund the derived identity by 1 TRZ.
+  await mx.derivedIdentity().fund(trz(1));
 
-  // Then we can see that 1 SOL was transferred from the identity to the derived identity.
+  // Then we can see that 1 TRZ was transferred from the identity to the derived identity.
   // It's a little less due to the transaction fee.
   const { identityBalance, derivedBalance } = await getBalances(mx);
   t.ok(
-    isEqualToAmount(identityBalance, sol(4), sol(0.01)),
+    isEqualToAmount(identityBalance, trz(4), trz(0.01)),
     'identity balance is around 4'
   );
-  t.ok(isEqualToAmount(derivedBalance, sol(1)), 'derived balance is 1');
+  t.ok(isEqualToAmount(derivedBalance, trz(1)), 'derived balance is 1');
 });
 
 test('[derivedIdentity] it can withdraw from the derived identity', async (t: Test) => {
-  // Given a Metaplex instance with:
+  // Given a Trezoaplex instance with:
   // - an identity airdropped with 5 SOLs.
   // - a derived identity airdropped with 2 SOLs.
   const mx = await init({
@@ -176,21 +176,21 @@ test('[derivedIdentity] it can withdraw from the derived identity', async (t: Te
     derivedAirdrop: 2,
   });
 
-  // When we withdraw 1 SOL from the derived identity.
-  await mx.derivedIdentity().withdraw(sol(1));
+  // When we withdraw 1 TRZ from the derived identity.
+  await mx.derivedIdentity().withdraw(trz(1));
 
-  // Then we can see that 1 SOL was transferred from the derived identity to the identity.
+  // Then we can see that 1 TRZ was transferred from the derived identity to the identity.
   // It's a little less due to the transaction fee.
   const { identityBalance, derivedBalance } = await getBalances(mx);
-  t.ok(isEqualToAmount(identityBalance, sol(6)), 'identity balance is 6');
+  t.ok(isEqualToAmount(identityBalance, trz(6)), 'identity balance is 6');
   t.ok(
-    isEqualToAmount(derivedBalance, sol(1), sol(0.01)),
+    isEqualToAmount(derivedBalance, trz(1), trz(0.01)),
     'derived balance is around 1'
   );
 });
 
 test('[derivedIdentity] it can withdraw everything from the derived identity', async (t: Test) => {
-  // Given a Metaplex instance with:
+  // Given a Trezoaplex instance with:
   // - an identity airdropped with 5 SOLs.
   // - a derived identity airdropped with 2 SOLs.
   const mx = await init({
@@ -202,12 +202,12 @@ test('[derivedIdentity] it can withdraw everything from the derived identity', a
   // When we withdraw everything from the derived identity.
   await mx.derivedIdentity().withdrawAll();
 
-  // Then we can see that 1 SOL was transferred from the derived identity to the identity.
+  // Then we can see that 1 TRZ was transferred from the derived identity to the identity.
   // It's a little less due to the transaction fee.
   const { identityBalance, derivedBalance } = await getBalances(mx);
   t.ok(
-    isEqualToAmount(identityBalance, sol(7), sol(0.01)),
+    isEqualToAmount(identityBalance, trz(7), trz(0.01)),
     'derived balance is around 7'
   );
-  t.ok(isEqualToAmount(derivedBalance, sol(0)), 'derived balance is 0');
+  t.ok(isEqualToAmount(derivedBalance, trz(0)), 'derived balance is 0');
 });

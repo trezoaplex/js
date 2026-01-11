@@ -1,4 +1,4 @@
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   OperationConstructor,
   Operation,
@@ -25,7 +25,7 @@ export class OperationClient {
     string,
     OperationHandler<any, any, any, any>
   > = new Map();
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   register<
     T extends Operation<K, I, O>,

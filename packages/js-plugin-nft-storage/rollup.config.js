@@ -4,7 +4,7 @@ import pkg from './package.json';
 export default createConfigs({
   pkg,
   dependenciesToExcludeInBundle: [
-    '@metaplex-foundation/js',
+    '@trezoaplex-foundation/js',
     '@ipld/dag-pb',
     '@nftstorage/metaplex-auth',
     'ipfs-car',

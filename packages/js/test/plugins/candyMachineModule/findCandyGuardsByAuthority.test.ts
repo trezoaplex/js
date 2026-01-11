@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import { killStuckProcess, metaplex } from '../../helpers';
 import { createCandyGuard } from './helpers';
@@ -6,7 +6,7 @@ import { createCandyGuard } from './helpers';
 killStuckProcess();
 
 test('[candyMachineModule] it can fetch all candy guards from a given authority', async (t) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And two Candy Guards from authority A.

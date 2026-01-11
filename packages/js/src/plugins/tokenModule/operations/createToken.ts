@@ -2,12 +2,12 @@ import {
   ACCOUNT_SIZE,
   createAssociatedTokenAccountInstruction,
   createInitializeAccountInstruction,
-} from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+} from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { Token } from '../models/Token';
 import { ExpectedSignerError } from '@/errors';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   makeConfirmOptionsFinalizedOnMainnet,
@@ -97,7 +97,7 @@ export const createTokenOperationHandler: OperationHandler<CreateTokenOperation>
   {
     async handle(
       operation: CreateTokenOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateTokenOutput> {
       const builder = await createTokenBuilder(
@@ -164,7 +164,7 @@ export type CreateTokenBuilderContext = {
  * @category Constructors
  */
 export const createTokenBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateTokenBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateTokenBuilderContext>> => {
@@ -281,7 +281,7 @@ export type CreateTokenIfMissingBuilderParams = Omit<
  * @internal
  */
 export const createTokenIfMissingBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateTokenIfMissingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateTokenBuilderContext>> => {

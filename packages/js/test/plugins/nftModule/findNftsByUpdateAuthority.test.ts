@@ -1,12 +1,12 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import { metaplex, createNft, killStuckProcess } from '../../helpers';
-import type { Metadata, Metaplex } from '@/index';
+import type { Metadata, Trezoaplex } from '@/index';
 
 killStuckProcess();
 
 const createNftWithAuthority = (
-  mx: Metaplex,
+  mx: Trezoaplex,
   name: string,
   updateAuthority: Keypair
 ) => createNft(mx, { name, updateAuthority });

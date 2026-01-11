@@ -20,9 +20,9 @@
 
     "noUnusedLocals": true,
     "strictNullChecks": true,
-    "noImplicitAny": true,
-    "noImplicitThis": true,
-    "noImplicitReturns": false,
+    "noItplicitAny": true,
+    "noItplicitThis": true,
+    "noItplicitReturns": false,
     "strict": true,
     "isolatedModules": true,
 

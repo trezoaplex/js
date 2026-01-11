@@ -1,6 +1,6 @@
-import { PublicKey, SystemProgram } from '@solana/web3.js';
+import { PublicKey, SystemProgram } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   assertSol,
   Operation,
@@ -19,14 +19,14 @@ import { TransactionBuilder, TransactionBuilderOptions } from '@/utils';
 const Key = 'TransferSolOperation' as const;
 
 /**
- * Transfers some SOL from one account to another.
+ * Transfers some TRZ from one account to another.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .system()
  *   .transferSol({
  *     to: new PublicKey("..."),
- *     amount: sol(1.5),
+ *     amount: trz(1.5),
  *   };
  * ````
  *
@@ -53,7 +53,7 @@ export type TransferSolInput = {
   /**
    * The account that sends the SOLs as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   from?: Signer;
 
@@ -95,11 +95,11 @@ export const transferSolOperationHandler: OperationHandler<TransferSolOperation>
   {
     async handle(
       operation: TransferSolOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TransferSolOutput> {
-      const builder = transferSolBuilder(metaplex, operation.input, scope);
-      return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+      const builder = transferSolBuilder(trezoaplex, operation.input, scope);
+      return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -115,20 +115,20 @@ export type TransferSolBuilderParams = Omit<
   TransferSolInput,
   'confirmOptions'
 > & {
-  /** A key to distinguish the instruction that transfers some SOL. */
+  /** A key to distinguish the instruction that transfers some TRZ. */
   instructionKey?: string;
 };
 
 /**
- * Transfers some SOL from one account to another.
+ * Transfers some TRZ from one account to another.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .system()
  *   .builders()
  *   .transferSol({
  *     to: new PublicKey("..."),
- *     amount: sol(1.5),
+ *     amount: trz(1.5),
  *   });
  * ````
  *
@@ -136,12 +136,12 @@ export type TransferSolBuilderParams = Omit<
  * @category Constructors
  */
 export const transferSolBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: TransferSolBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { from = metaplex.identity(), to, amount, basePubkey, seed } = params;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { from = trezoaplex.identity(), to, amount, basePubkey, seed } = params;
 
   assertSol(amount);
 
@@ -153,7 +153,7 @@ export const transferSolBuilder = (
         toPubkey: to,
         lamports: amount.basisPoints.toNumber(),
         ...(basePubkey ? { basePubkey, seed } : {}),
-        programId: metaplex.programs().getSystem(programs).address,
+        programId: trezoaplex.programs().getSystem(programs).address,
       }),
       signers: [from],
       key: params.instructionKey ?? 'transferSol',

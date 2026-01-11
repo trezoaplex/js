@@ -1,29 +1,29 @@
 import {
   EndSettingType,
   WhitelistMintMode,
-} from '@metaplex-foundation/mpl-candy-machine';
-import { Keypair } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-candy-machine';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test from 'tape';
 import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
 } from '../../helpers';
 import { create32BitsHash, createCandyMachineV2 } from './helpers';
-import { CandyMachineV2, sol, toBigNumber, toDateTime } from '@/index';
+import { CandyMachineV2, trz, toBigNumber, toDateTime } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineV2Module] it can update the data of a candy machine', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
-    price: sol(1),
+    price: trz(1),
     sellerFeeBasisPoints: 100,
     itemsAvailable: toBigNumber(100),
     symbol: 'OLD',
@@ -39,7 +39,7 @@ test('[candyMachineV2Module] it can update the data of a candy machine', async (
   await mx.candyMachinesV2().update({
     candyMachine,
     authority: mx.identity(),
-    price: sol(2),
+    price: trz(2),
     sellerFeeBasisPoints: 200,
     itemsAvailable: toBigNumber(100), // <- Can only be updated with hidden settings.
     symbol: 'NEW',
@@ -59,7 +59,7 @@ test('[candyMachineV2Module] it can update the data of a candy machine', async (
   spok(t, updatedCandyMachine, {
     $topic: 'Updated Candy Machine',
     authorityAddress: spokSamePubkey(mx.identity().publicKey),
-    price: spokSameAmount(sol(2)),
+    price: spokSameAmount(trz(2)),
     sellerFeeBasisPoints: 200,
     itemsAvailable: spokSameBignum(100),
     symbol: 'NEW',
@@ -84,13 +84,13 @@ test('[candyMachineV2Module] it can update the data of a candy machine', async (
 
 test('[candyMachineV2Module] it can update the itemsAvailable of a candy machine with hidden settings', async (t) => {
   // Given an existing Candy Machine with hidden settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(100),
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
       name: 'mint-name',
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
     },
   });
 
@@ -107,12 +107,12 @@ test('[candyMachineV2Module] it can update the itemsAvailable of a candy machine
 
 test('[candyMachineV2Module] it can update the hidden settings of a candy machine', async (t) => {
   // Given an existing Candy Machine with hidden settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
       name: 'mint-name',
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
     },
   });
 
@@ -123,7 +123,7 @@ test('[candyMachineV2Module] it can update the hidden settings of a candy machin
     hiddenSettings: {
       hash: newHash,
       name: 'new-mint-name',
-      uri: 'https://example.com/new',
+      uri: 'https://exatple.com/new',
     },
   });
 
@@ -134,14 +134,14 @@ test('[candyMachineV2Module] it can update the hidden settings of a candy machin
     hiddenSettings: {
       hash: newHash,
       name: 'new-mint-name',
-      uri: 'https://example.com/new',
+      uri: 'https://exatple.com/new',
     },
   });
 });
 
 test('[candyMachineV2Module] it can add hidden settings to a candy machine that have zero items available', async (t) => {
   // Given an existing Candy Machine without hidden settings and without items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(0),
     hiddenSettings: null,
@@ -154,7 +154,7 @@ test('[candyMachineV2Module] it can add hidden settings to a candy machine that 
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
       name: 'mint-name',
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
     },
   });
 
@@ -165,14 +165,14 @@ test('[candyMachineV2Module] it can add hidden settings to a candy machine that 
     hiddenSettings: {
       hash: create32BitsHash('cache-file'),
       name: 'mint-name',
-      uri: 'https://example.com',
+      uri: 'https://exatple.com',
     },
   });
 });
 
 test('[candyMachineV2Module] it can update the end settings of a candy machine', async (t) => {
   // Given an existing Candy Machine with end settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     endSettings: {
       endSettingType: EndSettingType.Amount,
@@ -202,13 +202,13 @@ test('[candyMachineV2Module] it can update the end settings of a candy machine',
 
 test('[candyMachineV2Module] it can update the whitelist settings of a candy machine', async (t) => {
   // Given an existing Candy Machine with whitelist settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     whitelistMintSettings: {
       mode: WhitelistMintMode.BurnEveryTime,
       mint: Keypair.generate().publicKey,
       presale: true,
-      discountPrice: sol(0.5),
+      discountPrice: trz(0.5),
     },
   });
 
@@ -220,7 +220,7 @@ test('[candyMachineV2Module] it can update the whitelist settings of a candy mac
       mode: WhitelistMintMode.NeverBurn,
       mint: newWhitelistMint,
       presale: false,
-      discountPrice: sol(0),
+      discountPrice: trz(0),
     },
   });
 
@@ -232,14 +232,14 @@ test('[candyMachineV2Module] it can update the whitelist settings of a candy mac
       mode: WhitelistMintMode.NeverBurn,
       mint: spokSamePubkey(newWhitelistMint),
       presale: false,
-      discountPrice: spokSameAmount(sol(0)),
+      discountPrice: spokSameAmount(trz(0)),
     },
   } as unknown as Specifications<CandyMachineV2>);
 });
 
 test('[candyMachineV2Module] it can update the gatekeeper of a candy machine', async (t) => {
   // Given an existing Candy Machine with a gatekeeper.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     gatekeeper: {
       network: Keypair.generate().publicKey,
@@ -270,7 +270,7 @@ test('[candyMachineV2Module] it can update the gatekeeper of a candy machine', a
 
 test('[candyMachineV2Module] it can update the authority of a candy machine', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = Keypair.generate();
   const { candyMachine } = await createCandyMachineV2(mx, {
     authority: authority.publicKey,
@@ -290,7 +290,7 @@ test('[candyMachineV2Module] it can update the authority of a candy machine', as
 
 test('[candyMachineV2Module] it cannot update the authority of a candy machine to the same authority', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = Keypair.generate();
   const { candyMachine } = await createCandyMachineV2(mx, {
     authority: authority.publicKey,
@@ -307,7 +307,7 @@ test('[candyMachineV2Module] it cannot update the authority of a candy machine t
 
 test('[candyMachineV2Module] it sends no transaction if nothing has changed when updating a candy machine.', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx);
 
   // When we send an update without providing any changes.
@@ -323,7 +323,7 @@ test('[candyMachineV2Module] it sends no transaction if nothing has changed when
 
 test('[candyMachineV2Module] it throws an error if nothing has changed when updating a candy machine.', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx);
 
   // When we send an update without providing any changes.
@@ -334,16 +334,16 @@ test('[candyMachineV2Module] it throws an error if nothing has changed when upda
 });
 
 test('[candyMachineV2Module] it can update the treasury of a candy machine', async (t) => {
-  // Given an existing Candy Machine with a SOL treasury.
-  const mx = await metaplex();
+  // Given an existing Candy Machine with a TRZ treasury.
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     wallet: mx.identity().publicKey,
   });
 
-  // And an existing SPL token.
+  // And an existing TPL token.
   const { token } = await mx.tokens().createTokenWithMint();
 
-  // When we update the treasury of the Candy Machine to use that SPL token.
+  // When we update the treasury of the Candy Machine to use that TPL token.
   await mx.candyMachinesV2().update({
     candyMachine,
     wallet: token.address,
@@ -359,7 +359,7 @@ test('[candyMachineV2Module] it can update the treasury of a candy machine', asy
 
 test('[candyMachineV2Module] it can set the collection of a candy machine', async (t) => {
   // Given an existing Candy Machine without a collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     collection: null,
   });
@@ -383,7 +383,7 @@ test('[candyMachineV2Module] it can set the collection of a candy machine', asyn
 
 test('[candyMachineV2Module] it can update the collection of a candy machine', async (t) => {
   // Given an existing Candy Machine with a collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createNft(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     collection: collectionNft.address,
@@ -408,7 +408,7 @@ test('[candyMachineV2Module] it can update the collection of a candy machine', a
 
 test('[candyMachineV2Module] it can remove the collection of a candy machine', async (t) => {
   // Given an existing Candy Machine with a collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createNft(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     collection: collectionNft.address,
@@ -430,7 +430,7 @@ test('[candyMachineV2Module] it can remove the collection of a candy machine', a
 
 test('[candyMachineV2Module] it keeps the same collection when the new collection is undefined', async (t) => {
   // Given an existing Candy Machine with a collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createNft(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     collection: collectionNft.address,

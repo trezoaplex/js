@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   parseCandyMachineV2CollectionAccount,
   toCandyMachineV2Account,
@@ -12,7 +12,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -60,7 +60,7 @@ export const findCandyMachineV2ByAddressOperationHandler: OperationHandler<FindC
   {
     handle: async (
       operation: FindCandyMachineV2ByAddressOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { commitment } = scope;

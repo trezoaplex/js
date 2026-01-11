@@ -1,4 +1,4 @@
-import { TokenGate, tokenGateBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { TokenGate, tokenGateBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   createSerializerFromBeet,

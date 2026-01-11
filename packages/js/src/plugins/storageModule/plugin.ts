@@ -1,17 +1,17 @@
 import { StorageClient } from './StorageClient';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const storageModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const storageModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const storageClient = new StorageClient();
     metaplex.storage = () => storageClient;
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     storage(): StorageClient;
   }
 }

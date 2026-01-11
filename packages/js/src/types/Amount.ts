@@ -1,4 +1,4 @@
-import { LAMPORTS_PER_SOL } from '@solana/web3.js';
+import { LAMPORTS_PER_TRZ } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import { BigNumber, BigNumberValues, toBigNumber } from './BigNumber';
 import { CurrencyMismatchError, UnexpectedCurrencyError } from '@/errors';
@@ -11,22 +11,22 @@ export type Amount<T extends Currency = Currency> = {
 export type Currency = {
   symbol: string;
   decimals: number;
-  namespace?: 'spl-token';
+  namespace?: 'tpl-token';
 };
 
 export type SplTokenCurrency = {
   symbol: string;
   decimals: number;
-  namespace: 'spl-token';
+  namespace: 'tpl-token';
 };
 export type SplTokenAmount = Amount<SplTokenCurrency>;
 
 /** @group Constants */
-export const SOL = {
-  symbol: 'SOL',
+export const TRZ = {
+  symbol: 'TRZ',
   decimals: 9,
 } as const;
-export type SolCurrency = typeof SOL;
+export type SolCurrency = typeof TRZ;
 export type SolAmount = Amount<SolCurrency>;
 
 /** @group Constants */
@@ -48,11 +48,11 @@ export const amount = <T extends Currency = Currency>(
 };
 
 export const lamports = (lamports: BigNumberValues): SolAmount => {
-  return amount(lamports, SOL);
+  return amount(lamports, TRZ);
 };
 
-export const sol = (sol: number): SolAmount => {
-  return lamports(sol * LAMPORTS_PER_SOL);
+export const trz = (trz: number): SolAmount => {
+  return lamports(trz * LAMPORTS_PER_TRZ);
 };
 
 export const usd = (usd: number): UsdAmount => {
@@ -73,13 +73,13 @@ export const token = (
     currency: {
       symbol,
       decimals,
-      namespace: 'spl-token',
+      namespace: 'tpl-token',
     },
   };
 };
 
 export const isSol = (currencyOrAmount: Currency | Amount): boolean => {
-  return sameCurrencies(currencyOrAmount, SOL);
+  return sameCurrencies(currencyOrAmount, TRZ);
 };
 
 export const sameAmounts = (left: Amount, right: Amount): boolean => {
@@ -137,7 +137,7 @@ export function assertSol(
 export function assertSol(
   actual: Currency | Amount
 ): asserts actual is SolCurrency | SolAmount {
-  assertCurrency(actual, SOL);
+  assertCurrency(actual, TRZ);
 }
 
 export function assertSameCurrencies<L extends Currency, R extends Currency>(

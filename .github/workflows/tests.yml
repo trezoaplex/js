@@ -12,7 +12,7 @@ jobs:
     strategy:
       matrix:
         node: ["16.x", "18.x"]
-        solana: ["1.10.34"]
+        trezoa: ["1.10.34"]
 
     steps:
     - name: Git checkout
@@ -23,10 +23,10 @@ jobs:
     - name: Setup pnpm
       uses: pnpm/action-setup@v2
 
-    - name: Install Solana
-      uses: ./.github/actions/install-solana
+    - name: Install Trezoa
+      uses: ./.github/actions/install-trezoa
       with:
-        solana_version: ${{ matrix.solana }}
+        trezoa_version: ${{ matrix.trezoa }}
 
     - name: Setup Node.js ${{ matrix.node }}
       uses: actions/setup-node@v3

@@ -21,8 +21,8 @@ test('[candyMachineV2Module] it can add items to a candy machine', async (t) => 
     candyMachine,
     authority: mx.identity(),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -33,8 +33,8 @@ test('[candyMachineV2Module] it can add items to a candy machine', async (t) => 
   t.equals(updatedCandyMachine.itemsLoaded.toNumber(), 2);
   t.equals(updatedCandyMachine.items.length, 2);
   t.deepEquals(updatedCandyMachine.items, [
-    { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-    { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+    { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+    { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
   ]);
 });
 
@@ -50,9 +50,9 @@ test('[candyMachineV2Module] it cannot add items that would make the candy machi
     candyMachine,
     authority: mx.identity(),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
     ],
   });
 
@@ -66,8 +66,8 @@ test('[candyMachineV2Module] it cannot add items once the candy machine is fully
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(2),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -75,7 +75,7 @@ test('[candyMachineV2Module] it cannot add items once the candy machine is fully
   const promise = mx.candyMachinesV2().insertItems({
     candyMachine,
     authority: mx.identity(),
-    items: [{ name: 'Degen #3', uri: 'https://example.com/degen/3' }],
+    items: [{ name: 'Degen #3', uri: 'https://exatple.com/degen/3' }],
   });
 
   // Then we expect an error to be thrown.
@@ -92,10 +92,10 @@ test('[candyMachineV2Module] it cannot add items if either of them have a name o
     candyMachine,
     authority: mx.identity(),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
       {
         name: 'x'.repeat(MAX_NAME_LENGTH + 1),
-        uri: 'https://example.com/degen/2',
+        uri: 'https://exatple.com/degen/2',
       },
       { name: 'Degen #3', uri: 'x'.repeat(MAX_URI_LENGTH + 1) },
     ],
@@ -115,8 +115,8 @@ test('[candyMachineV2Module] it can add items to a custom offset and override ex
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(3),
     items: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -126,8 +126,8 @@ test('[candyMachineV2Module] it can add items to a custom offset and override ex
     authority: mx.identity(),
     index: toBigNumber(1),
     items: [
-      { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-      { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+      { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+      { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
     ],
   });
 
@@ -140,8 +140,8 @@ test('[candyMachineV2Module] it can add items to a custom offset and override ex
 
   // And the item of index 1 was overriden.
   t.deepEquals(updatedCandyMachine.items, [
-    { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-    { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-    { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+    { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+    { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+    { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
   ]);
 });

@@ -1,9 +1,9 @@
-import { Amman } from '@metaplex-foundation/amman-client';
+import { Amman } from '@trezoaplex-foundation/amman-client';
 import {
   PROGRAM_ADDRESS as TOKEN_METADATA_ADDRESS,
   cusper as cusperTokenMetadata,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { TransactionError } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { TransactionError } from '@trezoa/web3.js';
 import { logDebug } from '../../src/utils/log';
 
 export const amman = Amman.instance({

@@ -1,7 +1,7 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata';
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   assertThrows,
   createCollectionNft,
@@ -16,12 +16,12 @@ import {
   assertCollectionHasSize,
   assertRefreshedCollectionHasSize,
 } from './helpers';
-import { Nft, Sft, toMetaplexFile } from '@/index';
+import { Nft, Sft, toTrezoaplexFile } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT.
@@ -33,7 +33,7 @@ test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test
     json: {
       name: 'JSON NFT name',
       description: 'JSON NFT description',
-      image: toMetaplexFile('some image', 'some-image.jpg'),
+      image: toTrezoaplexFile('some image', 'some-image.jpg'),
     },
   });
 
@@ -43,7 +43,7 @@ test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test
     .uploadMetadata({
       name: 'Updated JSON NFT name',
       description: 'Updated JSON NFT description',
-      image: toMetaplexFile('updated image', 'updated-image.jpg'),
+      image: toTrezoaplexFile('updated image', 'updated-image.jpg'),
     });
 
   // When we update the NFT with new on-chain data.
@@ -80,7 +80,7 @@ test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test
 });
 
 test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing SFT.
@@ -92,7 +92,7 @@ test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test
     json: {
       name: 'JSON SFT name',
       description: 'JSON SFT description',
-      image: toMetaplexFile('some image', 'some-image.jpg'),
+      image: toTrezoaplexFile('some image', 'some-image.jpg'),
     },
   });
 
@@ -102,7 +102,7 @@ test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test
     .uploadMetadata({
       name: 'Updated JSON SFT name',
       description: 'Updated JSON SFT description',
-      image: toMetaplexFile('updated image', 'updated-image.jpg'),
+      image: toTrezoaplexFile('updated image', 'updated-image.jpg'),
     });
 
   // When we update the NFT with new on-chain data.
@@ -136,7 +136,7 @@ test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test
 });
 
 test('[nftModule] it can update and verify creators at the same time', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And 4 creators.
@@ -236,7 +236,7 @@ test('[nftModule] it can update and verify creators at the same time', async (t:
 });
 
 test('[nftModule] it can set the parent Collection of an NFT', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with no parent collection.
@@ -269,7 +269,7 @@ test('[nftModule] it can set the parent Collection of an NFT', async (t: Test) =
 });
 
 test('[nftModule] it can set and verify the parent Collection of an NFT', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with no parent collection.
@@ -306,7 +306,7 @@ test('[nftModule] it can set and verify the parent Collection of an NFT', async 
 });
 
 test('[nftModule] it can set and verify the parent Collection of an NFT using a delegated authority', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with no parent collection.
@@ -346,7 +346,7 @@ test('[nftModule] it can set and verify the parent Collection of an NFT using a 
 });
 
 test('[nftModule] it can update the parent Collection of an NFT even when verified', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And two new collection NFTs A and B.
@@ -386,7 +386,7 @@ test('[nftModule] it can update the parent Collection of an NFT even when verifi
 });
 
 test('[nftModule] it can unset the parent Collection of an NFT even when verified', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with that belongs to a verified collection.
@@ -417,7 +417,7 @@ test('[nftModule] it can unset the parent Collection of an NFT even when verifie
 });
 
 test('[nftModule] it does not try to remove a collection when the collection parameter is not provided', async (t: Test) => {
-  // Given we have a Metaplex instance.
+  // Given we have a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with an unsized collection.
@@ -448,7 +448,7 @@ test('[nftModule] it does not try to remove a collection when the collection par
 });
 
 test('[nftModule] it can add rulesets to programmable NFTs', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing PNFT with no rulesets.
@@ -492,7 +492,7 @@ test('[nftModule] it can add rulesets to programmable NFTs', async (t: Test) => 
 
 // TODO: Unskip when we can create real rulesets on the SDK.
 test.skip('[nftModule] it can update the ruleset of a programmable NFT', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing PNFT with a ruleset A.
@@ -532,7 +532,7 @@ test.skip('[nftModule] it can update the ruleset of a programmable NFT', async (
 });
 
 test('[nftModule] it can set the collection details of a regular NFT once', async (t: Test) => {
-  // Given a Metaplex instance.
+  // Given a Trezoaplex instance.
   const mx = await metaplex();
 
   // And an existing NFT with no collection details.

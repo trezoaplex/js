@@ -1,11 +1,11 @@
-import { PublicKey } from '@solana/web3.js';
-import { createTransferInstruction } from '@metaplex-foundation/mpl-bubblegum';
+import { PublicKey } from '@trezoa/web3.js';
+import { createTransferInstruction } from '@trezoaplex-foundation/tpl-bubblegum';
 import {
   MerkleTree,
   ConcurrentMerkleTreeAccount,
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
-} from '@solana/spl-account-compression';
+} from '@trezoa/spl-account-compression';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   TokenMetadataAuthorityHolder,
@@ -13,7 +13,7 @@ import {
   TokenMetadataAuthorizationDetails,
 } from '../Authorization';
 import { Sft } from '../models';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { TransactionBuilder, TransactionBuilderOptions } from '@/utils';
 import {
   GetAssetProofRpcResponse,
@@ -152,7 +152,7 @@ export const transferCompressedNftOperationHandler: OperationHandler<TransferCom
   {
     handle: async (
       operation: TransferCompressedNftOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TransferCompressedNftOutput> => {
       return transferCompressedNftBuilder(
@@ -197,7 +197,7 @@ export type TransferCompressedNftBuilderParams = Omit<
  * @category Constructors
  */
 export const transferCompressedNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: TransferCompressedNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
@@ -284,7 +284,7 @@ export const transferCompressedNftBuilder = (
  * Helper function to auto fetch the asset proof data from the ReadApi
  */
 export async function prepareTransferCompressedNftBuilder(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: TransferCompressedNftBuilderParams
 ): Promise<TransferCompressedNftBuilderParams> {
   if (!params?.compression) params.compression = {};

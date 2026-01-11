@@ -58,7 +58,7 @@ import {
   withdrawFromTreasuryAccountOperation,
 } from './operations';
 import { AuctionHousePdasClient } from './AuctionHousePdasClient';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { OperationOptions } from '@/types';
 
 /**
@@ -68,15 +68,15 @@ import { OperationOptions } from '@/types';
  * create and update Auction House to configure a marketplace as well to allow
  * users to list, bid and execute sales.
  *
- * You may access this client via the `auctionHouse()` method of your `Metaplex` instance.
+ * You may access this client via the `auctionHouse()` method of your `Trezoaplex` instance.
  *
  * ```ts
  * const auctionHouseClient = metaplex.auctionHouse();
  * ```
  *
- * @example
+ * @exatple
  * You can create a new Auction House with minimum input like so.
- * By default, the current identity of the Metaplex instance will be
+ * By default, the current identity of the Trezoaplex instance will be
  * the authority of the Auction House.
  *
  * ```ts
@@ -91,7 +91,7 @@ import { OperationOptions } from '@/types';
  * @group Modules
  */
 export class AuctionHouseClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /**
    * You may use the `builders()` client to access the

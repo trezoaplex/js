@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { Token } from '../../tokenModule';
 import { AuctioneerAuthorityRequiredError } from '../errors';
@@ -22,7 +22,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -169,7 +169,7 @@ export const directSellOperationHandler: OperationHandler<DirectSellOperation> =
   {
     handle: async (
       operation: DirectSellOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const builder = await directSellBuilder(metaplex, operation.input, scope);
@@ -216,7 +216,7 @@ export type DirectSellBuilderContext = Omit<DirectSellOutput, 'response'>;
  * @category Constructors
  */
 export const directSellBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: DirectSellBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<DirectSellBuilderContext>> => {

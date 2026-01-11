@@ -1,17 +1,17 @@
 import { ProgramClient } from './ProgramClient';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const programModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const programModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const programClient = new ProgramClient(metaplex);
     metaplex.programs = () => programClient;
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     programs(): ProgramClient;
   }
 }

@@ -1,17 +1,17 @@
 import { DerivedIdentityClient } from './DerivedIdentityClient';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const derivedIdentity = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const derivedIdentity = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const derivedIdentityClient = new DerivedIdentityClient(metaplex);
     metaplex.derivedIdentity = () => derivedIdentityClient;
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     derivedIdentity(): DerivedIdentityClient;
   }
 }

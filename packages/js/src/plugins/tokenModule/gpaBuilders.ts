@@ -1,11 +1,11 @@
-import { PublicKey } from '@solana/web3.js';
-import { MINT_SIZE, ACCOUNT_SIZE, TOKEN_PROGRAM_ID } from '@solana/spl-token';
-import { Metaplex } from '@/Metaplex';
+import { PublicKey } from '@trezoa/web3.js';
+import { MINT_SIZE, ACCOUNT_SIZE, TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
+import { Trezoaplex } from '@/Trezoaplex';
 import { GpaBuilder } from '@/utils';
 import { BigNumber } from '@/types';
 
 export class MintGpaBuilder extends GpaBuilder {
-  constructor(metaplex: Metaplex, programId?: PublicKey) {
+  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
     super(metaplex, programId ?? TOKEN_PROGRAM_ID);
     this.whereSize(MINT_SIZE);
   }
@@ -27,11 +27,11 @@ export class MintGpaBuilder extends GpaBuilder {
   }
 
   // TODO(loris): Map the rest of the layout.
-  // https://github.com/solana-labs/solana-program-library/blob/master/token/js/src/state/mint.ts#L43
+  // https://github.com/trezoa-labs/trezoa-program-library/blob/master/token/js/src/state/mint.ts#L43
 }
 
 export class TokenGpaBuilder extends GpaBuilder {
-  constructor(metaplex: Metaplex, programId?: PublicKey) {
+  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
     super(metaplex, programId ?? TOKEN_PROGRAM_ID);
     this.whereSize(ACCOUNT_SIZE);
   }
@@ -73,5 +73,5 @@ export class TokenGpaBuilder extends GpaBuilder {
   }
 
   // TODO(loris): Map the rest of the layout.
-  // https://github.com/solana-labs/solana-program-library/blob/master/token/js/src/state/account.ts#L59
+  // https://github.com/trezoa-labs/trezoa-program-library/blob/master/token/js/src/state/account.ts#L59
 }

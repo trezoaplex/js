@@ -1,5 +1,5 @@
-import { createMintNewEditionFromMasterEditionViaTokenInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { createMintNewEditionFromMasterEditionViaTokenInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { toOriginalEditionAccount } from '../accounts';
 import {
@@ -19,7 +19,7 @@ import {
   token,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -145,7 +145,7 @@ export const printNewEditionOperationHandler: OperationHandler<PrintNewEditionOp
   {
     handle: async (
       operation: PrintNewEditionOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const originalEditionAccount = await metaplex.rpc().getAccount(
@@ -247,7 +247,7 @@ export type PrintNewEditionBuilderContext = Omit<
  * @category Constructors
  */
 export const printNewEditionBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: PrintNewEditionBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<PrintNewEditionBuilderContext>> => {

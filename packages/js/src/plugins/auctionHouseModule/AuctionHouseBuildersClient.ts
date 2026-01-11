@@ -32,7 +32,7 @@ import {
   updateAuctionHouseBuilder,
   UpdateAuctionHouseBuilderParams,
 } from './operations/updateAuctionHouse';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { TransactionBuilderOptions } from '@/utils';
 
 /**
@@ -43,7 +43,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class AuctionHouseBuildersClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** {@inheritDoc createBidBuilder} */
   bid(input: CreateBidBuilderParams, options?: TransactionBuilderOptions) {

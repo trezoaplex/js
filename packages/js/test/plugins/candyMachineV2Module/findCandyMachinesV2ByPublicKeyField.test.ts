@@ -1,5 +1,5 @@
 import test from 'tape';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import { createCollectionNft, killStuckProcess, metaplex } from '../../helpers';
 import { createCandyMachineV2 } from './helpers';
 import { token } from '@/index';

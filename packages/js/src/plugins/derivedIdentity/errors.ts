@@ -1,7 +1,7 @@
-import { MetaplexError } from '@/errors';
+import { TrezoaplexError } from '@/errors';
 
 /** @group Errors */
-export class DerivedIdentityError extends MetaplexError {
+export class DerivedIdentityError extends TrezoaplexError {
   readonly name: string = 'DerivedIdentityError';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Derived Identity', cause);

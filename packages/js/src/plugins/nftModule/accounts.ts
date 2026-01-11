@@ -5,14 +5,14 @@ import {
   MasterEditionV1,
   MasterEditionV2,
   Metadata,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   Account,
   SolitaType,
   getAccountParsingAndAssertingFunction,
   getAccountParsingFunction,
 } from '@/types';
-import { NotYetImplementedError } from '@/errors';
+import { NotYetItplementedError } from '@/errors';
 
 /** @group Accounts */
 export type MetadataAccount = Account<Metadata>;
@@ -45,7 +45,7 @@ const originalOrPrintEditionAccountParser: SolitaType<OriginalOrPrintEditionAcco
       return Edition.deserialize(data, offset);
     },
     fromArgs() {
-      throw new NotYetImplementedError();
+      throw new NotYetItplementedError();
     },
   };
 
@@ -90,7 +90,7 @@ const originalEditionAccountParser: SolitaType<OriginalEditionAccountData> = {
     return MasterEditionV2.deserialize(data, offset);
   },
   fromArgs() {
-    throw new NotYetImplementedError();
+    throw new NotYetItplementedError();
   },
 };
 

@@ -3,8 +3,8 @@ import {
   MintLayout as SplMintAccountLayout,
   RawAccount as SplTokenAccount,
   RawMint as SplMintAccount,
-} from '@solana/spl-token';
-import { NotYetImplementedError } from '@/errors';
+} from '@trezoa/tpl-token';
+import { NotYetItplementedError } from '@/errors';
 import {
   Account,
   SolitaType,
@@ -20,7 +20,7 @@ const mintAccountParser: SolitaType<SplMintAccount> = {
     return [decoded, span];
   },
   fromArgs() {
-    throw new NotYetImplementedError();
+    throw new NotYetItplementedError();
   },
 };
 
@@ -42,7 +42,7 @@ const tokenAccountParser: SolitaType<SplTokenAccount> = {
     return [decoded, span];
   },
   fromArgs() {
-    throw new NotYetImplementedError();
+    throw new NotYetItplementedError();
   },
 };
 

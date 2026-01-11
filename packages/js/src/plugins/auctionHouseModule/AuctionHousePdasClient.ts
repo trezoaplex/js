@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { BigNumber, Pda, Program, PublicKey } from '@/types';
 import { Option } from '@/utils';
 
@@ -10,7 +10,7 @@ import { Option } from '@/utils';
  * @group Module Pdas
  */
 export class AuctionHousePdasClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** Finds the Auction House PDA for a creator and treasury tuple. */
   auctionHouse(input: {

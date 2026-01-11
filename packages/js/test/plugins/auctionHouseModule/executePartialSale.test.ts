@@ -1,20 +1,20 @@
 import test, { Test } from 'tape';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import {
-  metaplex,
+  trezoaplex,
   killStuckProcess,
   createSft,
   createWallet,
   assertThrows,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { sol, token } from '@/types';
+import { trz, token } from '@/types';
 
 killStuckProcess();
 
 test('[auctionHouseModule] execute partial sale on an Auction House', async (t: Test) => {
   // Given we have an Auction House and a SFT with 5 supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const auctionHouse = await createAuctionHouse(mx);
   const sft = await createSft(mx);
@@ -24,11 +24,11 @@ test('[auctionHouseModule] execute partial sale on an Auction House', async (t: 
     amount: token(10),
   });
 
-  // And we listed that 5 SFTs for 1 SOL each.
+  // And we listed that 5 SFTs for 1 TRZ each.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: sft.address,
-    price: sol(5),
+    price: trz(5),
     tokens: token(5),
   });
 
@@ -37,7 +37,7 @@ test('[auctionHouseModule] execute partial sale on an Auction House', async (t: 
     auctionHouse,
     buyer,
     mintAccount: sft.address,
-    price: sol(3),
+    price: trz(3),
     tokens: token(3),
   });
 
@@ -63,9 +63,9 @@ test('[auctionHouseModule] execute partial sale on an Auction House', async (t: 
   t.equal(sellerTokens.token.delegateAmount.basisPoints.toNumber(), 2);
 });
 
-test('[auctionHouseModule] execute partial sale on an Auction House with SPL treasury', async (t: Test) => {
-  // Given we have a Metaplex instance and SFT.
-  const mx = await metaplex();
+test('[auctionHouseModule] execute partial sale on an Auction House with TPL treasury', async (t: Test) => {
+  // Given we have a Trezoaplex instance and SFT.
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const sft = await createSft(mx);
 
@@ -74,10 +74,10 @@ test('[auctionHouseModule] execute partial sale on an Auction House with SPL tre
     amount: token(10),
   });
 
-  // And an existing SPL treasury.
+  // And an existing TPL treasury.
   const { token: treasuryToken } = await mx.tokens().createTokenWithMint();
 
-  // And airdrop 4 Payment SPL Tokens to buyer.
+  // And airdrop 4 Payment TPL Tokens to buyer.
   await mx.tokens().mint({
     mintAddress: treasuryToken.mint.address,
     amount: token(4),
@@ -142,8 +142,8 @@ test('[auctionHouseModule] execute partial sale on an Auction House with SPL tre
 });
 
 test('[auctionHouseModule] it throws when executing partial sale with wrong price on an Auction House', async (t: Test) => {
-  // Given we have a Metaplex instance and SFT with 10 Supply.
-  const mx = await metaplex();
+  // Given we have a Trezoaplex instance and SFT with 10 Supply.
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const sft = await createSft(mx);
 
@@ -152,10 +152,10 @@ test('[auctionHouseModule] it throws when executing partial sale with wrong pric
     amount: token(10),
   });
 
-  // And existing SPL treasury SFT.
+  // And existing TPL treasury SFT.
   const paymentSft = await createSft(mx);
 
-  // And airdrop 4 Payment SPL Tokens to buyer.
+  // And airdrop 4 Payment TPL Tokens to buyer.
   await mx.tokens().mint({
     mintAddress: paymentSft.mint.address,
     amount: token(4),
@@ -202,7 +202,7 @@ test('[auctionHouseModule] it throws when executing partial sale with wrong pric
 
 test('[auctionHouseModule] it throws when executing partial sale with wrong price on an Auction House', async (t: Test) => {
   // Given we have an Auction House and a SFT with 5 supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const auctionHouse = await createAuctionHouse(mx);
   const sft = await createSft(mx);
@@ -212,20 +212,20 @@ test('[auctionHouseModule] it throws when executing partial sale with wrong pric
     amount: token(5),
   });
 
-  // And we listed that 5 SFTs for 1 SOL each.
+  // And we listed that 5 SFTs for 1 TRZ each.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: sft.address,
-    price: sol(5),
+    price: trz(5),
     tokens: token(5),
   });
 
-  // And we created a public bid on that SFT to buy only 3 Tokens but for 1 SOL.
+  // And we created a public bid on that SFT to buy only 3 Tokens but for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: sft.address,
-    price: sol(1),
+    price: trz(1),
     tokens: token(3),
   });
 
@@ -240,13 +240,13 @@ test('[auctionHouseModule] it throws when executing partial sale with wrong pric
   await assertThrows(
     t,
     promise,
-    /Expected to receive SOL 1.000000000 per SFT but provided SOL 0.333333333 per SFT/
+    /Expected to receive TRZ 1.000000000 per SFT but provided TRZ 0.333333333 per SFT/
   );
 });
 
 test('[auctionHouseModule] it throws when executing partial sale when no supply left on an Auction House', async (t: Test) => {
   // Given we have an Auction House and a SFT with 5 supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const auctionHouse = await createAuctionHouse(mx);
   const sft = await createSft(mx);
@@ -256,20 +256,20 @@ test('[auctionHouseModule] it throws when executing partial sale when no supply 
     amount: token(5),
   });
 
-  // And we listed that 5 SFTs for 1 SOL each.
+  // And we listed that 5 SFTs for 1 TRZ each.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: sft.address,
-    price: sol(5),
+    price: trz(5),
     tokens: token(5),
   });
 
-  // And we bought only 3 Tokens but for 1 SOL.
+  // And we bought only 3 Tokens but for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: sft.address,
-    price: sol(3),
+    price: trz(3),
     tokens: token(3),
   });
 
@@ -284,7 +284,7 @@ test('[auctionHouseModule] it throws when executing partial sale when no supply 
     auctionHouse,
     buyer,
     mintAccount: sft.address,
-    price: sol(3),
+    price: trz(3),
     tokens: token(3),
   });
 
@@ -304,7 +304,7 @@ test('[auctionHouseModule] it throws when executing partial sale when no supply 
 
 test('[auctionHouseModule] it throws when executing partial sale in Auctioneer', async (t: Test) => {
   // Given we have an Auction House and a SFT with 5 supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
   const auctioneerAuthority = Keypair.generate();
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
@@ -315,12 +315,12 @@ test('[auctionHouseModule] it throws when executing partial sale in Auctioneer',
     amount: token(5),
   });
 
-  // And we listed that 5 SFTs for 1 SOL each.
+  // And we listed that 5 SFTs for 1 TRZ each.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     auctioneerAuthority,
     mintAccount: sft.address,
-    price: sol(5),
+    price: trz(5),
     tokens: token(5),
   });
 
@@ -330,7 +330,7 @@ test('[auctionHouseModule] it throws when executing partial sale in Auctioneer',
     auctioneerAuthority,
     buyer,
     mintAccount: sft.address,
-    price: sol(3),
+    price: trz(3),
     tokens: token(3),
   });
 

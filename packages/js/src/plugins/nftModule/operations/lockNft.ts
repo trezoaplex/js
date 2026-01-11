@@ -1,5 +1,5 @@
-import { createLockInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+import { createLockInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { isNonFungible, Sft } from '../models';
 import {
@@ -7,7 +7,7 @@ import {
   TokenMetadataAuthorityTokenDelegate,
   TokenMetadataAuthorizationDetails,
 } from '../Authorization';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -96,7 +96,7 @@ export type LockNftOutput = {
 export const lockNftOperationHandler: OperationHandler<LockNftOperation> = {
   handle: async (
     operation: LockNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<LockNftOutput> => {
     return lockNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -133,7 +133,7 @@ export type LockNftBuilderParams = Omit<LockNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const lockNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: LockNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

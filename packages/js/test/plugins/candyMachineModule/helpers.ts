@@ -1,4 +1,4 @@
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata';
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata';
 import { sha512 } from '@noble/hashes/sha512';
 import spok, { Specifications } from 'spok';
 import { Test } from 'tape';
@@ -16,7 +16,7 @@ import {
   CreateCandyGuardInput,
   CreateCandyMachineInput,
   isSigner,
-  Metaplex,
+  Trezoaplex,
   NftWithToken,
   PublicKey,
   toBigNumber,
@@ -33,7 +33,7 @@ export const SEQUENTIAL_ITEM_SETTINGS: CandyMachineConfigLineSettings = {
 };
 
 export const createCandyMachine = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   input?: Partial<CreateCandyMachineInput> & {
     items?: Pick<CandyMachineItem, 'name' | 'uri'>[];
   }
@@ -69,7 +69,7 @@ export const createCandyMachine = async (
 };
 
 export const createCandyGuard = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   input?: Partial<CreateCandyGuardInput>
 ) => {
   const { candyGuard } = await metaplex
@@ -99,7 +99,7 @@ export function create32BitsHashString(
 
 export const assertMintingWasSuccessful = async (
   t: Test,
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   input: {
     candyMachine: CandyMachine;
     collectionUpdateAuthority: PublicKey;

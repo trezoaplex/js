@@ -8,7 +8,7 @@ import {
   OperationScope,
   PublicKey,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -65,7 +65,7 @@ export const findCandyMachineByAddressOperationHandler: OperationHandler<FindCan
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyMachineByAddressOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) {
       const { address } = operation.input;

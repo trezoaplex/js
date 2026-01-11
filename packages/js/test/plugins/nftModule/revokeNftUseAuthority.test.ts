@@ -1,5 +1,5 @@
-import { UseMethod } from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+import { UseMethod } from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
   assertThrows,
@@ -11,7 +11,7 @@ import {
 killStuckProcess();
 
 test('[nftModule] it can revoke a Use authority for a given Nft', async (t: Test) => {
-  // Given we have a Metaplex instance and a usable NFT.
+  // Given we have a Trezoaplex instance and a usable NFT.
   const mx = await metaplex();
   const nft = await createNft(mx, {
     uses: {

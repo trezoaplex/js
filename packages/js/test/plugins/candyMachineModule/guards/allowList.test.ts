@@ -32,7 +32,7 @@ test('[candyMachineModule] allowList guard: it allows minting from wallets of a 
   // And given a loaded Candy Machine with the allow list guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       allowList: {
         merkleRoot: getMerkleRoot(allowList),
@@ -83,7 +83,7 @@ test('[candyMachineModule] allowList guard: it is possible to verify the proof a
   // And given a loaded Candy Machine with the allow list guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       allowList: {
         merkleRoot: getMerkleRoot(allowList),
@@ -139,7 +139,7 @@ test('[candyMachineModule] allowList guard: it forbids minting from wallets that
   // And given a loaded Candy Machine with the allow list guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       allowList: {
         merkleRoot: getMerkleRoot(allowList),
@@ -188,7 +188,7 @@ test('[candyMachineModule] allowList guard: it forbids minting from wallets that
   // And given a loaded Candy Machine with the allow list guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       allowList: {
         merkleRoot: getMerkleRoot(allowList),
@@ -241,7 +241,7 @@ test('[candyMachineModule] allowList guard with bot tax: it charges a bot tax wh
   // And given a loaded Candy Machine with a allow list guard and a box tax guard.
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

@@ -1,7 +1,7 @@
-import { createTransferInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createTransferInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -136,7 +136,7 @@ export const sendTokensOperationHandler: OperationHandler<SendTokensOperation> =
   {
     async handle(
       operation: SendTokensOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<SendTokensOutput> {
       const {
@@ -220,7 +220,7 @@ export type SendTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const sendTokensBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: SendTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder> => {

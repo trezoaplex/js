@@ -1,7 +1,7 @@
 import {
   RedeemedAmount,
   redeemedAmountBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   BigNumber,

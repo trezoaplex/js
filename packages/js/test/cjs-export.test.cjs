@@ -1,19 +1,19 @@
 const { test } = require('tape');
-const { Connection } = require('@solana/web3.js');
-const { LOCALHOST } = require('@metaplex-foundation/amman-client');
+const { Connection } = require('@trezoa/web3.js');
+const { LOCALHOST } = require('@trezoaplex-foundation/amman-client');
 const exported = require('../dist/cjs/index.cjs');
 
 test('[cjs] it successfully exports commonjs named exports', (t) => {
   const exportedKeys = Object.keys(exported);
 
-  t.ok(exportedKeys.includes('Metaplex'));
+  t.ok(exportedKeys.includes('Trezoaplex'));
   t.end();
 });
 
 test('[cjs] it can import the Irys client', async (t) => {
-  const { IrysStorageDriver, Metaplex } = exported;
+  const { IrysStorageDriver, Trezoaplex } = exported;
   const connection = new Connection(LOCALHOST);
-  const metaplex = new Metaplex(connection);
+  const metaplex = new Trezoaplex(connection);
   const irysDriver = new IrysStorageDriver(metaplex);
   const irys = await irysDriver.irys();
   t.ok(typeof irys === 'object', 'Irys is an object');

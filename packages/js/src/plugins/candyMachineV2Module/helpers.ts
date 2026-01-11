@@ -1,8 +1,8 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import {
   CandyMachineData,
   configLineBeet,
-} from '@metaplex-foundation/mpl-candy-machine';
+} from '@trezoaplex-foundation/tpl-candy-machine';
 import { CONFIG_ARRAY_START, CONFIG_LINE_SIZE } from './constants';
 import { CandyMachineV2Item } from './models';
 import { removeEmptyChars } from '@/utils';

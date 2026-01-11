@@ -1,7 +1,7 @@
-import { Commitment, ConfirmOptions } from '@solana/web3.js';
+import { Commitment, ConfirmOptions } from '@trezoa/web3.js';
 import { Signer } from './Signer';
 import { Program } from './Program';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { DisposableScope, RequiredKeys } from '@/utils';
 
 export type KeyOfOperation<T> = T extends Operation<infer N, unknown, unknown>
@@ -58,7 +58,7 @@ export type OperationOptions = {
 
   /**
    * Options for confirming transactions as defined by
-   * the Solana web3.js library.
+   * the Trezoa web3.js library.
    *
    * @defaultValue { commitment: options.commitment }`
    * if the `commitment` option is set, otherwise `{}`.
@@ -79,7 +79,7 @@ export type OperationOptions = {
    * An abort signal that can be used to cancel the operation
    * should that operation support it.
    *
-   * @example
+   * @exatple
    * ```ts
    * // Creates an AbortController that aborts in one second.
    * const abortController = new AbortController();
@@ -105,7 +105,7 @@ export type OperationHandler<
 > = {
   handle: (
     operation: T,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ) => O | Promise<O>;
 };
@@ -134,7 +134,7 @@ export const useOperation = <
 };
 
 export const makeConfirmOptionsFinalizedOnMainnet = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   options?: ConfirmOptions
 ): ConfirmOptions | undefined => {
   return metaplex.cluster === 'mainnet-beta'

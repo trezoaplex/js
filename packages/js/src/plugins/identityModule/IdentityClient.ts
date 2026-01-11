@@ -1,5 +1,5 @@
 import * as ed25519 from '@noble/ed25519';
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 import { IdentityDriver } from './IdentityDriver';
 import {
   HasDriver,
@@ -14,7 +14,7 @@ import { DriverNotProvidedError } from '@/errors';
  * @group Modules
  */
 export class IdentityClient
-  implements HasDriver<IdentityDriver>, IdentitySigner
+  itplements HasDriver<IdentityDriver>, IdentitySigner
 {
   private _driver: IdentityDriver | null = null;
 

@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   CandyMachineV2Account,
   parseCandyMachineV2Account,
@@ -16,7 +16,7 @@ import {
   useOperation,
 } from '@/types';
 import { Mint, toMint, toMintAccount } from '@/plugins/tokenModule';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { UnreachableCaseError } from '@/errors';
 
 // -----------------
@@ -33,7 +33,7 @@ const Key = 'FindCandyMachinesV2ByPublicKeyOperation' as const;
  * `authority`: Find Candy Machines whose authority is the given `publicKey`.
  * ```ts
  * const someAuthority = new PublicKey('...');
- * const candyMachines = await metaplex
+ * const candyMachines = await trezoaplex
  *   .candyMachinesV2()
  *   .findAllBy({ type: 'authority', someAuthority });
  * ```
@@ -41,7 +41,7 @@ const Key = 'FindCandyMachinesV2ByPublicKeyOperation' as const;
  * `wallet`: Find Candy Machines whose wallet address is the given `publicKey`.
  * ```ts
  * const someWallet = new PublicKey('...');
- * const candyMachines = await metaplex
+ * const candyMachines = await trezoaplex
  *   .candyMachinesV2()
  *   .findAllBy({ type: 'wallet', someWallet });
  * ```
@@ -82,12 +82,12 @@ export const findCandyMachinesV2ByPublicKeyFieldOperationHandler: OperationHandl
   {
     handle: async (
       operation: FindCandyMachinesV2ByPublicKeyFieldOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CandyMachineV2[]> => {
       const { commitment } = scope;
       const { type, publicKey } = operation.input;
-      const accounts = CandyMachineV2Program.accounts(metaplex).mergeConfig({
+      const accounts = CandyMachineV2Program.accounts(trezoaplex).mergeConfig({
         commitment,
       });
 
@@ -111,7 +111,7 @@ export const findCandyMachinesV2ByPublicKeyFieldOperationHandler: OperationHandl
         findCandyMachineV2CollectionPda(unparsedAccount.publicKey)
       );
 
-      // Find mint details for all unique SPL tokens used
+      // Find mint details for all unique TPL tokens used
       // in candy machines that have non-null `tokenMint`
 
       const parsedAccounts: Record<string, CandyMachineV2Account> =
@@ -130,7 +130,7 @@ export const findCandyMachinesV2ByPublicKeyFieldOperationHandler: OperationHandl
         ),
       ].map((address) => new PublicKey(address));
 
-      const result = await metaplex
+      const result = await trezoaplex
         .rpc()
         .getMultipleAccounts(tokenMints.concat(collectionPdas), commitment);
       scope.throwIfCanceled();

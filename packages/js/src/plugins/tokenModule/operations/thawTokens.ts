@@ -1,7 +1,7 @@
-import { createThawAccountInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createThawAccountInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -97,7 +97,7 @@ export const thawTokensOperationHandler: OperationHandler<ThawTokensOperation> =
   {
     async handle(
       operation: ThawTokensOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ThawTokensOutput> {
       return thawTokensBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -134,7 +134,7 @@ export type ThawTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const thawTokensBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: ThawTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

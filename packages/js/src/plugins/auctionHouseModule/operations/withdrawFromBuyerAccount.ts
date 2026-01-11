@@ -2,8 +2,8 @@ import {
   createAuctioneerWithdrawInstruction,
   createWithdrawInstruction,
   WithdrawInstructionAccounts,
-} from '@metaplex-foundation/mpl-auction-house';
-import { PublicKey } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-auction-house';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   AuctioneerAuthorityRequiredError,
@@ -22,7 +22,7 @@ import {
   toPublicKey,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -34,7 +34,7 @@ const Key = 'WithdrawFromBuyerAccountOperation' as const;
  * Withdraws funds from the user's buyer escrow account for the given auction house.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .withdrawFromBuyerAccount({ auctionHouse, buyer, amount };
  * ```
@@ -75,7 +75,7 @@ export type WithdrawFromBuyerAccountInput = {
    *
    * There must be one and only one signer; Authority or Seller must sign.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   buyer?: PublicKey | Signer;
 
@@ -98,7 +98,7 @@ export type WithdrawFromBuyerAccountInput = {
 
   /**
    * Amount of funds to withdraw.
-   * This can either be in SOL or in the SPL token used by the Auction House as a currency.
+   * This can either be in TRZ or in the TPL token used by the Auction House as a currency.
    */
   amount: SolAmount | SplTokenAmount;
 };
@@ -120,14 +120,14 @@ export const withdrawFromBuyerAccountOperationHandler: OperationHandler<Withdraw
   {
     handle: async (
       operation: WithdrawFromBuyerAccountOperation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) =>
       withdrawFromBuyerAccountBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions),
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions),
   };
 
 // -----------------
@@ -158,7 +158,7 @@ export type WithdrawFromBuyerAccountBuilderContext = Omit<
  * Withdraws funds from the user's buyer escrow account to the given auction house.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .withdrawFromBuyerAccountBuilder({ auctionHouse, buyer, amount });
@@ -168,11 +168,11 @@ export type WithdrawFromBuyerAccountBuilderContext = Omit<
  * @category Constructors
  */
 export const withdrawFromBuyerAccountBuilder = (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: WithdrawFromBuyerAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<WithdrawFromBuyerAccountBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { auctionHouse, auctioneerAuthority, amount } = params;
 
   if (auctionHouse.hasAuctioneer && !params.auctioneerAuthority) {
@@ -180,14 +180,14 @@ export const withdrawFromBuyerAccountBuilder = (
   }
 
   const amountBasisPoint = amount.basisPoints;
-  const buyer = params.buyer ?? (metaplex.identity() as Signer);
+  const buyer = params.buyer ?? (trezoaplex.identity() as Signer);
   const authority = params.authority ?? auctionHouse.authorityAddress;
 
   if (!isSigner(buyer) && !isSigner(authority)) {
     throw new WithdrawFromBuyerAccountRequiresSignerError();
   }
 
-  const escrowPayment = metaplex
+  const escrowPayment = trezoaplex
     .auctionHouse()
     .pdas()
     .buyerEscrow({
@@ -216,7 +216,7 @@ export const withdrawFromBuyerAccountBuilder = (
   // Withdraw Instruction.
   let withdrawInstruction = createWithdrawInstruction(accounts, args);
   if (auctioneerAuthority) {
-    const ahAuctioneerPda = metaplex.auctionHouse().pdas().auctioneer({
+    const ahAuctioneerPda = trezoaplex.auctionHouse().pdas().auctioneer({
       auctionHouse: auctionHouse.address,
       auctioneerAuthority: auctioneerAuthority.publicKey,
       programs,
@@ -238,7 +238,7 @@ export const withdrawFromBuyerAccountBuilder = (
   const signer = isSigner(buyer) ? buyer : (authority as Signer);
   const withdrawSigners = [signer, params.auctioneerAuthority].filter(isSigner);
 
-  // Update the account to be a signer since it's not covered properly by MPL due to its dynamic nature.
+  // Update the account to be a signer since it's not covered properly by TPL due to its dynamic nature.
   const signerKeyIndex = withdrawInstruction.keys.findIndex((key) =>
     key.pubkey.equals(signer.publicKey)
   );

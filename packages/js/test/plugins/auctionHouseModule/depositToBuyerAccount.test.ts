@@ -1,24 +1,24 @@
 import test, { Test } from 'tape';
-import { Keypair } from '@solana/web3.js';
-import { metaplex, killStuckProcess, assertThrows } from '../../helpers';
+import { Keypair } from '@trezoa/web3.js';
+import { trezoaplex, killStuckProcess, assertThrows } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { addAmounts, sol } from '@/types';
+import { addAmounts, trz } from '@/types';
 
 killStuckProcess();
 
 test('[auctionHouseModule] deposit to buyer account on an Auction House', async (t: Test) => {
   // Given we have an Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we deposit 1 SOL.
+  // And we deposit 1 TRZ.
   await mx.auctionHouse().depositToBuyerAccount({
     auctionHouse,
-    amount: sol(1),
+    amount: trz(1),
   });
 
-  // Then buyer's escrow account has 1 SOL and rent exempt amount in it.
+  // Then buyer's escrow account has 1 TRZ and rent exempt amount in it.
   const buyerEscrowBalance = await mx.auctionHouse().getBuyerBalance({
     auctionHouse: auctionHouse.address,
     buyerAddress: mx.identity().publicKey,
@@ -28,25 +28,25 @@ test('[auctionHouseModule] deposit to buyer account on an Auction House', async 
 
   t.same(
     buyerEscrowBalance.basisPoints.toNumber(),
-    addAmounts(sol(1), minimumRentExempt).basisPoints.toNumber()
+    addAmounts(trz(1), minimumRentExempt).basisPoints.toNumber()
   );
 });
 
 test('[auctionHouseModule] deposit to buyer account on an Auctioneer Auction House', async (t: Test) => {
   // Given we have an Auctioneer Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
 
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
 
-  // And we deposit 1 SOL.
+  // And we deposit 1 TRZ.
   await mx.auctionHouse().depositToBuyerAccount({
     auctionHouse,
     auctioneerAuthority,
-    amount: sol(1),
+    amount: trz(1),
   });
 
-  // Then buyer's escrow account has SOL in it.
+  // Then buyer's escrow account has TRZ in it.
   const buyerEscrowBalance = await mx.auctionHouse().getBuyerBalance({
     auctionHouse: auctionHouse.address,
     buyerAddress: mx.identity().publicKey,
@@ -56,13 +56,13 @@ test('[auctionHouseModule] deposit to buyer account on an Auctioneer Auction Hou
 
   t.same(
     buyerEscrowBalance.basisPoints.toNumber(),
-    addAmounts(sol(1), minimumRentExempt).basisPoints.toNumber()
+    addAmounts(trz(1), minimumRentExempt).basisPoints.toNumber()
   );
 });
 
 test('[auctionHouseModule] it throws an error if Auctioneer Authority is not provided in Auctioneer Deposit', async (t: Test) => {
   // Given we have an Auction House.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const auctioneerAuthority = Keypair.generate();
 
   const auctionHouse = await createAuctionHouse(mx, auctioneerAuthority);
@@ -70,7 +70,7 @@ test('[auctionHouseModule] it throws an error if Auctioneer Authority is not pro
   // When we deposit without providing auctioneer authority.
   const promise = mx.auctionHouse().depositToBuyerAccount({
     auctionHouse,
-    amount: sol(1),
+    amount: trz(1),
   });
 
   // Then we expect an error.

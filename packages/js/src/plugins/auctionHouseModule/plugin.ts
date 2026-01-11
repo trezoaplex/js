@@ -1,4 +1,4 @@
-import { cusper, PROGRAM_ID } from '@metaplex-foundation/mpl-auction-house';
+import { cusper, PROGRAM_ID } from '@trezoaplex-foundation/tpl-auction-house';
 import { ProgramClient } from '../programModule';
 import { AuctionHouseClient } from './AuctionHouseClient';
 import {
@@ -59,12 +59,12 @@ import {
   withdrawFromTreasuryAccountOperation,
   withdrawFromTreasuryAccountOperationHandler,
 } from './operations';
-import type { ErrorWithLogs, MetaplexPlugin, Program } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { ErrorWithLogs, TrezoaplexPlugin, Program } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
-export const auctionHouseModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const auctionHouseModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     // Auction House Program.
     const auctionHouseProgram = {
       name: 'AuctionHouseProgram',
@@ -155,8 +155,8 @@ export const auctionHouseModule = (): MetaplexPlugin => ({
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     auctionHouse(): AuctionHouseClient;
   }
 }

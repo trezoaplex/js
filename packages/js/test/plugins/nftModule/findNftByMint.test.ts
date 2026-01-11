@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
   metaplex,
@@ -58,7 +58,7 @@ test('[nftModule] it can fetch an NFT with an invalid URI', async (t: Test) => {
   const { nft } = await mx.nfts().create({
     name: 'Some NFT',
     sellerFeeBasisPoints: 200,
-    uri: 'https://example.com/some/invalid/uri',
+    uri: 'https://exatple.com/some/invalid/uri',
   });
 
   // When we fetch that NFT using its mint address.

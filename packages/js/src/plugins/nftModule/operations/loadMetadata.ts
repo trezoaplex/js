@@ -1,6 +1,6 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { Metadata, Nft, NftWithToken, Sft, SftWithToken } from '../models';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   Operation,
   OperationHandler,
@@ -94,7 +94,7 @@ export const loadMetadataOperationHandler: OperationHandler<LoadMetadataOperatio
   {
     handle: async (
       operation: LoadMetadataOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<LoadMetadataOutput> => {
       const { metadata, loadJsonMetadata = true } = operation.input;

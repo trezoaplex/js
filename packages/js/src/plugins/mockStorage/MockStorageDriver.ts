@@ -1,8 +1,8 @@
-import { MetaplexFile, StorageDriver } from '../storageModule';
+import { TrezoaplexFile, StorageDriver } from '../storageModule';
 import { Amount, BigNumber, lamports, toBigNumber } from '@/types';
 import { AssetNotFoundError } from '@/errors';
 
-const DEFAULT_BASE_URL = 'https://mockstorage.example.com/';
+const DEFAULT_BASE_URL = 'https://mockstorage.exatple.com/';
 const DEFAULT_COST_PER_BYTE = 1;
 
 export type MockStorageOptions = {
@@ -10,8 +10,8 @@ export type MockStorageOptions = {
   costPerByte?: BigNumber | number;
 };
 
-export class MockStorageDriver implements StorageDriver {
-  protected cache: Record<string, MetaplexFile> = {};
+export class MockStorageDriver itplements StorageDriver {
+  protected cache: Record<string, TrezoaplexFile> = {};
   public readonly baseUrl: string;
   public readonly costPerByte: BigNumber;
 
@@ -28,14 +28,14 @@ export class MockStorageDriver implements StorageDriver {
     return lamports(this.costPerByte.muln(bytes));
   }
 
-  async upload(file: MetaplexFile): Promise<string> {
+  async upload(file: TrezoaplexFile): Promise<string> {
     const uri = `${this.baseUrl}${file.uniqueName}`;
     this.cache[uri] = file;
 
     return uri;
   }
 
-  async download(uri: string): Promise<MetaplexFile> {
+  async download(uri: string): Promise<TrezoaplexFile> {
     const file = this.cache[uri];
 
     if (!file) {

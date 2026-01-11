@@ -1,11 +1,11 @@
-import { EndSettingType } from '@metaplex-foundation/mpl-candy-machine';
+import { EndSettingType } from '@trezoaplex-foundation/tpl-candy-machine';
 import { CandyMachineV2Item, CandyMachineV2EndSettings } from './models';
-import { MetaplexError } from '@/errors';
+import { TrezoaplexError } from '@/errors';
 import { BigNumber, DateTime, formatDateTime } from '@/types';
 import { Option } from '@/utils';
 
 /** @group Errors */
-export class CandyMachineV2Error extends MetaplexError {
+export class CandyMachineV2Error extends TrezoaplexError {
   readonly name: string = 'CandyMachineV2Error';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Candy Machine V2', cause);

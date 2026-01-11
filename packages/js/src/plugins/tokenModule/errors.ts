@@ -1,8 +1,8 @@
-import { PublicKey } from '@solana/web3.js';
-import { MetaplexError } from '@/errors';
+import { PublicKey } from '@trezoa/web3.js';
+import { TrezoaplexError } from '@/errors';
 
 /** @group Errors */
-export class TokenError extends MetaplexError {
+export class TokenError extends TrezoaplexError {
   readonly name: string = 'TokenError';
   constructor(message: string, cause?: Error) {
     super(message, 'plugin', 'Token', cause);

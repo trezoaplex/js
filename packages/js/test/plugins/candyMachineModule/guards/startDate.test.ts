@@ -17,7 +17,7 @@ test('[candyMachineModule] startDate guard: it allows minting after the start da
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       startDate: {
         date: toDateTime(now().subn(SECONDS_IN_A_DAY)), // Yesterday.
@@ -49,7 +49,7 @@ test('[candyMachineModule] startDate guard: it forbids minting before the start 
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       startDate: {
         date: toDateTime(now().addn(SECONDS_IN_A_DAY)), // Tomorrow.
@@ -76,7 +76,7 @@ test('[candyMachineModule] startDate guard with bot tax: it charges a bot tax wh
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

@@ -1,10 +1,10 @@
-import { CandyGuard as MplCandyGuard } from '@metaplex-foundation/mpl-candy-guard';
-import { PublicKey } from '@solana/web3.js';
+import { CandyGuard as MplCandyGuard } from '@trezoaplex-foundation/tpl-candy-guard';
+import { PublicKey } from '@trezoa/web3.js';
 import { CandyGuardsSettings, DefaultCandyGuardSettings } from '../guards';
 import { CandyGuard, toCandyGuard } from '../models';
 import { GpaBuilder } from '@/utils';
 import { Operation, OperationHandler, OperationScope } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -61,7 +61,7 @@ export const findCandyGuardsByAuthorityOperationHandler: OperationHandler<FindCa
   {
     handle: async <T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyGuardsByAuthorityOperation<T>,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { authority } = operation.input;

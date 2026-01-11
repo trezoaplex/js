@@ -1,4 +1,4 @@
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
 import { toBigNumber } from '@/types';
 
 // Auctioneer uses "u64::MAX" for the price which is "2^64 − 1".

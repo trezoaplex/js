@@ -1,5 +1,5 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { toMetaplexFile } from '@metaplex-foundation/js';
+import { toTrezoaplexFile } from '@trezoaplex-foundation/js';
 import test, { Test } from 'tape';
 import sinon from 'sinon';
 import { awsStorage } from '../src';
@@ -22,12 +22,12 @@ test('it can upload assets to a S3 bucket', async (t: Test) => {
   // Given a mock awsClient.
   const stub = sinon.spy(awsClient);
 
-  // Fed to a Metaplex instance.
+  // Fed to a Trezoaplex instance.
   const mx = await metaplex();
   mx.use(awsStorage(awsClient, 'some-bucket'));
 
   // When we upload some content to AWS S3.
-  const file = toMetaplexFile('some-image', 'some-image.jpg', {
+  const file = toTrezoaplexFile('some-image', 'some-image.jpg', {
     uniqueName: 'some-key',
   });
   const uri = await mx.storage().upload(file);

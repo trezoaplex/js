@@ -4,8 +4,8 @@ import {
   createSetCollectionInstruction,
   createUpdateAuthorityInstruction,
   createUpdateCandyMachineInstruction,
-} from '@metaplex-foundation/mpl-candy-machine';
-import type { PublicKey } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-candy-machine';
+import type { PublicKey } from '@trezoa/web3.js';
 import isEqual from 'lodash.isequal';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
@@ -23,7 +23,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { NoInstructionsToSendError } from '@/errors';
 
 // -----------------
@@ -118,7 +118,7 @@ export const updateCandyMachineV2OperationHandler: OperationHandler<UpdateCandyM
   {
     async handle(
       operation: UpdateCandyMachineV2Operation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyMachineV2Output> {
       const {
@@ -252,7 +252,7 @@ export type UpdateCandyMachineV2BuilderParams = {
  * @category Constructors
  */
 export const updateCandyMachineV2Builder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

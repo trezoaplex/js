@@ -1,8 +1,8 @@
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 import { IdentityDriver } from '../identityModule';
 import { OperationUnauthorizedForGuestsError } from '@/errors';
 
-export class GuestIdentityDriver implements IdentityDriver {
+export class GuestIdentityDriver itplements IdentityDriver {
   public readonly publicKey: PublicKey;
 
   constructor(publicKey?: PublicKey) {

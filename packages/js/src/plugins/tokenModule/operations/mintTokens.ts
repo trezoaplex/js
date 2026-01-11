@@ -1,7 +1,7 @@
-import { createMintToInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createMintToInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -114,7 +114,7 @@ export const mintTokensOperationHandler: OperationHandler<MintTokensOperation> =
   {
     async handle(
       operation: MintTokensOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MintTokensOutput> {
       const { programs, confirmOptions } = scope;
@@ -199,7 +199,7 @@ export type MintTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const mintTokensBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: MintTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder> => {

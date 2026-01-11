@@ -1,5 +1,5 @@
-import { createUnlockInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+import { createUnlockInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   parseTokenMetadataAuthorization,
@@ -14,7 +14,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 const TOKEN_AUTH_RULES_ID = new PublicKey(
   'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
@@ -96,7 +96,7 @@ export type UnlockNftOutput = {
 export const unlockNftOperationHandler: OperationHandler<UnlockNftOperation> = {
   handle: async (
     operation: UnlockNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UnlockNftOutput> => {
     return unlockNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -133,7 +133,7 @@ export type UnlockNftBuilderParams = Omit<UnlockNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const unlockNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UnlockNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

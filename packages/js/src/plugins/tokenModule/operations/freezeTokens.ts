@@ -1,7 +1,7 @@
-import { createFreezeAccountInstruction } from '@solana/spl-token';
-import { PublicKey } from '@solana/web3.js';
+import { createFreezeAccountInstruction } from '@trezoa/tpl-token';
+import { PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import {
   isSigner,
   KeypairSigner,
@@ -97,7 +97,7 @@ export const freezeTokensOperationHandler: OperationHandler<FreezeTokensOperatio
   {
     async handle(
       operation: FreezeTokensOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FreezeTokensOutput> {
       return freezeTokensBuilder(
@@ -135,7 +135,7 @@ export type FreezeTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const freezeTokensBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: FreezeTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

@@ -1,7 +1,7 @@
 import { Buffer } from 'buffer';
 import * as ed25519 from '@noble/ed25519';
 import { sha512 } from '@noble/hashes/sha512';
-import { Keypair, PublicKey, Transaction } from '@solana/web3.js';
+import { Keypair, PublicKey, Transaction } from '@trezoa/web3.js';
 import { UninitializedDerivedIdentityError } from './errors';
 import {
   IdentitySigner,
@@ -11,17 +11,17 @@ import {
   SolAmount,
   subtractAmounts,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /**
  * @group Modules
  */
-export class DerivedIdentityClient implements IdentitySigner, KeypairSigner {
-  protected readonly metaplex: Metaplex;
+export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
+  protected readonly metaplex: Trezoaplex;
   protected originalSigner: Signer | null = null;
   protected derivedKeypair: Keypair | null = null;
 
-  constructor(metaplex: Metaplex) {
+  constructor(metaplex: Trezoaplex) {
     this.metaplex = metaplex;
   }
 

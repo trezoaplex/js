@@ -1,19 +1,19 @@
-# NFT.Storage Plugin for the Metaplex JavaScript SDK
+# NFT.Storage Plugin for the Trezoaplex JavaScript SDK
 
-This plugin provides a storage driver for the Metaplex JavaScript SDK that uses NFT.Storage to upload assets.
+This plugin provides a storage driver for the Trezoaplex JavaScript SDK that uses NFT.Storage to upload assets.
 
 ## Installation
 
 ```sh
-npm install @metaplex-foundation/js-plugin-nft-storage
+npm install @trezoaplex-foundation/js-plugin-nft-storage
 ```
 
 ## Usage
 
-Once installed, you can use NFT.Storage as a Storage driver for the Metaplex JavaScript SDK like so:
+Once installed, you can use NFT.Storage as a Storage driver for the Trezoaplex JavaScript SDK like so:
 
 ```ts
-import { nftStorage } from "@metaplex-foundation/js-plugin-nft-storage";
+import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
 metaplex.use(nftStorage());
 ```
 
@@ -22,7 +22,7 @@ This will default to using a derived authentication token from the current ident
 If you have an explicit authentication token you wish to use, you can pass it in like this:
 
 ```ts
-import { nftStorage } from "@metaplex-foundation/js-plugin-nft-storage";
+import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
 metaplex.use(nftStorage({ token: "my-nft-storage-token" }));
 ```
 
@@ -36,15 +36,15 @@ Additionally, the `nftStorage` plugins accepts the following options.
 
 ## Upload listener
 
-NFT.Storage also allows us to listen to upload progress by accepting an optional event listener that will be called whenever a chunk of data is uploaded. These chunks weight around 10MB each. Here's an example of how to listener to this event using the JS SDK.
+NFT.Storage also allows us to listen to upload progress by accepting an optional event listener that will be called whenever a chunk of data is uploaded. These chunks weight around 10MB each. Here's an exatple of how to listener to this event using the JS SDK.
 
 ```ts
-import { toMetaplexFileFromBrowser, getBytesFromMetaplexFiles } from "@metaplex-foundation/js";
-import { nftStorage, NftStorageDriver } from "@metaplex-foundation/js-plugin-nft-storage";
+import { toTrezoaplexFileFromBrowser, getBytesFromTrezoaplexFiles } from "@trezoaplex-foundation/js";
+import { nftStorage, NftStorageDriver } from "@trezoaplex-foundation/js-plugin-nft-storage";
 metaplex.use(nftStorage());
 
-const file = await toMetaplexFileFromBrowser(browserFile);
-const fileBytes = getBytesFromMetaplexFiles(file);
+const file = await toTrezoaplexFileFromBrowser(browserFile);
+const fileBytes = getBytesFromTrezoaplexFiles(file);
 let bytesUploaded = 0;
 
 const driver = metaplex.storage().driver() as NftStorageDriver;

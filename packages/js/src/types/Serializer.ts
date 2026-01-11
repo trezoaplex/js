@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
-import type { Beet } from '@metaplex-foundation/beet';
-import * as beet from '@metaplex-foundation/beet';
+import type { Beet } from '@trezoaplex-foundation/beet';
+import * as beet from '@trezoaplex-foundation/beet';
 import {
   FailedToDeserializeDataError,
   FailedToSerializeDataError,

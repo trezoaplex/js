@@ -2,8 +2,8 @@ import {
   createInitializeCandyMachineInstruction,
   createSetCollectionInstruction,
   Creator,
-} from '@metaplex-foundation/mpl-candy-machine';
-import { Keypair, PublicKey } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-candy-machine';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { getCandyMachineV2AccountSizeFromData } from '../helpers';
 import {
@@ -27,12 +27,12 @@ import {
   OperationHandler,
   OperationScope,
   Signer,
-  SOL,
+  TRZ,
   toBigNumber,
   toPublicKey,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { ExpectedSignerError } from '@/errors';
 
 // -----------------
@@ -45,11 +45,11 @@ const Key = 'CreateCandyMachineV2Operation' as const;
  * Creates a brand new Candy Machine.
  *
  * ```ts
- * const { candyMachine } = await metaplex
+ * const { candyMachine } = await trezoaplex
  *   .candyMachinesV2()
  *   .create({
  *     sellerFeeBasisPoints: 500, // 5% royalties
- *     price: sol(1.3), // 1.3 SOL
+ *     price: trz(1.3), // 1.3 TRZ
  *     itemsAvailable: toBigNumber(1000), // 1000 items available
  *   };
  * ```
@@ -86,7 +86,7 @@ export type CreateCandyMachineV2InputWithoutConfigs = {
    * this authority will need to be passed as a Signer so the relevant
    * instruction can be signed.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer | PublicKey; // Defaults to mx.identity().
 
@@ -144,24 +144,24 @@ export const createCandyMachineV2OperationHandler: OperationHandler<CreateCandyM
   {
     async handle(
       operation: CreateCandyMachineV2Operation,
-      metaplex: Metaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateCandyMachineV2Output> {
       const builder = await createCandyMachineV2Builder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const candyMachine = await metaplex
+      const candyMachine = await trezoaplex
         .candyMachinesV2()
         .findByAddress({ address: output.candyMachineSigner.publicKey }, scope);
 
@@ -204,12 +204,12 @@ export type CreateCandyMachineV2BuilderContext = Omit<
  * Creates a brand new Candy Machine.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachinesV2()
  *   .builders()
  *   .create({
  *     sellerFeeBasisPoints: 500, // 5% royalties
- *     price: sol(1.3), // 1.3 SOL
+ *     price: trz(1.3), // 1.3 TRZ
  *     itemsAvailable: toBigNumber(1000), // 1000 items available
  *   });
  * ```
@@ -218,20 +218,20 @@ export type CreateCandyMachineV2BuilderContext = Omit<
  * @category Constructors
  */
 export const createCandyMachineV2Builder = async (
-  metaplex: Metaplex,
+  trezoaplex: Trezoaplex,
   params: CreateCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateCandyMachineV2BuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const candyMachine = params.candyMachine ?? Keypair.generate();
-  const authority = params.authority ?? metaplex.identity();
+  const authority = params.authority ?? trezoaplex.identity();
   const collection: PublicKey | null = params.collection ?? null;
 
   const { data, wallet, tokenMint } = toCandyMachineV2InstructionData(
     candyMachine.publicKey,
     {
       ...params,
-      wallet: params.wallet ?? metaplex.identity().publicKey,
+      wallet: params.wallet ?? trezoaplex.identity().publicKey,
       tokenMint: params.tokenMint ?? null,
       symbol: params.symbol ?? '',
       maxEditionSupply: params.maxEditionSupply ?? toBigNumber(0),
@@ -241,7 +241,7 @@ export const createCandyMachineV2Builder = async (
       endSettings: params.endSettings ?? null,
       creators: params.creators ?? [
         {
-          address: metaplex.identity().publicKey,
+          address: trezoaplex.identity().publicKey,
           share: 100,
           verified: false,
         },
@@ -269,7 +269,7 @@ export const createCandyMachineV2Builder = async (
       isSigner: false,
     });
   } else {
-    assertSameCurrencies(params.price, SOL);
+    assertSameCurrencies(params.price, TRZ);
   }
 
   return (
@@ -284,7 +284,7 @@ export const createCandyMachineV2Builder = async (
 
       // Create an empty account for the candy machine.
       .add(
-        await metaplex
+        await trezoaplex
           .system()
           .builders()
           .createAccount(
@@ -322,18 +322,18 @@ export const createCandyMachineV2Builder = async (
         }
 
         const collectionMint = collection as PublicKey;
-        const metadata = metaplex.nfts().pdas().metadata({
+        const metadata = trezoaplex.nfts().pdas().metadata({
           mint: collectionMint,
           programs,
         });
-        const edition = metaplex.nfts().pdas().masterEdition({
+        const edition = trezoaplex.nfts().pdas().masterEdition({
           mint: collectionMint,
           programs,
         });
         const collectionPda = findCandyMachineV2CollectionPda(
           candyMachine.publicKey
         );
-        const collectionAuthorityRecord = metaplex
+        const collectionAuthorityRecord = trezoaplex
           .nfts()
           .pdas()
           .collectionAuthorityRecord({
@@ -352,7 +352,7 @@ export const createCandyMachineV2Builder = async (
             mint: collectionMint,
             edition,
             collectionAuthorityRecord,
-            tokenMetadataProgram: metaplex.programs().getTokenMetadata()
+            tokenMetadataProgram: trezoaplex.programs().getTokenMetadata()
               .address,
           }),
           signers: [authority],

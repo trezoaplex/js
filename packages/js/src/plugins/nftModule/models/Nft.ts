@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 import type { Mint, Token } from '../../tokenModule';
 import type { Metadata } from './Metadata';
 import type { NftEdition } from './NftEdition';
@@ -8,7 +8,7 @@ import type { Pda } from '@/types';
 
 /**
  * This model captures all the relevant information about an NFT
- * in the Solana blockchain. That includes the NFT's metadata account,
+ * in the Trezoa blockchain. That includes the NFT's metadata account,
  * its mint account, its edition account and its off-chain JSON metadata.
  *
  * @group Models

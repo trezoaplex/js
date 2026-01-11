@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { PurchaseReceiptAccount } from '../accounts';
 import { NftWithToken, SftWithToken } from '../../nftModule';
 import { AuctionHouse } from './AuctionHouse';

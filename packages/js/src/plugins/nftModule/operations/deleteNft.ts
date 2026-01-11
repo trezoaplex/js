@@ -1,5 +1,5 @@
-import { createBurnInstruction } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+import { createBurnInstruction } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   TokenMetadataAuthorityHolder,
@@ -17,7 +17,7 @@ import {
   token,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -146,7 +146,7 @@ export type DeleteNftOutput = {
 export const deleteNftOperationHandler: OperationHandler<DeleteNftOperation> = {
   handle: async (
     operation: DeleteNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<DeleteNftOutput> => {
     return deleteNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
@@ -183,7 +183,7 @@ export type DeleteNftBuilderParams = Omit<DeleteNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const deleteNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: DeleteNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { BidReceiptGpaBuilder } from '../gpaBuilders';
 import { AuctionHouse, Bid, LazyBid, toLazyBid } from '../models';
 import { toBidReceiptAccount } from '../accounts';
@@ -8,7 +8,7 @@ import {
   OperationScope,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -86,7 +86,7 @@ export type FindBidsOutput = (LazyBid | Bid)[];
 export const findBidsOperationHandler: OperationHandler<FindBidsOperation> = {
   handle: async (
     operation: FindBidsOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<FindBidsOutput> => {
     const { programs, commitment } = scope;

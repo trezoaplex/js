@@ -1,10 +1,10 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
 import {
   assertThrows,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSamePubkey,
 } from '../../helpers';
@@ -14,8 +14,8 @@ import { Token, token } from '@/index';
 killStuckProcess();
 
 test('[tokenModule] a token owner can approve a new token delegate authority', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account containing 42 tokens.
-  const mx = await metaplex();
+  // Given a Trezoaplex instance and an existing token account containing 42 tokens.
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const { token: tokenWithMint } = await mx.tokens().createTokenWithMint({
     owner: owner.publicKey,
@@ -60,8 +60,8 @@ test('[tokenModule] a token owner can approve a new token delegate authority', a
 });
 
 test('[tokenModule] an approved delegate authority is automatically revoked when all delegated tokens where used', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account containing 42 tokens.
-  const mx = await metaplex();
+  // Given a Trezoaplex instance and an existing token account containing 42 tokens.
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const { token: tokenWithMint } = await mx.tokens().createTokenWithMint({
     owner: owner.publicKey,
@@ -98,8 +98,8 @@ test('[tokenModule] an approved delegate authority is automatically revoked when
 });
 
 test('[tokenModule] a delegated authority cannot use more tokens than initially agreed', async (t: Test) => {
-  // Given a Metaplex instance and an existing token account containing 42 tokens.
-  const mx = await metaplex();
+  // Given a Trezoaplex instance and an existing token account containing 42 tokens.
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const { token: tokenWithMint } = await mx.tokens().createTokenWithMint({
     owner: owner.publicKey,
@@ -127,6 +127,6 @@ test('[tokenModule] a delegated authority cannot use more tokens than initially 
 
   // Then we expect an error.
   // Note that we don't get a nice parsed error because we don't
-  // have a generated cusper instance for the SPL Token program yet.
+  // have a generated cusper instance for the TPL Token program yet.
   await assertThrows(t, promise, /Error: insufficient funds/);
 });

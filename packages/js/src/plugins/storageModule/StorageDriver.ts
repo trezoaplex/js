@@ -1,16 +1,16 @@
 import { RequestInit } from 'node-fetch';
-import { MetaplexFile } from './MetaplexFile';
+import { TrezoaplexFile } from './TrezoaplexFile';
 import { Amount } from '@/types';
 
 export type StorageDriver = {
   getUploadPrice: (bytes: number) => Promise<Amount>;
-  upload: (file: MetaplexFile) => Promise<string>;
-  uploadAll?: (files: MetaplexFile[]) => Promise<string[]>;
+  upload: (file: TrezoaplexFile) => Promise<string>;
+  uploadAll?: (files: TrezoaplexFile[]) => Promise<string[]>;
   download?: (
     uri: string,
     options?: StorageDownloadOptions
-  ) => Promise<MetaplexFile>;
-  getUploadPriceForFiles?: (files: MetaplexFile[]) => Promise<Amount>;
+  ) => Promise<TrezoaplexFile>;
+  getUploadPriceForFiles?: (files: TrezoaplexFile[]) => Promise<Amount>;
 };
 
 export type StorageDownloadOptions = Omit<RequestInit, 'signal'> & {

@@ -1,5 +1,5 @@
-import { Metadata } from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey } from '@solana/web3.js';
+import { Metadata } from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey } from '@trezoa/web3.js';
 import { toMintAddress } from './helpers';
 import { Nft, NftWithToken, Sft, SftWithToken } from './models';
 import { NftBuildersClient } from './NftBuildersClient';
@@ -77,7 +77,7 @@ import {
   findNftByAssetIdOperation,
 } from './operations/findNftByAssetId';
 import { OperationOptions } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /**
  * This is a client for the NFT module.
@@ -85,13 +85,13 @@ import type { Metaplex } from '@/Metaplex';
  * It enables us to interact with the Token Metadata program in order to
  * manage NFTs and SFTs.
  *
- * You may access this client via the `nfts()` method of your `Metaplex` instance.
+ * You may access this client via the `nfts()` method of your `Trezoaplex` instance.
  *
  * ```ts
  * const nftClient = metaplex.nfts();
  * ```
  *
- * @example
+ * @exatple
  * You can upload some custom JSON metadata and use its URI to create
  * a new NFT like so. The owner and update authority of this NFT will,
  * by default, be the current identity of the metaplex instance.
@@ -117,7 +117,7 @@ import type { Metaplex } from '@/Metaplex';
  * @group Modules
  */
 export class NftClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /**
    * You may use the `builders()` client to access the

@@ -1,4 +1,4 @@
-import { TokenBurn, tokenBurnBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { TokenBurn, tokenBurnBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import {
   createSerializerFromBeet,

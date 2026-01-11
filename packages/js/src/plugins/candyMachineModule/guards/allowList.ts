@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
-import * as beet from '@metaplex-foundation/beet';
-import { AllowList, allowListBeet } from '@metaplex-foundation/mpl-candy-guard';
+import * as beet from '@trezoaplex-foundation/beet';
+import { AllowList, allowListBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { CandyGuardManifest } from './core';
 import { createSerializerFromBeet, mapSerializer } from '@/types';
 
@@ -17,10 +17,10 @@ import { createSerializerFromBeet, mapSerializer } from '@/types';
  *
  * You may use the `getMerkleRoot` and `getMerkleProof` helper
  * functions provided by the SDK to help you set up this guard.
- * Here is an example.
+ * Here is an exatple.
  *
  * ```ts
- * import { getMerkleProof, getMerkleRoot } from '@metaplex-foundation/js';
+ * import { getMerkleProof, getMerkleRoot } from '@trezoaplex-foundation/js';
  * const allowList = [
  *   'Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB',
  *   'GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS',

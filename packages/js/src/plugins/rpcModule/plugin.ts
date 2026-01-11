@@ -1,17 +1,17 @@
 import { RpcClient } from './RpcClient';
-import type { Metaplex } from '@/Metaplex';
-import { MetaplexPlugin } from '@/types';
+import type { Trezoaplex } from '@/Trezoaplex';
+import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
-export const rpcModule = (): MetaplexPlugin => ({
-  install(metaplex: Metaplex) {
+export const rpcModule = (): TrezoaplexPlugin => ({
+  install(metaplex: Trezoaplex) {
     const rpcClient = new RpcClient(metaplex);
     metaplex.rpc = () => rpcClient;
   },
 });
 
-declare module '../../Metaplex' {
-  interface Metaplex {
+declare module '../../Trezoaplex' {
+  interface Trezoaplex {
     rpc(): RpcClient;
   }
 }

@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { Metaplex, Program } from '@/index';
+import { Trezoaplex, Program } from '@/index';
 import { PublicKey, Serializer, Signer } from '@/types';
 import { Option } from '@/utils';
 
@@ -63,7 +63,7 @@ export type CandyGuardManifest<
 /** The input passed to each guard when building the mint instruction. */
 export type MintSettingsParserInput<Settings, MintSettings> = {
   /** The metaplex instance used to mint. */
-  metaplex: Metaplex;
+  metaplex: Trezoaplex;
   /** The guard's settings. */
   settings: Settings;
   /** The optional mint settings. */
@@ -87,7 +87,7 @@ export type MintSettingsParserInput<Settings, MintSettings> = {
 /** The input passed to each guard when building the route instruction. */
 export type RouteSettingsParserInput<Settings, RouteSettings> = {
   /** The metaplex instance used when calling the route instruction. */
-  metaplex: Metaplex;
+  metaplex: Trezoaplex;
   /** The guard's settings. */
   settings: Settings;
   /** The route settings for that guard. */

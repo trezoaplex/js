@@ -1,8 +1,8 @@
 import test, { Test } from 'tape';
 import spok, { Specifications } from 'spok';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import {
-  metaplex,
+  trezoaplex,
   killStuckProcess,
   createNft,
   createWallet,
@@ -11,33 +11,33 @@ import {
   assertThrows,
 } from '../../helpers';
 import { createAuctionHouse } from './helpers';
-import { sol, token } from '@/types';
+import { trz, token } from '@/types';
 import { AccountNotFoundError, Pda, Purchase } from '@/index';
 
 killStuckProcess();
 
 test('[auctionHouseModule] execute sale on an Auction House', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we created a private bid on that NFT for 1 SOL.
+  // And we created a private bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
     seller: mx.identity().publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given listing and bid.
@@ -47,7 +47,7 @@ test('[auctionHouseModule] execute sale on an Auction House', async (t: Test) =>
 
   // Then we created and returned the new Purchase with appropriate values.
   const expectedPurchase = {
-    price: spokSameAmount(sol(1)),
+    price: spokSameAmount(trz(1)),
     tokens: spokSameAmount(token(1)),
     buyerAddress: spokSamePubkey(buyer.publicKey),
     sellerAddress: spokSamePubkey(mx.identity().publicKey),
@@ -85,7 +85,7 @@ test('[auctionHouseModule] execute sale on an Auction House', async (t: Test) =>
 
 test('[auctionHouseModule] it executes sale on an Auction House with separate authority', async (t: Test) => {
   // Given we have an Auction House with separate authority and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = await createWallet(mx);
   const buyer = await createWallet(mx);
 
@@ -95,20 +95,20 @@ test('[auctionHouseModule] it executes sale on an Auction House with separate au
     authority,
   });
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we created a private bid on that NFT for 1 SOL.
+  // And we created a private bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
     seller: mx.identity().publicKey,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given listing and bid.
@@ -122,26 +122,26 @@ test('[auctionHouseModule] it executes sale on an Auction House with separate au
 
 test('[auctionHouseModule] it executes receipt-less sale on an Auction House when Bid is receipt-less but cannot fetch it afterwards by default', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we created a private receipt-less bid on that NFT for 1 SOL.
+  // And we created a private receipt-less bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
     tokenAccount: nft.token.address,
-    price: sol(1),
+    price: trz(1),
     printReceipt: false,
   });
 
@@ -174,27 +174,27 @@ test('[auctionHouseModule] it executes receipt-less sale on an Auction House whe
 
 test('[auctionHouseModule] it executes receipt-less sale on an Auction House when Listing is receipt-less', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that NFT for 1 SOL without receipt.
+  // And we listed that NFT for 1 TRZ without receipt.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
     printReceipt: false,
   });
 
-  // And we created a private bid on that NFT for 1 SOL.
+  // And we created a private bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
     tokenAccount: nft.token.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given bid and receipt-less listing.
@@ -209,25 +209,25 @@ test('[auctionHouseModule] it executes receipt-less sale on an Auction House whe
 
 test('[auctionHouseModule] it executes sale on an Auction House when Bid is public', async (t: Test) => {
   // Given we have an Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we created a public bid on that NFT for 1 SOL.
+  // And we created a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     buyer,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given listing and bid.
@@ -241,7 +241,7 @@ test('[auctionHouseModule] it executes sale on an Auction House when Bid is publ
 
 test('[auctionHouseModule] it executes sale on an Auction House with Auctioneer', async (t: Test) => {
   // Given we have an Auctioneer Auction House and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
@@ -256,13 +256,13 @@ test('[auctionHouseModule] it executes sale on an Auction House with Auctioneer'
     mintAccount: nft.address,
   });
 
-  // And we created a public bid on that NFT for 1 SOL.
+  // And we created a public bid on that NFT for 1 TRZ.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     auctioneerAuthority,
     buyer,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute an auctioneer sale with given listing and bid.
@@ -279,7 +279,7 @@ test('[auctionHouseModule] it executes sale on an Auction House with Auctioneer'
 
 test('[auctionHouseModule] it throws an error if Bid and Listing have different Auction House', async (t: Test) => {
   // Given we have two Auction Houses and an NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
   const nft = await createNft(mx);
@@ -289,18 +289,18 @@ test('[auctionHouseModule] it throws an error if Bid and Listing have different 
     authority: buyer,
   });
 
-  // And we listed that NFT for 1 SOL.
+  // And we listed that NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
-  // And we created a public bid on that NFT for 1 SOL but with different AH.
+  // And we created a public bid on that NFT for 1 TRZ but with different AH.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse: buyerAuctionHouse,
     mintAccount: nft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given listing and bid.
@@ -316,24 +316,24 @@ test('[auctionHouseModule] it throws an error if Bid and Listing have different 
 
 test('[auctionHouseModule] it throws an error if Bid and Listing have different Token', async (t: Test) => {
   // Given we have an Auction House and two NFTs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   const firstNft = await createNft(mx);
   const secondNft = await createNft(mx);
   const auctionHouse = await createAuctionHouse(mx);
 
-  // And we listed that First NFT for 1 SOL.
+  // And we listed that First NFT for 1 TRZ.
   const { listing } = await mx.auctionHouse().list({
     auctionHouse,
     mintAccount: firstNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // And we created a public bid on that Second NFT.
   const { bid } = await mx.auctionHouse().bid({
     auctionHouse,
     mintAccount: secondNft.address,
-    price: sol(1),
+    price: trz(1),
   });
 
   // When we execute a sale with given listing and bid.
@@ -347,12 +347,12 @@ test('[auctionHouseModule] it throws an error if Bid and Listing have different 
   );
 });
 
-test('[auctionHouseModule] it executes sale on an Auction House with SPL treasury', async (t: Test) => {
-  // Given we have a Metaplex instance.
-  const mx = await metaplex();
+test('[auctionHouseModule] it executes sale on an Auction House with TPL treasury', async (t: Test) => {
+  // Given we have a Trezoaplex instance.
+  const mx = await trezoaplex();
   const buyer = await createWallet(mx);
 
-  // And an existing SPL treasury.
+  // And an existing TPL treasury.
   const { token: treasuryToken } = await mx.tokens().createTokenWithMint();
 
   // And airdrop 2 Tokens to buyer.

@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { Nft, toNft } from '../models';
 import {
   Operation,
@@ -7,7 +7,7 @@ import {
   useOperation,
   ReadApiAsset,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import {
   toMetadataFromReadApiAsset,
   toMintFromReadApiAsset,
@@ -68,7 +68,7 @@ export const findNftByAssetIdOperationHandler: OperationHandler<FindNftByAssetId
   {
     handle: async (
       operation: FindNftByAssetIdOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftByAssetIdOutput> => {
       const { assetId } = operation.input;

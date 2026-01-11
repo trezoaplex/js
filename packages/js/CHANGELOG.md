@@ -1,4 +1,4 @@
-# @metaplex-foundation/js
+# @trezoaplex-foundation/js
 
 ## 0.20.0
 
@@ -78,7 +78,7 @@
 
 ### Patch Changes
 
-- 97800255: Update Auction house doc examples
+- 97800255: Update Auction house doc exatples
 
 ## 0.17.12
 
@@ -90,14 +90,14 @@
 
 ### Patch Changes
 
-- c1506ea8: `replaceAssetsWithUris`: don't recurse into `MetaplexFile` objects
+- c1506ea8: `replaceAssetsWithUris`: don't recurse into `TrezoaplexFile` objects
 - cad98ec1: Update Bundlr price logic
 
 ## 0.17.10
 
 ### Patch Changes
 
-- a7159835: Simply Metaplex Errors using mostly the name and message attributes
+- a7159835: Sitply Trezoaplex Errors using mostly the name and message attributes
 - 6d74717a: Fix fee payer on update NFT operation
 - c752015f: Add oldCollectionAuthority input to update NFT operation
 

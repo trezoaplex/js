@@ -1,10 +1,10 @@
 import { Buffer } from 'buffer';
-import * as beet from '@metaplex-foundation/beet';
+import * as beet from '@trezoaplex-foundation/beet';
 import {
   FreezeInstruction,
   FreezeTokenPayment,
   freezeTokenPaymentBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import {
   MintOwnerMustBeMintPayerError,
   UnrecognizePathForRouteInstructionError,

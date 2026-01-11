@@ -1,4 +1,4 @@
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { Pda, Program, PublicKey } from '@/types';
 
 /**
@@ -8,7 +8,7 @@ import { Pda, Program, PublicKey } from '@/types';
  * @group Module Pdas
  */
 export class TokenPdasClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** Finds the address of the Associated Token Account. */
   associatedTokenAccount({

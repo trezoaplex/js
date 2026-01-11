@@ -1,6 +1,6 @@
-import { Commitment, PublicKey } from '@solana/web3.js';
+import { Commitment, PublicKey } from '@trezoa/web3.js';
 import { chunk } from './common';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { UnparsedMaybeAccount } from '@/types';
 
 export type GmaBuilderOptions = {
@@ -11,13 +11,13 @@ export type GmaBuilderOptions = {
 };
 
 export class GmaBuilder {
-  protected readonly metaplex: Metaplex;
+  protected readonly metaplex: Trezoaplex;
   protected readonly publicKeys: PublicKey[];
   protected readonly commitment?: Commitment;
   protected chunkSize: number;
 
   constructor(
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     publicKeys: PublicKey[],
     options: GmaBuilderOptions = {}
   ) {
@@ -28,7 +28,7 @@ export class GmaBuilder {
   }
 
   static make(
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     publicKeys: PublicKey[],
     options: GmaBuilderOptions = {}
   ) {

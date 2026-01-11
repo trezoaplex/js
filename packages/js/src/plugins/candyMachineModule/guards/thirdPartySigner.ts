@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { thirdPartySignerBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { thirdPartySignerBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { GuardMintSettingsMissingError } from '../errors';
 import { CandyGuardManifest } from './core';
 import { createSerializerFromBeet, PublicKey, Signer } from '@/types';

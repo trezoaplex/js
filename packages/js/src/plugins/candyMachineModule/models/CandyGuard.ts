@@ -1,7 +1,7 @@
 import {
   CandyGuard as MplCandyGuard,
   candyGuardBeet,
-} from '@metaplex-foundation/mpl-candy-guard';
+} from '@trezoaplex-foundation/tpl-candy-guard';
 import { CANDY_GUARD_DATA } from '../constants';
 import { CandyGuardsSettings } from '../guards';
 import {
@@ -16,7 +16,7 @@ import {
   toAccountInfo,
   UnparsedAccount,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Models */
 export type CandyGuard<T extends CandyGuardsSettings> = Model<'candyGuard'> & {
@@ -70,7 +70,7 @@ export function assertCandyGuard<T extends CandyGuardsSettings>(
 /** @group Model Helpers */
 export const toCandyGuard = <T extends CandyGuardsSettings>(
   account: UnparsedAccount,
-  metaplex: Metaplex
+  metaplex: Trezoaplex
 ): CandyGuard<T> => {
   const candyGuardSerializer = createSerializerFromSolitaType(
     MplCandyGuard,

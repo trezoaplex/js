@@ -1,7 +1,7 @@
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import { metaplex, createNft, killStuckProcess } from '../../helpers';
-import { Metaplex, Metadata } from '@/index';
+import { Trezoaplex, Metadata } from '@/index';
 
 killStuckProcess();
 
@@ -68,7 +68,7 @@ test('[nftModule] it can fetch all NFTs from other creator positions', async (t:
 });
 
 const createNftWithFirstCreator = (
-  mx: Metaplex,
+  mx: Trezoaplex,
   name: string,
   creator: PublicKey
 ) => {
@@ -82,7 +82,7 @@ const createNftWithFirstCreator = (
 };
 
 const createNftWithSecondCreator = (
-  mx: Metaplex,
+  mx: Trezoaplex,
   name: string,
   creator: PublicKey
 ) => {

@@ -3,8 +3,8 @@ import {
   createUpdateInstruction,
   UpdateArgs,
   Uses,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { PublicKey, SYSVAR_INSTRUCTIONS_PUBKEY } from '@trezoa/web3.js';
 import isEqual from 'lodash.isequal';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
@@ -22,7 +22,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 import { NoInstructionsToSendError } from '@/errors';
 
 const TOKEN_AUTH_RULES_ID = new PublicKey(
@@ -276,7 +276,7 @@ export type UpdateNftOutput = {
 export const updateNftOperationHandler: OperationHandler<UpdateNftOperation> = {
   handle: async (
     operation: UpdateNftOperation,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UpdateNftOutput> => {
     const builder = updateNftBuilder(metaplex, operation.input, scope);
@@ -316,7 +316,7 @@ export type UpdateNftBuilderParams = Omit<UpdateNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const updateNftBuilder = (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: UpdateNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

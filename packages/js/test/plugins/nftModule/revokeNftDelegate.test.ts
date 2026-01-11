@@ -2,8 +2,8 @@ import {
   TokenDelegateRole,
   TokenRecord,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { Keypair } from '@solana/web3.js';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
   assertThrows,

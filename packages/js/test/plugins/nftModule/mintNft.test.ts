@@ -1,6 +1,6 @@
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import {
   createSft,
   killStuckProcess,

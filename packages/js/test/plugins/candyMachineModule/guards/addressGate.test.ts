@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -17,7 +17,7 @@ test('[candyMachineModule] addressGate guard: it allows minting from a specific 
   const allowedAddress = await createWallet(mx, 10);
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       addressGate: {
         address: allowedAddress.publicKey,
@@ -49,7 +49,7 @@ test('[candyMachineModule] addressGate guard: it forbids minting from anyone els
   const allowedAddress = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       addressGate: {
         address: allowedAddress.publicKey,
@@ -77,7 +77,7 @@ test('[candyMachineModule] addressGate guard with bot tax: it charges a bot tax 
   const allowedAddress = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),

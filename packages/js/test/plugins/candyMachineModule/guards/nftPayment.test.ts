@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -23,7 +23,7 @@ test('[candyMachineModule] nftPayment guard: it transfers an NFT from the payer 
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftPayment: {
         requiredCollection: requiredCollection.address,
@@ -85,7 +85,7 @@ test('[candyMachineModule] nftPayment guard: it works when the provided NFT is n
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftPayment: {
         requiredCollection: requiredCollection.address,
@@ -152,7 +152,7 @@ test('[candyMachineModule] nftPayment guard: it fails if the payer does not own 
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftPayment: {
         requiredCollection: requiredCollection.address,
@@ -195,7 +195,7 @@ test('[candyMachineModule] nftPayment guard: it fails if the payer tries to prov
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftPayment: {
         requiredCollection: requiredCollection.address,
@@ -240,7 +240,7 @@ test('[candyMachineModule] nftPayment guard with bot tax: it charges a bot tax w
   });
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -289,7 +289,7 @@ test('[candyMachineModule] nftPayment guard: minting settings must be provided',
   const mx = await metaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       nftPayment: {
         requiredCollection: Keypair.generate().publicKey,

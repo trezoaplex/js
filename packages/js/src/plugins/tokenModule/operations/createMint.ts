@@ -1,5 +1,5 @@
-import { createInitializeMintInstruction, MINT_SIZE } from '@solana/spl-token';
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { createInitializeMintInstruction, MINT_SIZE } from '@trezoa/tpl-token';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import { Mint } from '../models/Mint';
 import { Option, TransactionBuilder, TransactionBuilderOptions } from '@/utils';
@@ -11,7 +11,7 @@ import {
   Signer,
   useOperation,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -104,7 +104,7 @@ export const createMintOperationHandler: OperationHandler<CreateMintOperation> =
   {
     async handle(
       operation: CreateMintOperation,
-      metaplex: Metaplex,
+      metaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateMintOutput> {
       const builder = await createMintBuilder(metaplex, operation.input, scope);
@@ -164,7 +164,7 @@ export type CreateMintBuilderContext = Omit<
  * @category Constructors
  */
 export const createMintBuilder = async (
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CreateMintBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateMintBuilderContext>> => {

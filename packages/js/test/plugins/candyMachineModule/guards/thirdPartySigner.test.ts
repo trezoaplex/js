@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
 import {
   assertThrows,
@@ -17,7 +17,7 @@ test('[candyMachineModule] thirdPartySigner guard: it allows minting when the th
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       thirdPartySigner: {
         signerKey: thirdPartySigner.publicKey,
@@ -55,7 +55,7 @@ test('[candyMachineModule] thirdPartySigner guard: it forbids minting when the t
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       thirdPartySigner: {
         signerKey: thirdPartySigner.publicKey,
@@ -89,7 +89,7 @@ test('[candyMachineModule] thirdPartySigner guard with bot tax: it charges a bot
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
         lamports: sol(0.1),
@@ -134,7 +134,7 @@ test('[candyMachineModule] thirdPartySigner guard: minting settings must be prov
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
-    items: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       thirdPartySigner: {
         signerKey: thirdPartySigner.publicKey,

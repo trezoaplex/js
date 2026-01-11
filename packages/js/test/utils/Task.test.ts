@@ -177,7 +177,7 @@ test('[Task] it can be given additional context', async (t: Test) => {
 });
 
 test('[Task] it can have nested tasks', async (t: Test) => {
-  // Given simple child tasks that return numbers.
+  // Given sitple child tasks that return numbers.
   const childA = new Task(() => 1);
   const childB = new Task(() => 2);
 

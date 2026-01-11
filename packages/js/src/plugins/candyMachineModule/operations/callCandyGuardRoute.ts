@@ -1,5 +1,5 @@
-import { createRouteInstruction } from '@metaplex-foundation/mpl-candy-guard';
-import * as beet from '@metaplex-foundation/beet';
+import { createRouteInstruction } from '@trezoaplex-foundation/tpl-candy-guard';
+import * as beet from '@trezoaplex-foundation/beet';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   CandyGuardsRouteSettings,
@@ -11,7 +11,7 @@ import { CandyMachine } from '../models';
 import { CandyGuardRequiredOnCandyMachineError } from '../errors';
 import { Option, TransactionBuilder, TransactionBuilderOptions } from '@/utils';
 import { Operation, OperationHandler, OperationScope, Signer } from '@/types';
-import { Metaplex } from '@/Metaplex';
+import { Trezoaplex } from '@/Trezoaplex';
 
 // -----------------
 // Operation
@@ -149,7 +149,7 @@ export const callCandyGuardRouteOperationHandler: OperationHandler<
     RouteSettings extends CandyGuardsRouteSettings = DefaultCandyGuardRouteSettings
   >(
     operation: CallCandyGuardRouteOperation<Guard, Settings, RouteSettings>,
-    metaplex: Metaplex,
+    metaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<CallCandyGuardRouteOutput> {
     const builder = callCandyGuardRouteBuilder<Guard, Settings, RouteSettings>(
@@ -219,7 +219,7 @@ export const callCandyGuardRouteBuilder = <
   Settings extends CandyGuardsSettings = DefaultCandyGuardSettings,
   RouteSettings extends CandyGuardsRouteSettings = DefaultCandyGuardRouteSettings
 >(
-  metaplex: Metaplex,
+  metaplex: Trezoaplex,
   params: CallCandyGuardRouteBuilderParams<Guard, Settings, RouteSettings>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {

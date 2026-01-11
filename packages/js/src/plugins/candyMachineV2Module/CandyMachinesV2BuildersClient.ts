@@ -10,7 +10,7 @@ import {
   updateCandyMachineV2Builder,
   UpdateCandyMachineV2BuilderParams,
 } from './operations';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 import { TransactionBuilderOptions } from '@/utils';
 
 /**
@@ -21,7 +21,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  */
 export class CandyMachinesV2BuildersClient {
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** {@inheritDoc createCandyMachineV2Builder} */
   create(

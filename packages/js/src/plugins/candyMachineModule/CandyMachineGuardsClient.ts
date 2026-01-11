@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
-import * as beet from '@metaplex-foundation/beet';
-import { AccountMeta } from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import { AccountMeta } from '@trezoa/web3.js';
 import { CANDY_GUARD_LABEL_SIZE } from './constants';
 import {
   GuardGroupLabelTooLongError,
@@ -31,7 +31,7 @@ import {
   serializeFeatureFlags,
   Signer,
 } from '@/types';
-import type { Metaplex } from '@/Metaplex';
+import type { Trezoaplex } from '@/Trezoaplex';
 
 /**
  * This client enables us to register custom guards from
@@ -43,7 +43,7 @@ import type { Metaplex } from '@/Metaplex';
 export class CandyMachineGuardsClient {
   readonly guards: CandyGuardManifest<any, any, any>[] = [];
 
-  constructor(protected readonly metaplex: Metaplex) {}
+  constructor(protected readonly metaplex: Trezoaplex) {}
 
   /** Registers one or many guards by providing their manifest. */
   register(...guard: CandyGuardManifest<any, any, any>[]) {

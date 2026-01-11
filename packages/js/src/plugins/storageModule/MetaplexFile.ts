@@ -2,21 +2,21 @@ import { Buffer } from 'buffer';
 import { getContentType, getExtension, randomStr } from '@/utils';
 import { InvalidJsonVariableError } from '@/errors';
 
-export type MetaplexFile = {
+export type TrezoaplexFile = {
   readonly buffer: Buffer;
   readonly fileName: string;
   readonly displayName: string;
   readonly uniqueName: string;
   readonly contentType: string | null;
   readonly extension: string | null;
-  readonly tags: MetaplexFileTag[];
+  readonly tags: TrezoaplexFileTag[];
 };
 
-export type MetaplexFileContent = string | Buffer | Uint8Array | ArrayBuffer;
+export type TrezoaplexFileContent = string | Buffer | Uint8Array | ArrayBuffer;
 
-export type MetaplexFileTag = { name: string; value: string };
+export type TrezoaplexFileTag = { name: string; value: string };
 
-export type MetaplexFileOptions = {
+export type TrezoaplexFileOptions = {
   displayName?: string;
   uniqueName?: string;
   contentType?: string;
@@ -24,12 +24,12 @@ export type MetaplexFileOptions = {
   tags?: { name: string; value: string }[];
 };
 
-export const toMetaplexFile = (
-  content: MetaplexFileContent,
+export const toTrezoaplexFile = (
+  content: TrezoaplexFileContent,
   fileName: string,
-  options: MetaplexFileOptions = {}
-): MetaplexFile => ({
-  buffer: parseMetaplexFileContent(content),
+  options: TrezoaplexFileOptions = {}
+): TrezoaplexFile => ({
+  buffer: parseTrezoaplexFileContent(content),
   fileName,
   displayName: options.displayName ?? fileName,
   uniqueName: options.uniqueName ?? randomStr(),
@@ -38,20 +38,20 @@ export const toMetaplexFile = (
   tags: options.tags ?? [],
 });
 
-export const toMetaplexFileFromBrowser = async (
+export const toTrezoaplexFileFromBrowser = async (
   file: File,
-  options: MetaplexFileOptions = {}
-): Promise<MetaplexFile> => {
+  options: TrezoaplexFileOptions = {}
+): Promise<TrezoaplexFile> => {
   const buffer = await file.arrayBuffer();
 
-  return toMetaplexFile(buffer, file.name, options);
+  return toTrezoaplexFile(buffer, file.name, options);
 };
 
-export const toMetaplexFileFromJson = <T extends object = object>(
+export const toTrezoaplexFileFromJson = <T extends object = object>(
   json: T,
   fileName = 'inline.json',
-  options: MetaplexFileOptions = {}
-): MetaplexFile => {
+  options: TrezoaplexFileOptions = {}
+): TrezoaplexFile => {
   let jsonString;
 
   try {
@@ -60,11 +60,11 @@ export const toMetaplexFileFromJson = <T extends object = object>(
     throw new InvalidJsonVariableError(error as Error);
   }
 
-  return toMetaplexFile(jsonString, fileName, options);
+  return toTrezoaplexFile(jsonString, fileName, options);
 };
 
-export const parseMetaplexFileContent = (
-  content: MetaplexFileContent
+export const parseTrezoaplexFileContent = (
+  content: TrezoaplexFileContent
 ): Buffer => {
   if (content instanceof ArrayBuffer) {
     return Buffer.from(new Uint8Array(content));
@@ -73,15 +73,15 @@ export const parseMetaplexFileContent = (
   return Buffer.from(content);
 };
 
-export const getBytesFromMetaplexFiles = (...files: MetaplexFile[]): number =>
+export const getBytesFromTrezoaplexFiles = (...files: TrezoaplexFile[]): number =>
   files.reduce((acc, file) => acc + file.buffer.byteLength, 0);
 
-export const getBrowserFileFromMetaplexFile = (file: MetaplexFile): File =>
+export const getBrowserFileFromTrezoaplexFile = (file: TrezoaplexFile): File =>
   new File([file.buffer as BlobPart], file.fileName);
 
-export const isMetaplexFile = (
+export const isTrezoaplexFile = (
   metaplexFile: any
-): metaplexFile is MetaplexFile => {
+): metaplexFile is TrezoaplexFile => {
   return (
     metaplexFile != null &&
     typeof metaplexFile === 'object' &&

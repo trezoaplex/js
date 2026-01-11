@@ -1,4 +1,4 @@
-import { nftBurnBeet } from '@metaplex-foundation/mpl-candy-guard';
+import { nftBurnBeet } from '@trezoaplex-foundation/tpl-candy-guard';
 import { GuardMintSettingsMissingError } from '../errors';
 import { CandyGuardManifest } from './core';
 import { createSerializerFromBeet, PublicKey } from '@/types';
