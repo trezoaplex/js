@@ -24,11 +24,11 @@ const Key = 'FindTokenWithMintByMintOperation' as const;
  * - the address of the token's owner.
  *
  * ```ts
- * const tokenWithMint = await metaplex
+ * const tokenWithMint = await trezoaplex
  *   .tokens()
  *   .findTokenWithMintByMint({ mint, address: tokenAddress, type: "token" };
  *
- * const tokenWithMint = await metaplex
+ * const tokenWithMint = await trezoaplex
  *   .tokens()
  *   .findTokenWithMintByMint({ mint, address: ownerAddress, type: "owner" };
  * ```
@@ -78,21 +78,21 @@ export const findTokenWithMintByMintOperationHandler: OperationHandler<FindToken
   {
     handle: async (
       operation: FindTokenWithMintByMintOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TokenWithMint> => {
       const { commitment, programs } = scope;
       const { mint, address, addressType } = operation.input;
       const tokenAddress =
         addressType === 'owner'
-          ? metaplex.tokens().pdas().associatedTokenAccount({
+          ? trezoaplex.tokens().pdas().associatedTokenAccount({
               mint,
               owner: address,
               programs,
             })
           : address;
 
-      const accounts = await metaplex
+      const accounts = await trezoaplex
         .rpc()
         .getMultipleAccounts([mint, tokenAddress], commitment);
 

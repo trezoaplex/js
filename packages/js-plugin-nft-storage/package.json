@@ -45,7 +45,7 @@
   "dependencies": {
     "@ipld/dag-pb": "^2.1.17",
     "@trezoaplex-foundation/js": "workspace:*",
-    "@nftstorage/metaplex-auth": "^1.2.0",
+    "@nftstorage/trezoaplex-auth": "^1.2.0",
     "ipfs-car": "^0.7.0",
     "ipfs-unixfs": "^6.0.9",
     "multiformats": "^9.7.0",

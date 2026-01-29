@@ -25,7 +25,7 @@ const Key = 'SendTokensOperation' as const;
  * Send tokens from one account to another.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .tokens()
  *   .send({
  *     mintAddress,
@@ -63,7 +63,7 @@ export type SendTokensInput = {
   /**
    * The owner of the destination token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   toOwner?: PublicKey;
 
@@ -88,7 +88,7 @@ export type SendTokensInput = {
    * - we are using a delegate authority to send the tokens and the
    *   `delegateAuthority` parameter is provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   fromOwner?: PublicKey | Signer; // Defaults to mx.identity().
 
@@ -136,36 +136,36 @@ export const sendTokensOperationHandler: OperationHandler<SendTokensOperation> =
   {
     async handle(
       operation: SendTokensOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<SendTokensOutput> {
       const {
         mintAddress,
-        toOwner = metaplex.identity().publicKey,
+        toOwner = trezoaplex.identity().publicKey,
         toToken,
       } = operation.input;
 
       const destination =
         toToken ??
-        metaplex.tokens().pdas().associatedTokenAccount({
+        trezoaplex.tokens().pdas().associatedTokenAccount({
           mint: mintAddress,
           owner: toOwner,
           programs: scope.programs,
         });
       const destinationAddress = toPublicKey(destination);
-      const destinationAccountExists = await metaplex
+      const destinationAccountExists = await trezoaplex
         .rpc()
         .accountExists(destinationAddress);
       scope.throwIfCanceled();
 
       const builder = await sendTokensBuilder(
-        metaplex,
+        trezoaplex,
         { ...operation.input, toTokenExists: destinationAccountExists },
         scope
       );
       scope.throwIfCanceled();
 
-      return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+      return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -206,7 +206,7 @@ export type SendTokensBuilderParams = Omit<
  * Send tokens from one account to another.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .tokens()
  *   .builders()
  *   .send({
@@ -220,18 +220,18 @@ export type SendTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const sendTokensBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: SendTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     amount,
-    toOwner = metaplex.identity().publicKey,
+    toOwner = trezoaplex.identity().publicKey,
     toToken,
     toTokenExists = true,
-    fromOwner = metaplex.identity(),
+    fromOwner = trezoaplex.identity(),
     fromToken,
     fromMultiSigners = [],
     delegateAuthority,
@@ -241,17 +241,17 @@ export const sendTokensBuilder = async (
     ? [fromOwner.publicKey, [fromOwner]]
     : [fromOwner, [delegateAuthority, ...fromMultiSigners].filter(isSigner)];
 
-  const tokenProgram = metaplex.programs().getToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
   const source =
     fromToken ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: fromOwnerPublicKey,
       programs,
     });
   const destination =
     toToken ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: toOwner,
       programs,
@@ -263,7 +263,7 @@ export const sendTokensBuilder = async (
 
       // Create token account if missing.
       .add(
-        await metaplex
+        await trezoaplex
           .tokens()
           .builders()
           .createTokenIfMissing(

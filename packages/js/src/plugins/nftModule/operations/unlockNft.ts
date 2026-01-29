@@ -30,7 +30,7 @@ const Key = 'UnlockNftOperation' as const;
  * Unlock a programmable NFT.
  *
  * ```ts
- * await metaplex.nfts().unlock({ nftOrSft, authority });
+ * await trezoaplex.nfts().unlock({ nftOrSft, authority });
  * ```
  *
  * @group Operations
@@ -67,7 +67,7 @@ export type UnlockNftInput = {
    * This must be a token delegate.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority: TokenMetadataAuthorityTokenDelegate;
 
@@ -96,11 +96,11 @@ export type UnlockNftOutput = {
 export const unlockNftOperationHandler: OperationHandler<UnlockNftOperation> = {
   handle: async (
     operation: UnlockNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UnlockNftOutput> => {
-    return unlockNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
-      metaplex,
+    return unlockNftBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+      trezoaplex,
       scope.confirmOptions
     );
   },
@@ -123,7 +123,7 @@ export type UnlockNftBuilderParams = Omit<UnlockNftInput, 'confirmOptions'> & {
  * Unlock a programmable NFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .unlock({ nftOrSft, authority });
@@ -133,20 +133,20 @@ export type UnlockNftBuilderParams = Omit<UnlockNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const unlockNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UnlockNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { nftOrSft } = params;
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   // Auth.
-  const auth = parseTokenMetadataAuthorization(metaplex, {
+  const auth = parseTokenMetadataAuthorization(trezoaplex, {
     mint: nftOrSft.address,
     authority: params.authority,
     authorizationDetails: params.authorizationDetails,
@@ -154,11 +154,11 @@ export const unlockNftBuilder = (
   });
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: nftOrSft.address,
     programs,
   });
-  const edition = metaplex.nfts().pdas().masterEdition({
+  const edition = trezoaplex.nfts().pdas().masterEdition({
     mint: nftOrSft.address,
     programs,
   });

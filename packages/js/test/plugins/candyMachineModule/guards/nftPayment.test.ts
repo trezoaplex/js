@@ -6,16 +6,16 @@ import {
   createNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { assertNftWithToken, isEqualToAmount, sol, toBigNumber } from '@/index';
+import { assertNftWithToken, isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] nftPayment guard: it transfers an NFT from the payer to the destination', async (t) => {
   // Given a loaded Candy Machine with an nftPayment guard on a required collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftTreasury = Keypair.generate();
   const requiredCollectionAuthority = Keypair.generate();
   const requiredCollection = await createCollectionNft(mx, {
@@ -77,7 +77,7 @@ test('[candyMachineModule] nftPayment guard: it transfers an NFT from the payer 
 
 test('[candyMachineModule] nftPayment guard: it works when the provided NFT is not on an associated token account', async (t) => {
   // Given a loaded Candy Machine with an nftPayment guard on a required collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftTreasury = Keypair.generate();
   const requiredCollectionAuthority = Keypair.generate();
   const requiredCollection = await createCollectionNft(mx, {
@@ -144,7 +144,7 @@ test('[candyMachineModule] nftPayment guard: it works when the provided NFT is n
 
 test('[candyMachineModule] nftPayment guard: it fails if the payer does not own the right NFT', async (t) => {
   // Given a loaded Candy Machine with an nftPayment guard on a required collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftTreasury = Keypair.generate();
   const requiredCollectionAuthority = Keypair.generate();
   const requiredCollection = await createCollectionNft(mx, {
@@ -187,7 +187,7 @@ test('[candyMachineModule] nftPayment guard: it fails if the payer does not own 
 
 test('[candyMachineModule] nftPayment guard: it fails if the payer tries to provide an NFT from an unverified collection', async (t) => {
   // Given a loaded Candy Machine with an nftPayment guard on a required collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftTreasury = Keypair.generate();
   const requiredCollectionAuthority = Keypair.generate();
   const requiredCollection = await createCollectionNft(mx, {
@@ -232,7 +232,7 @@ test('[candyMachineModule] nftPayment guard: it fails if the payer tries to prov
 test('[candyMachineModule] nftPayment guard with bot tax: it charges a bot tax when trying to pay with the wrong NFT', async (t) => {
   // Given a loaded Candy Machine with an nftPayment guard
   // on a required collection and a bot tax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftTreasury = Keypair.generate();
   const requiredCollectionAuthority = Keypair.generate();
   const requiredCollection = await createCollectionNft(mx, {
@@ -243,7 +243,7 @@ test('[candyMachineModule] nftPayment guard with bot tax: it charges a bot tax w
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       nftPayment: {
@@ -279,14 +279,14 @@ test('[candyMachineModule] nftPayment guard with bot tax: it charges a bot tax w
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });
 
 test('[candyMachineModule] nftPayment guard: minting settings must be provided', async (t) => {
   // Given a loaded Candy Machine with a third party signer guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],

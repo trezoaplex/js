@@ -24,7 +24,7 @@ const Key = 'FindNftByAssetIdOperation' as const;
  * Finds an NFT or an SFT by its mint address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .nfts()
  *   .findByAssetId({ assetId };
  * ```
@@ -68,7 +68,7 @@ export const findNftByAssetIdOperationHandler: OperationHandler<FindNftByAssetId
   {
     handle: async (
       operation: FindNftByAssetIdOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftByAssetIdOutput> => {
       const { assetId } = operation.input;
@@ -76,7 +76,7 @@ export const findNftByAssetIdOperationHandler: OperationHandler<FindNftByAssetId
       // Retrieve asset from RPC
       // Massage into the NFT model
 
-      const asset = await metaplex.rpc().getAsset(assetId);
+      const asset = await trezoaplex.rpc().getAsset(assetId);
       scope.throwIfCanceled();
 
       const metadata = toMetadataFromReadApiAsset(asset as ReadApiAsset);

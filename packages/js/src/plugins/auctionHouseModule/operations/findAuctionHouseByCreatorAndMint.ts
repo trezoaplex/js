@@ -18,7 +18,7 @@ const Key = 'FindAuctionHouseByCreatorAndMintOperation' as const;
  * Finds an Auction House by its creator and treasury mint.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findByCreatorAndMint({ creator, treasuryMint };
  * ```
@@ -70,14 +70,14 @@ export const findAuctionHouseByCreatorAndMintOperationHandler: OperationHandler<
   {
     handle: async (
       operation: FindAuctionHouseByCreatorAndMintOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { creator, treasuryMint } = operation.input;
 
-      return metaplex.auctionHouse().findByAddress(
+      return trezoaplex.auctionHouse().findByAddress(
         {
-          address: metaplex.auctionHouse().pdas().auctionHouse({
+          address: trezoaplex.auctionHouse().pdas().auctionHouse({
             creator,
             treasuryMint,
             programs: scope.programs,

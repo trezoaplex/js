@@ -6,7 +6,7 @@ import {
   createNft,
   createSft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSamePubkey,
 } from '../../helpers';
@@ -16,7 +16,7 @@ killStuckProcess();
 
 test('[nftModule] it can transfer an NFT', async (t: Test) => {
   // Given an NFT that belongs to owner A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const ownerA = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: ownerA.publicKey,
@@ -52,7 +52,7 @@ test('[nftModule] it can transfer an NFT', async (t: Test) => {
 
 test('[nftModule] it can create token accounts when transferring NFTs', async (t: Test) => {
   // Given an NFT that belongs to owner A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const ownerA = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: ownerA.publicKey,
@@ -85,7 +85,7 @@ test('[nftModule] it can create token accounts when transferring NFTs', async (t
 
 test('[nftModule] it can can partially transfer an SFT', async (t: Test) => {
   // Given an SFT that belongs to owner A with 42 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const ownerA = Keypair.generate();
   const sft = await createSft(mx, {
     tokenOwner: ownerA.publicKey,
@@ -134,7 +134,7 @@ test('[nftModule] it can can partially transfer an SFT', async (t: Test) => {
 
 test('[nftModule] it can transfer a Programmable NFT', async (t: Test) => {
   // Given a Programmable NFT that belongs to owner A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const ownerA = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: ownerA.publicKey,

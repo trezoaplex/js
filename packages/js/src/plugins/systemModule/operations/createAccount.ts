@@ -22,7 +22,7 @@ const Key = 'CreateAccountOperation' as const;
  * Creates a new uninitialized Trezoa account.
  *
  * ```ts
- * const { newAccount } = await metaplex
+ * const { newAccount } = await trezoaplex
  *   .system()
  *   .createAccount({ space: 100 }); // 100 bytes
  * ```
@@ -55,7 +55,7 @@ export type CreateAccountInput = {
    *
    * @defaultValue By default, this will be the minumum amount of lamports
    * required for the account to be rent-exempt.
-   * i.e. it will be equal to `await metaplex.rpc().getRent(space)`.
+   * i.e. it will be equal to `await trezoaplex.rpc().getRent(space)`.
    */
   lamports?: SolAmount;
 
@@ -97,16 +97,16 @@ export const createAccountOperationHandler: OperationHandler<CreateAccountOperat
   {
     async handle(
       operation: CreateAccountOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateAccountOutput> {
       const builder = await createAccountBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
-      return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+      return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -136,7 +136,7 @@ export type CreateAccountBuilderContext = Omit<CreateAccountOutput, 'response'>;
  * Creates a new uninitialized Trezoa account.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .system()
  *   .builders()
  *   .createAccount({ space: 100 }); // 100 bytes
@@ -150,18 +150,18 @@ export type CreateAccountBuilderContext = Omit<CreateAccountOutput, 'response'>;
  * @category Constructors
  */
 export const createAccountBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateAccountBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateAccountBuilderContext>> => {
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     space,
     newAccount = Keypair.generate(),
     program = SystemProgram.programId,
   } = params;
 
-  const lamports = params.lamports ?? (await metaplex.rpc().getRent(space));
+  const lamports = params.lamports ?? (await trezoaplex.rpc().getRent(space));
   assertSol(lamports);
 
   return TransactionBuilder.make<CreateAccountBuilderContext>()

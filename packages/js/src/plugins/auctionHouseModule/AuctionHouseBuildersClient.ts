@@ -43,16 +43,16 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class AuctionHouseBuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** {@inheritDoc createBidBuilder} */
   bid(input: CreateBidBuilderParams, options?: TransactionBuilderOptions) {
-    return createBidBuilder(this.metaplex, input, options);
+    return createBidBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc directBuyBuilder} */
   buy(input: DirectBuyBuilderParams, options?: TransactionBuilderOptions) {
-    return directBuyBuilder(this.metaplex, input, options);
+    return directBuyBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc cancelBidBuilder} */
@@ -60,7 +60,7 @@ export class AuctionHouseBuildersClient {
     input: CancelBidBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return cancelBidBuilder(this.metaplex, input, options);
+    return cancelBidBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc cancelListingBuilder} */
@@ -68,7 +68,7 @@ export class AuctionHouseBuildersClient {
     input: CancelListingBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return cancelListingBuilder(this.metaplex, input, options);
+    return cancelListingBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createAuctionHouseBuilder} */
@@ -76,7 +76,7 @@ export class AuctionHouseBuildersClient {
     input: CreateAuctionHouseBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createAuctionHouseBuilder(this.metaplex, input, options);
+    return createAuctionHouseBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc depositToBuyerAccountBuilder} */
@@ -84,7 +84,7 @@ export class AuctionHouseBuildersClient {
     input: DepositToBuyerAccountBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return depositToBuyerAccountBuilder(this.metaplex, input, options);
+    return depositToBuyerAccountBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc executeSaleBuilder} */
@@ -92,17 +92,17 @@ export class AuctionHouseBuildersClient {
     input: ExecuteSaleBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return executeSaleBuilder(this.metaplex, input, options);
+    return executeSaleBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createListingBuilder} */
   list(input: CreateListingBuilderParams, options?: TransactionBuilderOptions) {
-    return createListingBuilder(this.metaplex, input, options);
+    return createListingBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc directSellBuilder} */
   sell(input: DirectSellBuilderParams, options?: TransactionBuilderOptions) {
-    return directSellBuilder(this.metaplex, input, options);
+    return directSellBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateAuctionHouseBuilder} */
@@ -110,7 +110,7 @@ export class AuctionHouseBuildersClient {
     input: UpdateAuctionHouseBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return updateAuctionHouseBuilder(this.metaplex, input, options);
+    return updateAuctionHouseBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc withdrawFromBuyerAccountBuilder} */
@@ -118,6 +118,6 @@ export class AuctionHouseBuildersClient {
     input: WithdrawFromBuyerAccountBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return withdrawFromBuyerAccountBuilder(this.metaplex, input, options);
+    return withdrawFromBuyerAccountBuilder(this.trezoaplex, input, options);
   }
 }

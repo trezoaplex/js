@@ -3,7 +3,7 @@ import { toTrezoaplexFile } from '@trezoaplex-foundation/js';
 import test, { Test } from 'tape';
 import sinon from 'sinon';
 import { awsStorage } from '../src';
-import { killStuckProcess, metaplex } from './helpers';
+import { killStuckProcess, trezoaplex } from './helpers';
 
 killStuckProcess();
 
@@ -23,7 +23,7 @@ test('it can upload assets to a S3 bucket', async (t: Test) => {
   const stub = sinon.spy(awsClient);
 
   // Fed to a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   mx.use(awsStorage(awsClient, 'some-bucket'));
 
   // When we upload some content to AWS S3.

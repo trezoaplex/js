@@ -1,12 +1,12 @@
 import test, { Test } from 'tape';
-import { metaplex, killStuckProcess } from '../../helpers';
+import { trezoaplex, killStuckProcess } from '../../helpers';
 import { ParsedProgramError } from '@/index';
 
 killStuckProcess();
 
 test('[rpcModule] it parses program errors when sending transactions', async (t: Test) => {
   // Given a Trezoaplex instance using a CoreRpcDriver.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we try to create an NFT with a name that's too long.
   const promise = mx.nfts().create({

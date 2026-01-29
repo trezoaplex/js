@@ -54,20 +54,20 @@ export const nftGateGuardManifest: CandyGuardManifest<
   name: 'nftGate',
   settingsBytes: 32,
   settingsSerializer: createSerializerFromBeet(nftGateBeet),
-  mintSettingsParser: ({ metaplex, mintSettings, payer, programs }) => {
+  mintSettingsParser: ({ trezoaplex, mintSettings, payer, programs }) => {
     if (!mintSettings) {
       throw new GuardMintSettingsMissingError('nftGate');
     }
 
     const tokenAccount =
       mintSettings.tokenAccount ??
-      metaplex.tokens().pdas().associatedTokenAccount({
+      trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: mintSettings.mint,
         owner: payer.publicKey,
         programs,
       });
 
-    const tokenMetadata = metaplex.nfts().pdas().metadata({
+    const tokenMetadata = trezoaplex.nfts().pdas().metadata({
       mint: mintSettings.mint,
       programs,
     });

@@ -1,6 +1,6 @@
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { killStuckProcess, metaplex } from '../../helpers';
+import { killStuckProcess, trezoaplex } from '../../helpers';
 import { assertRefreshedTokenHasAmount, assertTokenHasAmount } from './helpers';
 import { token } from '@/index';
 
@@ -8,7 +8,7 @@ killStuckProcess();
 
 test('[tokenModule] it can send tokens to an existing token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint with an initial token holding 100 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { token: fromToken } = await mx
     .tokens()
     .createTokenWithMint({ initialSupply: token(100) });
@@ -38,7 +38,7 @@ test('[tokenModule] it can send tokens to an existing token account', async (t: 
 
 test('[tokenModule] it can send tokens to an existing associated token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint with an initial token holding 100 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { token: fromToken } = await mx
     .tokens()
     .createTokenWithMint({ initialSupply: token(100) });
@@ -66,7 +66,7 @@ test('[tokenModule] it can send tokens to an existing associated token account',
 
 test('[tokenModule] it can send tokens to an non-existing token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint with an initial token holding 100 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { token: fromToken } = await mx
     .tokens()
     .createTokenWithMint({ initialSupply: token(100) });
@@ -98,7 +98,7 @@ test('[tokenModule] it can send tokens to an non-existing token account', async 
 
 test('[tokenModule] it can send tokens to an non-existing associated token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint with an initial token holding 100 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { token: fromToken } = await mx
     .tokens()
     .createTokenWithMint({ initialSupply: token(100) });

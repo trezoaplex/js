@@ -1,6 +1,6 @@
 import { Blob, NFTStorage } from 'nft.storage';
 import { MemoryBlockStore } from 'ipfs-car/blockstore/memory';
-import { NFTStorageTrezoaplexor } from '@nftstorage/metaplex-auth';
+import { NFTStorageTrezoaplexor } from '@nftstorage/trezoaplex-auth';
 import {
   TrezoaplexFile,
   StorageDriver,
@@ -28,7 +28,7 @@ export type NftStorageDriverOptions = {
 };
 
 export class NftStorageDriver itplements StorageDriver {
-  readonly metaplex: Trezoaplex;
+  readonly trezoaplex: Trezoaplex;
   readonly identity?: Signer;
   readonly token?: string;
   readonly endpoint?: URL;
@@ -37,8 +37,8 @@ export class NftStorageDriver itplements StorageDriver {
   batchSize: number;
   useGatewayUrls: boolean;
 
-  constructor(metaplex: Trezoaplex, options: NftStorageDriverOptions = {}) {
-    this.metaplex = metaplex;
+  constructor(trezoaplex: Trezoaplex, options: NftStorageDriverOptions = {}) {
+    this.trezoaplex = trezoaplex;
     this.identity = options.identity;
     this.token = options.token;
     this.endpoint = options.endpoint;
@@ -110,10 +110,10 @@ export class NftStorageDriver itplements StorageDriver {
       });
     }
 
-    const signer: Signer = this.identity ?? this.metaplex.identity();
+    const signer: Signer = this.identity ?? this.trezoaplex.identity();
     const authOptions = {
       mintingAgent: '@trezoaplex-foundation/js-plugin-nft-storage',
-      trezoaCluster: this.metaplex.cluster,
+      trezoaCluster: this.trezoaplex.cluster,
       endpoint: this.endpoint,
     };
 

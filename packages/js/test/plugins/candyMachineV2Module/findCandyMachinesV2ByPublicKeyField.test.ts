@@ -1,6 +1,6 @@
 import test from 'tape';
 import { Keypair } from '@trezoa/web3.js';
-import { createCollectionNft, killStuckProcess, metaplex } from '../../helpers';
+import { createCollectionNft, killStuckProcess, trezoaplex } from '../../helpers';
 import { createCandyMachineV2 } from './helpers';
 import { token } from '@/index';
 
@@ -8,7 +8,7 @@ killStuckProcess();
 
 test('[candyMachineV2Module] find all candy machines by wallet', async (t) => {
   // Given two candy machines from wallet A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const walletA = Keypair.generate();
   await Promise.all([
     createCandyMachineV2(mx, { wallet: walletA.publicKey }),
@@ -38,7 +38,7 @@ test('[candyMachineV2Module] find all candy machines by wallet', async (t) => {
 
 test('[candyMachineV2Module] find all candy machines by authority', async (t) => {
   // Given two candy machines from authority A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   await Promise.all([
     createCandyMachineV2(mx, { authority: authorityA.publicKey }),
@@ -68,7 +68,7 @@ test('[candyMachineV2Module] find all candy machines by authority', async (t) =>
 
 test('[candyMachineV2Module] find all candy machines correctly parses token mints and collection addresses', async (t) => {
   // Given three candy machines from authority A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = mx.identity();
 
   const { token: token1 } = await mx.tokens().createTokenWithMint();

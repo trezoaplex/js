@@ -4,7 +4,7 @@ import {
   createNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 import { createCandyMachineV2 } from './helpers';
 import { findCandyMachineV2CollectionPda } from '@/plugins';
@@ -13,7 +13,7 @@ killStuckProcess();
 
 test('[candyMachineV2Module] it can delete a candy machine', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx);
 
   // When we delete that candy machine using default values.
@@ -26,7 +26,7 @@ test('[candyMachineV2Module] it can delete a candy machine', async (t) => {
 
 test('[candyMachineV2Module] it can delete a candy machine using an explicit authority', async (t) => {
   // Given an existing Candy Machine with an explicit authority.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = await createWallet(mx);
   const { candyMachine } = await createCandyMachineV2(mx, { authority });
 
@@ -40,7 +40,7 @@ test('[candyMachineV2Module] it can delete a candy machine using an explicit aut
 
 test('[candyMachineV2Module] it cannot delete a candy machine using an invalid authority', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx);
 
   // When we delete that candy machine using an invalid authority.
@@ -55,7 +55,7 @@ test('[candyMachineV2Module] it cannot delete a candy machine using an invalid a
 
 test('[candyMachineV2Module] it can delete a candy machine with a collection NFT', async (t) => {
   // Given an existing Candy Machine with a collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createNft(mx);
   const { candyMachine } = await createCandyMachineV2(mx, {
     collection: collectionNft.address,

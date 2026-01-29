@@ -3,7 +3,7 @@ import spok, { Specifications } from 'spok';
 import { UseMethod } from '@trezoaplex-foundation/tpl-token-metadata';
 import { Keypair } from '@trezoa/web3.js';
 import {
-  metaplex,
+  trezoaplex,
   createNft,
   killStuckProcess,
   spokSameBignum,
@@ -16,7 +16,7 @@ killStuckProcess();
 
 test('[nftModule] it can use an NFT', async (t: Test) => {
   // Given an existing NFT with 10 uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,
@@ -43,7 +43,7 @@ test('[nftModule] it can use an NFT', async (t: Test) => {
 
 test('[nftModule] it can use an SFT', async (t: Test) => {
   // Given an existing SFT with 10 uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const sft = await createSft(mx, {
     tokenOwner: mx.identity().publicKey,
     tokenAmount: token(10),
@@ -72,7 +72,7 @@ test('[nftModule] it can use an SFT', async (t: Test) => {
 
 test('[nftModule] it can use an NFT multiple times', async (t: Test) => {
   // Given an existing NFT with 7 remaining uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,
@@ -98,7 +98,7 @@ test('[nftModule] it can use an NFT multiple times', async (t: Test) => {
 
 test('[nftModule] it only allows the owner to update the uses', async (t: Test) => {
   // Given an existing NFT with 10 remaining uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,
@@ -121,7 +121,7 @@ test('[nftModule] it only allows the owner to update the uses', async (t: Test) 
 
 test('[nftModule] it cannot be used more times than the remaining uses', async (t: Test) => {
   // Given an existing NFT with 2 remaining uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,

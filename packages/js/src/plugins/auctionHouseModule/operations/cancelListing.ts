@@ -31,7 +31,7 @@ const Key = 'CancelListingOperation' as const;
  * Cancels the user's listing in the given auction house.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .cancelListing({ auctionHouse, listing };
  * ```
@@ -106,11 +106,11 @@ export const cancelListingOperationHandler: OperationHandler<CancelListingOperat
   {
     handle: async (
       operation: CancelListingOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) =>
-      cancelListingBuilder(metaplex, operation.input, scope).sendAndConfirm(
-        metaplex,
+      cancelListingBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+        trezoaplex,
         scope.confirmOptions
       ),
   };
@@ -140,7 +140,7 @@ export type CancelListingBuilderContext = Omit<CancelListingOutput, 'response'>;
  * Cancels the user's listing in the given auction house.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .cancelListing({ auctionHouse, listing });
@@ -150,11 +150,11 @@ export type CancelListingBuilderContext = Omit<CancelListingOutput, 'response'>;
  * @category Constructors
  */
 export const cancelListingBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CancelListingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CancelListingBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { auctionHouse, auctioneerAuthority, listing } = params;
 
   // Data.
@@ -202,7 +202,7 @@ export const cancelListingBuilder = (
       {
         ...accounts,
         auctioneerAuthority: auctioneerAuthority.publicKey,
-        ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+        ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
           auctionHouse: auctionHouseAddress,
           auctioneerAuthority: auctioneerAuthority.publicKey,
           programs,

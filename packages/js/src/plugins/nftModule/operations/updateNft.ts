@@ -39,7 +39,7 @@ const Key = 'UpdateNftOperation' as const;
  * Updates an existing NFT or SFT.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .update({ nftOrSft, name: "My new NFT name" });
  * ```
@@ -87,7 +87,7 @@ export type UpdateNftInput = {
   /**
    * The current update authority of the asset as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    * @deprecated Use `authority` instead.
    */
   updateAuthority?: Signer;
@@ -99,7 +99,7 @@ export type UpdateNftInput = {
    * it will be used as the update authority.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer | TokenMetadataAuthority;
 
@@ -214,7 +214,7 @@ export type UpdateNftInput = {
   /**
    * Whether or not the provided `collectionAuthority` is a delegated
    * collection authority, i.e. it was approved by the update authority
-   * using `metaplex.nfts().approveCollectionAuthority()`.
+   * using `trezoaplex.nfts().approveCollectionAuthority()`.
    *
    * @defaultValue `false`
    */
@@ -276,16 +276,16 @@ export type UpdateNftOutput = {
 export const updateNftOperationHandler: OperationHandler<UpdateNftOperation> = {
   handle: async (
     operation: UpdateNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UpdateNftOutput> => {
-    const builder = updateNftBuilder(metaplex, operation.input, scope);
+    const builder = updateNftBuilder(trezoaplex, operation.input, scope);
 
     if (builder.isEmpty()) {
       throw new NoInstructionsToSendError(Key);
     }
 
-    return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+    return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
   },
 };
 
@@ -306,7 +306,7 @@ export type UpdateNftBuilderParams = Omit<UpdateNftInput, 'confirmOptions'> & {
  * Updates an existing NFT or SFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .update({ nftOrSft, name: "My new NFT name" });
@@ -316,21 +316,21 @@ export type UpdateNftBuilderParams = Omit<UpdateNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const updateNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     nftOrSft,
-    updateAuthority = metaplex.identity(),
+    updateAuthority = trezoaplex.identity(),
     authority = updateAuthority,
     authorizationDetails,
   } = params;
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   const updateInstructionDataWithoutChanges = toInstructionData(nftOrSft);
   const updateInstructionData = toInstructionData(nftOrSft, params);
@@ -352,7 +352,7 @@ export const updateNftBuilder = (
     isRemovingVerifiedCollection || isOverridingVerifiedCollection;
 
   // Auth.
-  const auth = parseTokenMetadataAuthorization(metaplex, {
+  const auth = parseTokenMetadataAuthorization(trezoaplex, {
     mint: nftOrSft.address,
     authority:
       '__kind' in authority
@@ -372,7 +372,7 @@ export const updateNftBuilder = (
       return !!creator.authority && !currentlyVerified;
     })
     .map((creator) => {
-      return metaplex.nfts().builders().verifyCreator(
+      return trezoaplex.nfts().builders().verifyCreator(
         {
           mintAddress: nftOrSft.address,
           creator: creator.authority,
@@ -389,7 +389,7 @@ export const updateNftBuilder = (
       // Otherwise, the previous collection size will not be properly decremented.
       .when(shouldUnverifyCurrentCollection, (builder) =>
         builder.add(
-          metaplex
+          trezoaplex
             .nfts()
             .builders()
             .unverifyCollection(
@@ -414,12 +414,12 @@ export const updateNftBuilder = (
               delegateRecord: auth.accounts.delegateRecord,
               token: auth.accounts.token,
               mint: nftOrSft.address,
-              metadata: metaplex.nfts().pdas().metadata({
+              metadata: trezoaplex.nfts().pdas().metadata({
                 mint: nftOrSft.address,
                 programs,
               }),
               edition: isNonFungible(nftOrSft)
-                ? metaplex.nfts().pdas().masterEdition({
+                ? trezoaplex.nfts().pdas().masterEdition({
                     mint: nftOrSft.address,
                     programs,
                   })
@@ -447,7 +447,7 @@ export const updateNftBuilder = (
       // Verify collection.
       .when(!!params.collection && !!params.collectionAuthority, (builder) =>
         builder.add(
-          metaplex
+          trezoaplex
             .nfts()
             .builders()
             .verifyCollection(

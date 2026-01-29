@@ -34,7 +34,7 @@ const Key = 'UpdateAuctionHouseOperation' as const;
  * Updates an existing Auction House.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .autionHouse()
  *   .update({
  *     auctionHouse,
@@ -164,12 +164,12 @@ export const updateAuctionHouseOperationHandler: OperationHandler<UpdateAuctionH
   {
     async handle(
       operation: UpdateAuctionHouseOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) {
       const { auctionHouse, auctioneerAuthority } = operation.input;
       const builder = updateAuctionHouseBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
@@ -179,14 +179,14 @@ export const updateAuctionHouseOperationHandler: OperationHandler<UpdateAuctionH
       }
 
       const output = await builder.sendAndConfirm(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
 
       const currentAuctioneerAuthority = auctionHouse.hasAuctioneer
         ? auctionHouse.auctioneer.authority
         : undefined;
-      const updatedAuctionHouse = await metaplex.auctionHouse().findByAddress(
+      const updatedAuctionHouse = await trezoaplex.auctionHouse().findByAddress(
         {
           address: auctionHouse.address,
           auctioneerAuthority:
@@ -220,7 +220,7 @@ export type UpdateAuctionHouseBuilderParams = Omit<
  * Updates an existing Auction House.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .updateAuctionHouse({ auctionHouse, canChangeSalePrice: true })
@@ -230,12 +230,12 @@ export type UpdateAuctionHouseBuilderParams = Omit<
  * @category Constructors
  */
 export const updateAuctionHouseBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateAuctionHouseBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const authority = params.authority ?? metaplex.identity();
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const authority = params.authority ?? trezoaplex.identity();
   const { auctionHouse } = params;
 
   let treasuryWithdrawalDestinationOwner: PublicKey;
@@ -248,7 +248,7 @@ export const updateAuctionHouseBuilder = (
   } else if (params.treasuryWithdrawalDestinationOwner) {
     treasuryWithdrawalDestinationOwner =
       params.treasuryWithdrawalDestinationOwner;
-    treasuryWithdrawalDestination = metaplex
+    treasuryWithdrawalDestination = trezoaplex
       .tokens()
       .pdas()
       .associatedTokenAccount({
@@ -337,7 +337,7 @@ export const updateAuctionHouseBuilder = (
               auctionHouse: auctionHouse.address,
               authority: authority.publicKey,
               auctioneerAuthority,
-              ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+              ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
                 auctionHouse: auctionHouse.address,
                 auctioneerAuthority,
                 programs,
@@ -361,7 +361,7 @@ export const updateAuctionHouseBuilder = (
               auctionHouse: auctionHouse.address,
               authority: authority.publicKey,
               auctioneerAuthority,
-              ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+              ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
                 auctionHouse: auctionHouse.address,
                 auctioneerAuthority,
                 programs,

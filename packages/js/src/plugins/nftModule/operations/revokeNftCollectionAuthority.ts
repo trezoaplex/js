@@ -21,7 +21,7 @@ const Key = 'RevokeNftCollectionAuthorityOperation' as const;
  * Revokes an existing collection authority.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .revokeCollectionAuthority({ mintAddress, collectionAuthority };
  * ```
@@ -79,14 +79,14 @@ export const revokeNftCollectionAuthorityOperationHandler: OperationHandler<Revo
   {
     handle: async (
       operation: RevokeNftCollectionAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<RevokeNftCollectionAuthorityOutput> => {
       return revokeNftCollectionAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -110,7 +110,7 @@ export type RevokeNftCollectionAuthorityBuilderParams = Omit<
  * Revokes an existing collection authority.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .revokeCollectionAuthority({ mintAddress, collectionAuthority });
@@ -120,23 +120,23 @@ export type RevokeNftCollectionAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const revokeNftCollectionAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: RevokeNftCollectionAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     collectionAuthority,
-    revokeAuthority = metaplex.identity(),
+    revokeAuthority = trezoaplex.identity(),
   } = params;
 
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const metadata = metaplex.nfts().pdas().metadata({
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const collectionAuthorityRecord = metaplex
+  const collectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({
@@ -157,7 +157,7 @@ export const revokeNftCollectionAuthorityBuilder = (
   );
 
   // Temporary fix. The Shank macro wrongfully ask for the delegateAuthority to be a signer.
-  // https://github.com/trezoaplex-foundation/metaplex-program-library/pull/639
+  // https://github.com/trezoaplex-foundation/trezoaplex-program-library/pull/639
   instruction.keys[1].isSigner = false;
 
   return (

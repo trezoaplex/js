@@ -45,7 +45,7 @@ const Key = 'UpdateCandyMachineOperation' as const;
  * authorities, collection and guards (when associated with a Candy Guard).
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .update({
  *     candyMachine,
@@ -112,7 +112,7 @@ export type UpdateCandyMachineInput<
   /**
    * The Signer authorized to update the Candy Machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -304,11 +304,11 @@ export const updateCandyMachineOperationHandler: OperationHandler<UpdateCandyMac
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: UpdateCandyMachineOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyMachineOutput> {
       const builder = updateCandyMachineBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
@@ -317,7 +317,7 @@ export const updateCandyMachineOperationHandler: OperationHandler<UpdateCandyMac
         throw new NoInstructionsToSendError(Key);
       }
 
-      return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+      return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -356,7 +356,7 @@ export type UpdateCandyMachineBuilderParams<
  * authorities, collection and guards (when associated with a Candy Guard).
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .update({
@@ -371,12 +371,12 @@ export type UpdateCandyMachineBuilderParams<
 export const updateCandyMachineBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { authority = metaplex.identity(), candyGuardAuthority = authority } =
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { authority = trezoaplex.identity(), candyGuardAuthority = authority } =
     params;
 
   return (
@@ -385,13 +385,13 @@ export const updateCandyMachineBuilder = <
 
       // Update Candy Machine data.
       .add(
-        updateCandyMachineDataBuilder<T>(metaplex, params, authority, programs)
+        updateCandyMachineDataBuilder<T>(trezoaplex, params, authority, programs)
       )
 
       // Update Candy Machine collection.
       .add(
         updateCandyMachineCollectionBuilder<T>(
-          metaplex,
+          trezoaplex,
           params,
           authority,
           payer,
@@ -402,7 +402,7 @@ export const updateCandyMachineBuilder = <
       // Update Candy Guard's guards and groups, if any.
       .add(
         updateCandyGuardsBuilder<T>(
-          metaplex,
+          trezoaplex,
           params,
           candyGuardAuthority,
           payer,
@@ -413,7 +413,7 @@ export const updateCandyMachineBuilder = <
       // Update Candy Machine mint authority.
       .add(
         updateCandyMachineMintAuthorityBuilder<T>(
-          metaplex,
+          trezoaplex,
           params,
           authority,
           programs
@@ -423,7 +423,7 @@ export const updateCandyMachineBuilder = <
       // Update Candy Machine authority.
       .add(
         updateCandyMachineAuthorityBuilder<T>(
-          metaplex,
+          trezoaplex,
           params,
           authority,
           programs
@@ -433,7 +433,7 @@ export const updateCandyMachineBuilder = <
       // Update Candy Guard authority.
       .add(
         updateCandyGuardAuthorityBuilder<T>(
-          metaplex,
+          trezoaplex,
           params,
           candyGuardAuthority,
           payer,
@@ -446,7 +446,7 @@ export const updateCandyMachineBuilder = <
 const updateCandyMachineDataBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -461,7 +461,7 @@ const updateCandyMachineDataBuilder = <
     itemSettings: params.itemSettings,
   });
 
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
 
   let data: CandyMachineData;
   if (Object.keys(dataToUpdate).length === 0) {
@@ -502,7 +502,7 @@ const updateCandyMachineDataBuilder = <
 const updateCandyMachineCollectionBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   payer: Signer,
@@ -523,8 +523,8 @@ const updateCandyMachineCollectionBuilder = <
   }
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
 
   // Addresses.
   const candyMachineAddress = toPublicKey(params.candyMachine);
@@ -532,27 +532,27 @@ const updateCandyMachineCollectionBuilder = <
   const collectionUpdateAuthority = params.collection.updateAuthority;
 
   // PDAs.
-  const authorityPda = metaplex.candyMachines().pdas().authority({
+  const authorityPda = trezoaplex.candyMachines().pdas().authority({
     candyMachine: candyMachineAddress,
     programs,
   });
-  const currentCollectionMetadata = metaplex.nfts().pdas().metadata({
+  const currentCollectionMetadata = trezoaplex.nfts().pdas().metadata({
     mint: currentCollectionAddress,
   });
-  const currentCollectionAuthorityRecord = metaplex
+  const currentCollectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({
       mint: currentCollectionAddress,
       collectionAuthority: authorityPda,
     });
-  const collectionMetadata = metaplex.nfts().pdas().metadata({
+  const collectionMetadata = trezoaplex.nfts().pdas().metadata({
     mint: collectionAddress,
   });
-  const collectionMasterEdition = metaplex.nfts().pdas().masterEdition({
+  const collectionMasterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: collectionAddress,
   });
-  const collectionAuthorityRecord = metaplex
+  const collectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({
@@ -587,7 +587,7 @@ const updateCandyMachineCollectionBuilder = <
 const updateCandyGuardsBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   candyGuardAuthority: Signer,
   payer: Signer,
@@ -632,7 +632,7 @@ const updateCandyGuardsBuilder = <
     args = guardsToUpdate;
   }
 
-  return metaplex
+  return trezoaplex
     .candyMachines()
     .builders()
     .updateCandyGuard<T>(
@@ -651,7 +651,7 @@ const updateCandyGuardsBuilder = <
 const updateCandyMachineMintAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -660,7 +660,7 @@ const updateCandyMachineMintAuthorityBuilder = <
     return TransactionBuilder.make();
   }
 
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
 
   return TransactionBuilder.make().add({
     instruction: createSetMintAuthorityInstruction(
@@ -679,7 +679,7 @@ const updateCandyMachineMintAuthorityBuilder = <
 const updateCandyMachineAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   authority: Signer,
   programs?: Program[]
@@ -688,7 +688,7 @@ const updateCandyMachineAuthorityBuilder = <
     return TransactionBuilder.make();
   }
 
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
 
   return TransactionBuilder.make().add({
     instruction: createSetAuthorityInstruction(
@@ -707,7 +707,7 @@ const updateCandyMachineAuthorityBuilder = <
 const updateCandyGuardAuthorityBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineBuilderParams<T>,
   candyGuardAuthority: Signer,
   payer: Signer,
@@ -728,7 +728,7 @@ const updateCandyGuardAuthorityBuilder = <
   }
 
   return TransactionBuilder.make().add(
-    metaplex.candyMachines().builders().updateCandyGuardAuthority(
+    trezoaplex.candyMachines().builders().updateCandyGuardAuthority(
       {
         candyGuard: candyGuardAddress,
         authority: candyGuardAuthority,

@@ -4,7 +4,7 @@ import test, { Test } from 'tape';
 import {
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
 } from '../../helpers';
 import { Nft, toBigNumber } from '@/index';
@@ -13,7 +13,7 @@ killStuckProcess();
 
 test('[nftModule] it can migrate from a legacy collection to a sized collection', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing legacy collection.
   const collectionAuthority = Keypair.generate();
@@ -43,7 +43,7 @@ test('[nftModule] it can migrate from a legacy collection to a sized collection'
 
 test('[nftModule] it can migrate from a legacy collection to a sized collection using a delegated authority', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing legacy collection.
   const collectionAuthority = Keypair.generate();

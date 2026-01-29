@@ -1,12 +1,12 @@
 import test, { Test } from 'tape';
-import { metaplex, createNft, killStuckProcess } from '../../helpers';
+import { trezoaplex, createNft, killStuckProcess } from '../../helpers';
 import { Metadata } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can fetch all NFTs in a wallet', async (t: Test) => {
-  // Given a metaplex instance and a connected wallet.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and a connected wallet.
+  const mx = await trezoaplex();
   const owner = mx.identity().publicKey;
 
   // And two NFTs inside that wallets.

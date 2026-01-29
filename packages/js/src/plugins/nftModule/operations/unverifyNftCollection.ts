@@ -26,7 +26,7 @@ const Key = 'UnverifyNftCollectionOperation' as const;
  * Unverifies the collection of an NFT or SFT.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .unverifyCollection({ mintAddress, collectionMintAddress };
  * ```
@@ -62,7 +62,7 @@ export type UnverifyNftCollectionInput = {
    * An authority that can verify and unverify collection items
    * from the provided `collectionMintAddress`.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   collectionAuthority?: Signer;
 
@@ -80,9 +80,9 @@ export type UnverifyNftCollectionInput = {
    *
    * - `false` means the collection authority is the update authority of the collection.
    * - `legacyDelegate` means the collection authority is a delegate that was approved
-   *  using the legacy `metaplex.nfts().approveCollectionAuthority()` operation.
+   *  using the legacy `trezoaplex.nfts().approveCollectionAuthority()` operation.
    * - `metadataDelegate` means the collection authority is a delegate that was approved
-   *  using the new `metaplex.nfts().delegate()` operation.
+   *  using the new `trezoaplex.nfts().delegate()` operation.
    * - `true` is equivalent to `legacyDelegate` for backwards compatibility.
    *
    * @defaultValue `false`
@@ -95,7 +95,7 @@ export type UnverifyNftCollectionInput = {
    * This is used to compute the metadata delegate record when
    * `isDelegated` is equal to `"metadataDelegate"`.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   collectionUpdateAuthority?: PublicKey;
 };
@@ -117,14 +117,14 @@ export const unverifyNftCollectionOperationHandler: OperationHandler<UnverifyNft
   {
     handle: async (
       operation: UnverifyNftCollectionOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UnverifyNftCollectionOutput> => {
       return unverifyNftCollectionBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -148,7 +148,7 @@ export type UnverifyNftCollectionBuilderParams = Omit<
  * Unverifies the collection of an NFT or SFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .unverifyCollection({ mintAddress, collectionMintAddress });
@@ -158,34 +158,34 @@ export type UnverifyNftCollectionBuilderParams = Omit<
  * @category Constructors
  */
 export const unverifyNftCollectionBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UnverifyNftCollectionBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     collectionMintAddress,
     isSizedCollection = true,
     isDelegated = false,
-    collectionAuthority = metaplex.identity(),
-    collectionUpdateAuthority = metaplex.identity().publicKey,
+    collectionAuthority = trezoaplex.identity(),
+    collectionUpdateAuthority = trezoaplex.identity().publicKey,
   } = params;
 
   // Programs.
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   // Accounts.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const collectionMetadata = metaplex.nfts().pdas().metadata({
+  const collectionMetadata = trezoaplex.nfts().pdas().metadata({
     mint: collectionMintAddress,
     programs,
   });
-  const collectionEdition = metaplex.nfts().pdas().masterEdition({
+  const collectionEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: collectionMintAddress,
     programs,
   });
@@ -198,7 +198,7 @@ export const unverifyNftCollectionBuilder = (
       collectionMint: collectionMintAddress,
       collection: collectionMetadata,
       collectionMasterEditionAccount: collectionEdition,
-      collectionAuthorityRecord: metaplex
+      collectionAuthorityRecord: trezoaplex
         .nfts()
         .pdas()
         .collectionAuthorityRecord({
@@ -229,7 +229,7 @@ export const unverifyNftCollectionBuilder = (
 
   const delegateRecord =
     isDelegated === 'metadataDelegate'
-      ? metaplex.nfts().pdas().metadataDelegateRecord({
+      ? trezoaplex.nfts().pdas().metadataDelegateRecord({
           mint: collectionMintAddress,
           type: 'CollectionV1',
           updateAuthority: collectionUpdateAuthority,

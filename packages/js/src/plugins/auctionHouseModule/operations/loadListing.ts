@@ -19,7 +19,7 @@ const Key = 'LoadListingOperation' as const;
  * Transforms a `LazyListing` model into a `Listing` model.
  *
  * ```ts
- * const listing = await metaplex
+ * const listing = await trezoaplex
  *   .auctionHouse()
  *   .loadListing({ lazyListing };
  * ```
@@ -63,11 +63,11 @@ export const loadListingOperationHandler: OperationHandler<LoadListingOperation>
   {
     handle: async (
       operation: LoadListingOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { lazyListing, loadJsonMetadata = true } = operation.input;
-      const asset = await metaplex.nfts().findByMetadata(
+      const asset = await trezoaplex.nfts().findByMetadata(
         {
           metadata: lazyListing.metadataAddress,
           tokenOwner: lazyListing.sellerAddress,

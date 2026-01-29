@@ -25,7 +25,7 @@ export class OperationClient {
     string,
     OperationHandler<any, any, any, any>
   > = new Map();
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   register<
     T extends Operation<K, I, O>,
@@ -70,7 +70,7 @@ export class OperationClient {
     return new Disposable(signal).run((scope) =>
       operationHandler.handle(
         operation,
-        this.metaplex,
+        this.trezoaplex,
         this.getOperationScope(options, scope)
       )
     );
@@ -84,7 +84,7 @@ export class OperationClient {
       options.confirmOptions = { commitment: options.commitment };
     }
 
-    const payer = options.payer ?? this.metaplex.rpc().getDefaultFeePayer();
+    const payer = options.payer ?? this.trezoaplex.rpc().getDefaultFeePayer();
 
     return { ...options, ...scope, payer };
   }

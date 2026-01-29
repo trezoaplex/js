@@ -1,20 +1,20 @@
 import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
-import { createWallet, killStuckProcess, metaplex } from '../../../helpers';
+import { createWallet, killStuckProcess, trezoaplex } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber } from '@/index';
+import { isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] botTax guard: it does nothing if all conditions are valid', async (t) => {
   // Given a loaded Candy Machine with a botTax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
     },
@@ -42,13 +42,13 @@ test('[candyMachineModule] botTax guard: it does nothing if all conditions are v
 test('[candyMachineModule] botTax guard: it may charge a bot tax if the mint instruction is not the last one', async (t) => {
   // Given a loaded Candy Machine with a botTax guard
   // such that lastInstruction is set to true.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
     },
@@ -82,7 +82,7 @@ test('[candyMachineModule] botTax guard: it may charge a bot tax if the mint ins
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

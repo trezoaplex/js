@@ -29,7 +29,7 @@ export const metaplexGuest = (options: TrezoaplexTestOptions = {}) => {
   return Trezoaplex.make(connection).use(guestIdentity()).use(mockStorage());
 };
 
-export const metaplex = async (options: TrezoaplexTestOptions = {}) => {
+export const trezoaplex = async (options: TrezoaplexTestOptions = {}) => {
   const mx = metaplexGuest(options);
   const wallet = await createWallet(mx, options.solsToAirdrop);
 

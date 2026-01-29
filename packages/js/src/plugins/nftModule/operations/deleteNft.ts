@@ -29,7 +29,7 @@ const Key = 'DeleteNftOperation' as const;
  * Deletes an existing NFT.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .delete({ mintAddress };
  * ```
@@ -67,7 +67,7 @@ export type DeleteNftInput = {
    * it will be used as an Holder authority.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?:
     | Signer
@@ -146,11 +146,11 @@ export type DeleteNftOutput = {
 export const deleteNftOperationHandler: OperationHandler<DeleteNftOperation> = {
   handle: async (
     operation: DeleteNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<DeleteNftOutput> => {
-    return deleteNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
-      metaplex,
+    return deleteNftBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+      trezoaplex,
       scope.confirmOptions
     );
   },
@@ -173,7 +173,7 @@ export type DeleteNftBuilderParams = Omit<DeleteNftInput, 'confirmOptions'> & {
  * Deletes an existing NFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .delete({ mintAddress });
@@ -183,11 +183,11 @@ export type DeleteNftBuilderParams = Omit<DeleteNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const deleteNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: DeleteNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     ownerTokenAccount,
@@ -199,31 +199,31 @@ export const deleteNftBuilder = (
   } = params;
 
   const authority =
-    params.authority ?? params.owner ?? (metaplex.identity() as Signer);
+    params.authority ?? params.owner ?? (trezoaplex.identity() as Signer);
 
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   const owner = getSignerFromTokenMetadataAuthority(authority).publicKey;
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const edition = metaplex.nfts().pdas().masterEdition({
+  const edition = trezoaplex.nfts().pdas().masterEdition({
     mint: mintAddress,
     programs,
   });
   const tokenAddress =
     ownerTokenAccount ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner,
       programs,
     });
 
   // Auth.
-  const auth = parseTokenMetadataAuthorization(metaplex, {
+  const auth = parseTokenMetadataAuthorization(trezoaplex, {
     mint: mintAddress,
     authority:
       '__kind' in authority
@@ -239,14 +239,14 @@ export const deleteNftBuilder = (
         {
           authority: auth.accounts.authority,
           collectionMetadata: collection
-            ? metaplex.nfts().pdas().metadata({ mint: collection, programs })
+            ? trezoaplex.nfts().pdas().metadata({ mint: collection, programs })
             : undefined,
           metadata,
           edition,
           mint: mintAddress,
           token: auth.accounts.token!,
           masterEdition: parentEditionMint
-            ? metaplex.nfts().pdas().metadata({
+            ? trezoaplex.nfts().pdas().metadata({
                 mint: parentEditionMint,
                 programs,
               })

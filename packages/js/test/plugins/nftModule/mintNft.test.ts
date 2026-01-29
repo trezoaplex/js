@@ -4,7 +4,7 @@ import { Keypair } from '@trezoa/web3.js';
 import {
   createSft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
 } from '../../helpers';
 import { Sft, token, TokenWithMint } from '@/index';
@@ -13,7 +13,7 @@ killStuckProcess();
 
 test('[nftModule] it can mint tokens from an SFT', async (t: Test) => {
   // Given an existing SFT with no supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const sft = await createSft(mx);
   t.equal(sft.mint.supply.basisPoints.toNumber(), 0, 'SFT has no supply');
 
@@ -52,7 +52,7 @@ test('[nftModule] it can mint tokens from an SFT', async (t: Test) => {
 
 test('[nftModule] it creates the ATA when minting tokens from an SFT', async (t: Test) => {
   // Given an existing SFT with no supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const sft = await createSft(mx);
   t.equal(sft.mint.supply.basisPoints.toNumber(), 0, 'SFT has no supply');
 

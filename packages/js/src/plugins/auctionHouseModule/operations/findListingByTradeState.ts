@@ -18,7 +18,7 @@ const Key = 'FindListingByTradeStateOperation' as const;
  * Finds a Listing by its trade state address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findListingByTradeState({ tradeStateAddress, auctionHouse };
  * ```
@@ -66,17 +66,17 @@ export const findListingByTradeStateOperationHandler: OperationHandler<FindListi
   {
     handle: async (
       operation: FindListingByTradeStateOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { tradeStateAddress } = operation.input;
 
-      const receiptAddress = metaplex.auctionHouse().pdas().listingReceipt({
+      const receiptAddress = trezoaplex.auctionHouse().pdas().listingReceipt({
         tradeState: tradeStateAddress,
         programs: scope.programs,
       });
 
-      return metaplex
+      return trezoaplex
         .auctionHouse()
         .findListingByReceipt({ receiptAddress, ...operation.input }, scope);
     },

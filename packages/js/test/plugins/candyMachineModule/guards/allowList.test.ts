@@ -3,7 +3,7 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
 import {
@@ -11,7 +11,7 @@ import {
   getMerkleRoot,
   isEqualToAmount,
   NftWithToken,
-  sol,
+  trz,
   toBigNumber,
 } from '@/index';
 
@@ -19,7 +19,7 @@ killStuckProcess();
 
 test('[candyMachineModule] allowList guard: it allows minting from wallets of a predefined list', async (t) => {
   // Given the payer that will be minting is part of an allow list.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowList = [
     payer.publicKey.toBase58(),
@@ -73,7 +73,7 @@ test('[candyMachineModule] allowList guard: it allows minting from wallets of a 
 
 test('[candyMachineModule] allowList guard: it is possible to verify the proof and mint in the same transaction if there is space', async (t) => {
   // Given the identity is part of an allow list.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const allowList = [
     mx.identity().publicKey.toBase58(),
     'Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB',
@@ -129,7 +129,7 @@ test('[candyMachineModule] allowList guard: it is possible to verify the proof a
 
 test('[candyMachineModule] allowList guard: it forbids minting from wallets that are not part of a predefined list', async (t) => {
   // Given the payer that will be minting is not part of the allow list.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowList = [
     '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -178,7 +178,7 @@ test('[candyMachineModule] allowList guard: it forbids minting from wallets that
 
 test('[candyMachineModule] allowList guard: it forbids minting from wallets that are providing the wrong proof', async (t) => {
   // Given the payer that will be minting is not part of the allow list.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowList = [
     '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -231,7 +231,7 @@ test('[candyMachineModule] allowList guard: it forbids minting from wallets that
 
 test('[candyMachineModule] allowList guard with bot tax: it charges a bot tax when trying to mint whilst not on the predefined list', async (t) => {
   // Given the payer that will be minting is not part of the allow list.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowList = [
     '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -244,7 +244,7 @@ test('[candyMachineModule] allowList guard with bot tax: it charges a bot tax wh
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       allowList: {
@@ -269,7 +269,7 @@ test('[candyMachineModule] allowList guard with bot tax: it charges a bot tax wh
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

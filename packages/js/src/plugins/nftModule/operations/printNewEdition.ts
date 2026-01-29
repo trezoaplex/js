@@ -31,7 +31,7 @@ const Key = 'PrintNewEditionOperation' as const;
  * Prints a new edition from an original NFT.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .nfts()
  *   .printNewEdition({ originalMint };
  * ```
@@ -63,7 +63,7 @@ export type PrintNewEditionInput = {
   /**
    * The owner of the original NFT as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   originalTokenAccountOwner?: Signer;
 
@@ -90,14 +90,14 @@ export type PrintNewEditionInput = {
    * Depending on your use-case, you might want to change that to
    * the `updateAuthority` of the original NFT.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   newUpdateAuthority?: PublicKey;
 
   /**
    * The owner of the new printed NFT.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   newOwner?: PublicKey;
 
@@ -145,11 +145,11 @@ export const printNewEditionOperationHandler: OperationHandler<PrintNewEditionOp
   {
     handle: async (
       operation: PrintNewEditionOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
-      const originalEditionAccount = await metaplex.rpc().getAccount(
-        metaplex.nfts().pdas().masterEdition({
+      const originalEditionAccount = await trezoaplex.rpc().getAccount(
+        trezoaplex.nfts().pdas().masterEdition({
           mint: operation.input.originalMint,
           programs: scope.programs,
         })
@@ -160,20 +160,20 @@ export const printNewEditionOperationHandler: OperationHandler<PrintNewEditionOp
         toOriginalEditionAccount(originalEditionAccount)
       );
       const builder = await printNewEditionBuilder(
-        metaplex,
+        trezoaplex,
         { ...operation.input, originalSupply: originalEdition.supply },
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const nft = await metaplex.nfts().findByMint(
+      const nft = await trezoaplex.nfts().findByMint(
         {
           mintAddress: output.mintSigner.publicKey,
           tokenAddress: output.tokenAddress,
@@ -237,7 +237,7 @@ export type PrintNewEditionBuilderContext = Omit<
  * Prints a new edition from an original NFT.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .nfts()
  *   .builders()
  *   .printNewEdition({ originalMint });
@@ -247,34 +247,34 @@ export type PrintNewEditionBuilderContext = Omit<
  * @category Constructors
  */
 export const printNewEditionBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: PrintNewEditionBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<PrintNewEditionBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     originalMint,
     newMint = Keypair.generate(),
-    newUpdateAuthority = metaplex.identity().publicKey,
-    newOwner = metaplex.identity().publicKey,
+    newUpdateAuthority = trezoaplex.identity().publicKey,
+    newOwner = trezoaplex.identity().publicKey,
     newTokenAccount,
     printNewEditionInstructionKey = 'printNewEdition',
   } = params;
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   // Original NFT.
-  const originalMetadataAddress = metaplex.nfts().pdas().metadata({
+  const originalMetadataAddress = trezoaplex.nfts().pdas().metadata({
     mint: originalMint,
     programs,
   });
-  const originalEditionAddress = metaplex.nfts().pdas().masterEdition({
+  const originalEditionAddress = trezoaplex.nfts().pdas().masterEdition({
     mint: originalMint,
     programs,
   });
   const edition = toBigNumber(params.originalSupply.addn(1));
-  const originalEditionMarkPda = metaplex.nfts().pdas().editionMarker({
+  const originalEditionMarkPda = trezoaplex.nfts().pdas().editionMarker({
     mint: originalMint,
     edition,
     programs,
@@ -282,11 +282,11 @@ export const printNewEditionBuilder = async (
 
   // New NFT.
   const newMintAuthority = Keypair.generate(); // Will be overwritten by edition PDA.
-  const newMetadataAddress = metaplex.nfts().pdas().metadata({
+  const newMetadataAddress = trezoaplex.nfts().pdas().metadata({
     mint: newMint.publicKey,
     programs,
   });
-  const newEditionAddress = metaplex.nfts().pdas().edition({
+  const newEditionAddress = trezoaplex.nfts().pdas().edition({
     mint: newMint.publicKey,
     programs,
   });
@@ -302,7 +302,7 @@ export const printNewEditionBuilder = async (
     metadata: originalMetadataAddress,
   };
 
-  const tokenWithMintBuilder = await metaplex
+  const tokenWithMintBuilder = await trezoaplex
     .tokens()
     .builders()
     .createTokenWithMint(
@@ -328,10 +328,10 @@ export const printNewEditionBuilder = async (
 
   const { tokenAddress } = tokenWithMintBuilder.getContext();
   const originalTokenAccountOwner =
-    params.originalTokenAccountOwner ?? metaplex.identity();
+    params.originalTokenAccountOwner ?? trezoaplex.identity();
   const originalTokenAccount =
     params.originalTokenAccount ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: originalMint,
       owner: originalTokenAccountOwner.publicKey,
       programs,

@@ -4,16 +4,16 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber, token } from '@/index';
+import { isEqualToAmount, trz, toBigNumber, token } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] tokenPayment guard: it transfers tokens from the payer to the destination', async (t) => {
   // Given a loaded Candy Machine with a tokenPayment guard that requires 5 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryAuthority = Keypair.generate();
   const { token: tokenTreasury } = await mx.tokens().createTokenWithMint({
     mintAuthority: treasuryAuthority,
@@ -81,7 +81,7 @@ test('[candyMachineModule] tokenPayment guard: it transfers tokens from the paye
 
 test('[candyMachineModule] tokenPayment guard: it fails if the payer does not have enough tokens', async (t) => {
   // Given a loaded Candy Machine with a tokenPayment guard that requires 5 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryAuthority = Keypair.generate();
   const { token: tokenTreasury } = await mx.tokens().createTokenWithMint({
     mintAuthority: treasuryAuthority,
@@ -124,7 +124,7 @@ test('[candyMachineModule] tokenPayment guard: it fails if the payer does not ha
 
 test('[candyMachineModule] tokenPayment guard with bot tax: it charges a bot tax if the payer does not have enough tokens', async (t) => {
   // Given a loaded Candy Machine with a tokenPayment guard that requires 5 tokens and a botTax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryAuthority = Keypair.generate();
   const { token: tokenTreasury } = await mx.tokens().createTokenWithMint({
     mintAuthority: treasuryAuthority,
@@ -136,7 +136,7 @@ test('[candyMachineModule] tokenPayment guard with bot tax: it charges a bot tax
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       tokenPayment: {
@@ -171,7 +171,7 @@ test('[candyMachineModule] tokenPayment guard with bot tax: it charges a bot tax
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

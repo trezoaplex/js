@@ -6,7 +6,7 @@ import {
   assertThrowsFn,
   createCollectionNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -15,7 +15,7 @@ import { create32BitsHash, createCandyMachine } from './helpers';
 import {
   CandyMachine,
   emptyDefaultCandyGuardSettings,
-  sol,
+  trz,
   toBigNumber,
   toDateTime,
 } from '@/index';
@@ -24,7 +24,7 @@ killStuckProcess();
 
 test('[candyMachineModule] it can update the data of a candy machine', async (t) => {
   // Given a Candy Machine with the following data.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const creatorA = Keypair.generate().publicKey;
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1000),
@@ -101,7 +101,7 @@ test('[candyMachineModule] it can update the data of a candy machine', async (t)
 
 test('[candyMachineModule] it cannot update the number of items when using config line settings', async (t) => {
   // Given a Candy Machine using config line settings with 1000 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1000),
     itemSettings: {
@@ -125,7 +125,7 @@ test('[candyMachineModule] it cannot update the number of items when using confi
 
 test('[candyMachineModule] it can update the number of items when using hidden settings', async (t) => {
   // Given a Candy Machine using hidden settings with 1000 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1000),
     itemSettings: {
@@ -149,7 +149,7 @@ test('[candyMachineModule] it can update the number of items when using hidden s
 
 test('[candyMachineModule] it can update the hidden settings of a candy machine', async (t) => {
   // Given a Candy Machine using the following hidden settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemSettings: {
       type: 'hidden',
@@ -183,7 +183,7 @@ test('[candyMachineModule] it can update the hidden settings of a candy machine'
 
 test('[candyMachineModule] it cannot go from hidden settings to config line settings', async (t) => {
   // Given a Candy Machine using the following hidden settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemSettings: {
       type: 'hidden',
@@ -212,7 +212,7 @@ test('[candyMachineModule] it cannot go from hidden settings to config line sett
 
 test('[candyMachineModule] it cannot go from config line settings to hidden settings', async (t) => {
   // Given a Candy Machine using the following config line settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemSettings: {
       type: 'configLines',
@@ -241,7 +241,7 @@ test('[candyMachineModule] it cannot go from config line settings to hidden sett
 
 test('[candyMachineModule] updating part of the data does not override the rest of it', async (t) => {
   // Given a Candy Machine with the following data.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const creatorA = Keypair.generate().publicKey;
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1000),
@@ -288,7 +288,7 @@ test('[candyMachineModule] updating part of the data does not override the rest 
 
 test('[candyMachineModule] it fails when the provided data to update misses properties', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx);
 
   // When we try to update part of its data by providing the Candy Machine as a public key.
@@ -307,7 +307,7 @@ test('[candyMachineModule] it fails when the provided data to update misses prop
 
 test('[candyMachineModule] it can update the authority of a candy machine', async (t) => {
   // Given a Candy Machine using authority A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: authorityA,
@@ -334,7 +334,7 @@ test('[candyMachineModule] it can update the authority of a candy machine', asyn
 
 test('[candyMachineModule] it can update the mint authority of a candy machine', async (t) => {
   // Given an Candy Machine with a mint authority equal to its authority.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: authorityA,
@@ -363,7 +363,7 @@ test('[candyMachineModule] it can update the mint authority of a candy machine',
 
 test('[candyMachineModule] it can update the authority of a candy guard', async (t) => {
   // Given a Candy Machine and its Candy Guard using authority A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: authorityA,
@@ -392,7 +392,7 @@ test('[candyMachineModule] it can update the authority of a candy guard', async 
 
 test('[candyMachineModule] it can update both the authority and the candy guard authority of a candy machine', async (t) => {
   // Given a Candy Machine and its Candy Guard using authority A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: authorityA,
@@ -422,7 +422,7 @@ test('[candyMachineModule] it can update both the authority and the candy guard 
 
 test('[candyMachineModule] it can update the collection of a candy machine', async (t) => {
   // Given a Candy Machine associated to Collection A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionUpdateAuthorityA = Keypair.generate();
   const collectionA = await createCollectionNft(mx, {
     updateAuthority: collectionUpdateAuthorityA,
@@ -455,7 +455,7 @@ test('[candyMachineModule] it can update the collection of a candy machine', asy
 
 test('[candyMachineModule] it can update the collection of a candy machine when passed as a public key', async (t) => {
   // Given a Candy Machine associated to Collection A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionUpdateAuthorityA = Keypair.generate();
   const collectionA = await createCollectionNft(mx, {
     updateAuthority: collectionUpdateAuthorityA,
@@ -490,7 +490,7 @@ test('[candyMachineModule] it can update the collection of a candy machine when 
 
 test('[candyMachineModule] it fails when the provided collection to update misses properties', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx);
 
   // When we try to update its collection without providing all data
@@ -518,25 +518,25 @@ test('[candyMachineModule] it fails when the provided collection to update misse
 
 test('[candyMachineModule] it can update the guards of a candy machine', async (t) => {
   // Given a Candy Machine using the following guards and groups.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryA = Keypair.generate().publicKey;
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
     },
     groups: [
       {
         label: 'OLD1',
         guards: {
           startDate: { date: toDateTime('2022-09-13T10:00:00.000Z') },
-          solPayment: { amount: sol(2), destination: treasuryA },
+          solPayment: { amount: trz(2), destination: treasuryA },
         },
       },
       {
         label: 'OLD2',
         guards: {
           startDate: { date: toDateTime('2022-09-13T12:00:00.000Z') },
-          solPayment: { amount: sol(4), destination: treasuryA },
+          solPayment: { amount: trz(4), destination: treasuryA },
         },
       },
     ],
@@ -547,14 +547,14 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
   await mx.candyMachines().update({
     candyMachine,
     guards: {
-      botTax: { lamports: sol(0.02), lastInstruction: false },
+      botTax: { lamports: trz(0.02), lastInstruction: false },
     },
     groups: [
       {
         label: 'NEW1',
         guards: {
           startDate: { date: toDateTime('2022-09-15T10:00:00.000Z') },
-          solPayment: { amount: sol(1), destination: treasuryB },
+          solPayment: { amount: trz(1), destination: treasuryB },
           endDate: { date: toDateTime('2022-09-15T12:00:00.000Z') },
         },
       },
@@ -562,7 +562,7 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
         label: 'NEW2',
         guards: {
           startDate: { date: toDateTime('2022-09-15T12:00:00.000Z') },
-          solPayment: { amount: sol(3), destination: treasuryB },
+          solPayment: { amount: trz(3), destination: treasuryB },
         },
       },
     ],
@@ -579,7 +579,7 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
       address: spokSamePubkey(candyMachine.candyGuard?.address),
       guards: {
         ...emptyDefaultCandyGuardSettings,
-        botTax: { lamports: spokSameAmount(sol(0.02)), lastInstruction: false },
+        botTax: { lamports: spokSameAmount(trz(0.02)), lastInstruction: false },
       },
       groups: [
         {
@@ -590,7 +590,7 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
               date: spokSameBignum(toDateTime('2022-09-15T10:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(1)),
+              amount: spokSameAmount(trz(1)),
               destination: spokSamePubkey(treasuryB),
             },
             endDate: {
@@ -606,7 +606,7 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
               date: spokSameBignum(toDateTime('2022-09-15T12:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(3)),
+              amount: spokSameAmount(trz(3)),
               destination: spokSamePubkey(treasuryB),
             },
           },
@@ -618,25 +618,25 @@ test('[candyMachineModule] it can update the guards of a candy machine', async (
 
 test('[candyMachineModule] updating part of the Candy Guard data does not override the rest of it', async (t) => {
   // Given a Candy Machine using the following guards and groups.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasury = Keypair.generate().publicKey;
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
     },
     groups: [
       {
         label: 'GROUP1',
         guards: {
           startDate: { date: toDateTime('2022-09-13T10:00:00.000Z') },
-          solPayment: { amount: sol(2), destination: treasury },
+          solPayment: { amount: trz(2), destination: treasury },
         },
       },
       {
         label: 'GROUP2',
         guards: {
           startDate: { date: toDateTime('2022-09-13T12:00:00.000Z') },
-          solPayment: { amount: sol(4), destination: treasury },
+          solPayment: { amount: trz(4), destination: treasury },
         },
       },
     ],
@@ -646,7 +646,7 @@ test('[candyMachineModule] updating part of the Candy Guard data does not overri
   await mx.candyMachines().update({
     candyMachine,
     guards: {
-      botTax: { lamports: sol(0.02), lastInstruction: false },
+      botTax: { lamports: trz(0.02), lastInstruction: false },
     },
   });
 
@@ -661,7 +661,7 @@ test('[candyMachineModule] updating part of the Candy Guard data does not overri
       address: spokSamePubkey(candyMachine.candyGuard?.address),
       guards: {
         ...emptyDefaultCandyGuardSettings,
-        botTax: { lamports: spokSameAmount(sol(0.02)), lastInstruction: false },
+        botTax: { lamports: spokSameAmount(trz(0.02)), lastInstruction: false },
       },
       groups: [
         {
@@ -672,7 +672,7 @@ test('[candyMachineModule] updating part of the Candy Guard data does not overri
               date: spokSameBignum(toDateTime('2022-09-13T10:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(2)),
+              amount: spokSameAmount(trz(2)),
               destination: spokSamePubkey(treasury),
             },
           },
@@ -685,7 +685,7 @@ test('[candyMachineModule] updating part of the Candy Guard data does not overri
               date: spokSameBignum(toDateTime('2022-09-13T12:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(4)),
+              amount: spokSameAmount(trz(4)),
               destination: spokSamePubkey(treasury),
             },
           },
@@ -697,25 +697,25 @@ test('[candyMachineModule] updating part of the Candy Guard data does not overri
 
 test('[candyMachineModule] it can update the guards of a candy machine when passed as a public key', async (t) => {
   // Given a Candy Machine using the following guards and groups.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const treasuryA = Keypair.generate().publicKey;
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
     },
     groups: [
       {
         label: 'OLD1',
         guards: {
           startDate: { date: toDateTime('2022-09-13T10:00:00.000Z') },
-          solPayment: { amount: sol(2), destination: treasuryA },
+          solPayment: { amount: trz(2), destination: treasuryA },
         },
       },
       {
         label: 'OLD2',
         guards: {
           startDate: { date: toDateTime('2022-09-13T12:00:00.000Z') },
-          solPayment: { amount: sol(4), destination: treasuryA },
+          solPayment: { amount: trz(4), destination: treasuryA },
         },
       },
     ],
@@ -728,14 +728,14 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
     candyMachine: candyMachine.address,
     candyGuard: candyMachine.candyGuard?.address,
     guards: {
-      botTax: { lamports: sol(0.02), lastInstruction: false },
+      botTax: { lamports: trz(0.02), lastInstruction: false },
     },
     groups: [
       {
         label: 'NEW1',
         guards: {
           startDate: { date: toDateTime('2022-09-15T10:00:00.000Z') },
-          solPayment: { amount: sol(1), destination: treasuryB },
+          solPayment: { amount: trz(1), destination: treasuryB },
           endDate: { date: toDateTime('2022-09-15T12:00:00.000Z') },
         },
       },
@@ -743,7 +743,7 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
         label: 'NEW2',
         guards: {
           startDate: { date: toDateTime('2022-09-15T12:00:00.000Z') },
-          solPayment: { amount: sol(3), destination: treasuryB },
+          solPayment: { amount: trz(3), destination: treasuryB },
         },
       },
     ],
@@ -760,7 +760,7 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
       address: spokSamePubkey(candyMachine.candyGuard?.address),
       guards: {
         ...emptyDefaultCandyGuardSettings,
-        botTax: { lamports: spokSameAmount(sol(0.02)), lastInstruction: false },
+        botTax: { lamports: spokSameAmount(trz(0.02)), lastInstruction: false },
       },
       groups: [
         {
@@ -771,7 +771,7 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
               date: spokSameBignum(toDateTime('2022-09-15T10:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(1)),
+              amount: spokSameAmount(trz(1)),
               destination: spokSamePubkey(treasuryB),
             },
             endDate: {
@@ -787,7 +787,7 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
               date: spokSameBignum(toDateTime('2022-09-15T12:00:00.000Z')),
             },
             solPayment: {
-              amount: spokSameAmount(sol(3)),
+              amount: spokSameAmount(trz(3)),
               destination: spokSamePubkey(treasuryB),
             },
           },
@@ -799,10 +799,10 @@ test('[candyMachineModule] it can update the guards of a candy machine when pass
 
 test('[candyMachineModule] it fails when the provided guards to update miss properties', async (t) => {
   // Given a Candy Machine using the following guards.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
     },
   });
 
@@ -811,7 +811,7 @@ test('[candyMachineModule] it fails when the provided guards to update miss prop
   const promise = mx.candyMachines().update({
     candyMachine: candyMachine.address,
     guards: {
-      botTax: { lamports: sol(0.02), lastInstruction: false },
+      botTax: { lamports: trz(0.02), lastInstruction: false },
     },
   });
 
@@ -825,7 +825,7 @@ test('[candyMachineModule] it fails when the provided guards to update miss prop
 
 test('[candyMachineModule] it fails when there is nothing to update', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx);
 
   // When we try to update it without any changes.
@@ -837,7 +837,7 @@ test('[candyMachineModule] it fails when there is nothing to update', async (t) 
 
 test('[candyMachineModule] it can update data, authorities, collection and guards at the same time', async (t) => {
   // Given an existing Candy Machine with the following data.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authorityA = Keypair.generate();
   const treasuryA = Keypair.generate().publicKey;
   const collectionUpdateAuthorityA = Keypair.generate();
@@ -853,8 +853,8 @@ test('[candyMachineModule] it can update data, authorities, collection and guard
       updateAuthority: collectionUpdateAuthorityA,
     },
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { amount: sol(1), destination: treasuryA },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { amount: trz(1), destination: treasuryA },
     },
   });
 
@@ -879,8 +879,8 @@ test('[candyMachineModule] it can update data, authorities, collection and guard
       updateAuthority: collectionUpdateAuthorityB,
     },
     guards: {
-      botTax: { lamports: sol(0.02), lastInstruction: false },
-      solPayment: { amount: sol(2), destination: treasuryB },
+      botTax: { lamports: trz(0.02), lastInstruction: false },
+      solPayment: { amount: trz(2), destination: treasuryB },
     },
   });
 
@@ -901,9 +901,9 @@ test('[candyMachineModule] it can update data, authorities, collection and guard
       address: spokSamePubkey(candyMachine.candyGuard?.address),
       guards: {
         ...emptyDefaultCandyGuardSettings,
-        botTax: { lamports: spokSameAmount(sol(0.02)), lastInstruction: false },
+        botTax: { lamports: spokSameAmount(trz(0.02)), lastInstruction: false },
         solPayment: {
-          amount: spokSameAmount(sol(2)),
+          amount: spokSameAmount(trz(2)),
           destination: spokSamePubkey(treasuryB),
         },
       },

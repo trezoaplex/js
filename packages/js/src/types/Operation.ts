@@ -41,9 +41,9 @@ export type OperationOptions = {
    * itself, defaults to the current identity.
    *
    * You may set this option globally by calling
-   * `metaplex.rpc.setDefaultFeePayer(payer)`.
+   * `trezoaplex.rpc.setDefaultFeePayer(payer)`.
    *
-   * @defaultValue `metaplex.rpc().getDefaultFeePayer()`
+   * @defaultValue `trezoaplex.rpc().getDefaultFeePayer()`
    */
   payer?: Signer;
 
@@ -69,7 +69,7 @@ export type OperationOptions = {
    * An optional set of programs that override the registered ones.
    *
    * You may set this option globally by calling
-   * `metaplex.programs().register(programs)`.
+   * `trezoaplex.programs().register(programs)`.
    *
    * @defaultValue `[]`
    */
@@ -86,7 +86,7 @@ export type OperationOptions = {
    * setTimeout(() => abortController.abort(), 1000);
    *
    * // Use the AbortController's signal to cancel the operation after one second.
-   * await metaplex.nfts().findByMint(input, { signal: abortController.signal });
+   * await trezoaplex.nfts().findByMint(input, { signal: abortController.signal });
    * ```
    *
    * @defaultValue Defaults to not using an abort signal.
@@ -105,7 +105,7 @@ export type OperationHandler<
 > = {
   handle: (
     operation: T,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) => O | Promise<O>;
 };
@@ -134,10 +134,10 @@ export const useOperation = <
 };
 
 export const makeConfirmOptionsFinalizedOnMainnet = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   options?: ConfirmOptions
 ): ConfirmOptions | undefined => {
-  return metaplex.cluster === 'mainnet-beta'
+  return trezoaplex.cluster === 'mainnet-beta'
     ? { ...options, commitment: 'finalized' }
     : options;
 };

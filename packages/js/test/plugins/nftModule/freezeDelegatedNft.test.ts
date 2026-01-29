@@ -6,7 +6,7 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 import { NftWithToken } from '@/index';
 
@@ -14,7 +14,7 @@ killStuckProcess();
 
 test('[nftModule] a delegated authority can freeze its NFT', async (t: Test) => {
   // Given an existing delegated NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const delegateAuthority = Keypair.generate();
   const nft = await createNft(mx);
   await mx.tokens().approveDelegateAuthority({
@@ -40,7 +40,7 @@ test('[nftModule] a delegated authority can freeze its NFT', async (t: Test) => 
 
 test('[nftModule] the owner of the NFT cannot freeze its own NFT without a delegated authority', async (t: Test) => {
   // Given an existing NFT that's not delegated.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const owner = Keypair.generate();
   const nft = await createNft(mx, { tokenOwner: owner.publicKey });
 

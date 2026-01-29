@@ -5,7 +5,7 @@ import {
   CandyMachineV2Item,
   CreateCandyMachineV2Input,
   Trezoaplex,
-  sol,
+  trz,
   toBigNumber,
 } from '@/index';
 
@@ -16,7 +16,7 @@ export async function createCandyMachineV2(
   } = {}
 ) {
   const candyMachineOutput = await mx.candyMachinesV2().create({
-    price: sol(1),
+    price: trz(1),
     sellerFeeBasisPoints: 500,
     itemsAvailable: toBigNumber(100),
     ...input,

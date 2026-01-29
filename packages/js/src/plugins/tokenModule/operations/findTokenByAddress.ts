@@ -19,7 +19,7 @@ const Key = 'FindTokenByAddressOperation' as const;
  * Finds a token account by its address.
  *
  * ```ts
- * const token = await metaplex.tokens().findTokenByAddress({ address });
+ * const token = await trezoaplex.tokens().findTokenByAddress({ address });
  * ```
  *
  * @group Operations
@@ -55,14 +55,14 @@ export const findTokenByAddressOperationHandler: OperationHandler<FindTokenByAdd
   {
     handle: async (
       operation: FindTokenByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<Token> => {
       const { commitment } = scope;
       const { address } = operation.input;
 
       const account = toTokenAccount(
-        await metaplex.rpc().getAccount(address, commitment)
+        await trezoaplex.rpc().getAccount(address, commitment)
       );
 
       return toToken(account);

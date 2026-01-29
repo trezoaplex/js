@@ -4,7 +4,7 @@ import { NftStorageDriver, NftStorageDriverOptions } from './NftStorageDriver';
 export const nftStorage = (
   options: NftStorageDriverOptions = {}
 ): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    metaplex.storage().setDriver(new NftStorageDriver(metaplex, options));
+  install(trezoaplex: Trezoaplex) {
+    trezoaplex.storage().setDriver(new NftStorageDriver(trezoaplex, options));
   },
 });

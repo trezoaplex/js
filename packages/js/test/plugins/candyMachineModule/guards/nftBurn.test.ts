@@ -6,16 +6,16 @@ import {
   createNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber } from '@/index';
+import { isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] nftBurn guard: it burns a specific NFT to allow minting', async (t) => {
   // Given a payer that owns an NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftBurnCollectionAuthority = Keypair.generate();
   const nftBurnCollection = await createCollectionNft(mx, {
@@ -77,7 +77,7 @@ test('[candyMachineModule] nftBurn guard: it burns a specific NFT to allow minti
 
 test('[candyMachineModule] nftBurn guard: it fails if there is not valid NFT to burn', async (t) => {
   // Given a loaded Candy Machine with an nftBurn guard on a specific collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftBurnCollection = await createCollectionNft(mx);
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
@@ -111,14 +111,14 @@ test('[candyMachineModule] nftBurn guard: it fails if there is not valid NFT to 
 
 test('[candyMachineModule] nftBurn guard with bot tax: it charges a bot tax when trying to mint using the wrong NFT', async (t) => {
   // Given a loaded Candy Machine with an nftBurn guard and a bot tax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftBurnCollection = await createCollectionNft(mx);
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       nftBurn: {
@@ -149,14 +149,14 @@ test('[candyMachineModule] nftBurn guard with bot tax: it charges a bot tax when
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });
 
 test('[candyMachineModule] nftBurn guard: it fails if no mint settings are provided', async (t) => {
   // Given a payer that owns an NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftBurnCollectionAuthority = Keypair.generate();
   const nftBurnCollection = await createCollectionNft(mx, {

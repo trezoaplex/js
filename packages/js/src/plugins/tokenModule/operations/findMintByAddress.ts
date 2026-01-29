@@ -19,7 +19,7 @@ const Key = 'FindMintByAddressOperation' as const;
  * Finds a mint account by its address.
  *
  * ```ts
- * const mint = await metaplex.tokens().findMintByAddress({ address });
+ * const mint = await trezoaplex.tokens().findMintByAddress({ address });
  * ```
  *
  * @group Operations
@@ -55,14 +55,14 @@ export const findMintByAddressOperationHandler: OperationHandler<FindMintByAddre
   {
     handle: async (
       operation: FindMintByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { commitment } = scope;
       const { address } = operation.input;
 
       const account = toMintAccount(
-        await metaplex.rpc().getAccount(address, commitment)
+        await trezoaplex.rpc().getAccount(address, commitment)
       );
 
       return toMint(account);

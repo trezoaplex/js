@@ -15,7 +15,7 @@ export class UnregisteredCandyGuardError extends CandyMachineV3Error {
     const message =
       `The SDK is trying to access a custom Candy Guard named [${name}] ` +
       `but that guard was not registered in the SDK ` +
-      'Register your custom guard by calling the `metaplex.candyMachines().guards().register()` method.';
+      'Register your custom guard by calling the `trezoaplex.candyMachines().guards().register()` method.';
     super(message);
   }
 }

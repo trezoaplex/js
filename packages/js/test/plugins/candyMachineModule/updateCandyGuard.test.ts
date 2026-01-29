@@ -3,7 +3,7 @@ import spok, { Specifications } from 'spok';
 import test from 'tape';
 import {
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -13,7 +13,7 @@ import {
   CandyGuard,
   DefaultCandyGuardSettings,
   emptyDefaultCandyGuardSettings,
-  sol,
+  trz,
   toDateTime,
   token,
 } from '@/index';
@@ -22,7 +22,7 @@ killStuckProcess();
 
 test('[candyMachineModule] it can update one guard', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing Candy Guard with one guard.
   const candyGuard = await createCandyGuard(mx, {
@@ -58,14 +58,14 @@ test('[candyMachineModule] it can update one guard', async (t) => {
 
 test('[candyMachineModule] it overrides all previous guards', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing Candy Guard with a few enabled guards.
   const lamportDestinationA = Keypair.generate().publicKey;
   const candyGuard = await createCandyGuard(mx, {
     guards: {
       startDate: { date: toDateTime('2022-09-06T10:00:00.000Z') },
-      solPayment: { amount: sol(1), destination: lamportDestinationA },
+      solPayment: { amount: trz(1), destination: lamportDestinationA },
     },
   });
 
@@ -75,10 +75,10 @@ test('[candyMachineModule] it overrides all previous guards', async (t) => {
     candyGuard: candyGuard.address,
     guards: {
       solPayment: {
-        amount: sol(2),
+        amount: trz(2),
         destination: lamportDestinationB,
       },
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
     },
     groups: [],
   });
@@ -93,10 +93,10 @@ test('[candyMachineModule] it overrides all previous guards', async (t) => {
       ...emptyDefaultCandyGuardSettings,
       startDate: null,
       solPayment: {
-        amount: spokSameAmount(sol(2)),
+        amount: spokSameAmount(trz(2)),
         destination: spokSamePubkey(lamportDestinationB),
       },
-      botTax: { lamports: spokSameAmount(sol(0.01)), lastInstruction: true },
+      botTax: { lamports: spokSameAmount(trz(0.01)), lastInstruction: true },
     },
     groups: [],
   } as unknown as Specifications<CandyGuard<DefaultCandyGuardSettings>>);
@@ -104,7 +104,7 @@ test('[candyMachineModule] it overrides all previous guards', async (t) => {
 
 test('[candyMachineModule] it can update groups', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing Candy Guard with one group.
   const candyGuard = await createCandyGuard(mx, {
@@ -156,7 +156,7 @@ test('[candyMachineModule] it can update groups', async (t) => {
 
 test('[candyMachineModule] it overrides all previous groups', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing Candy Guard with three groups.
   const lamportDestination = Keypair.generate().publicKey;
@@ -168,7 +168,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
       {
         label: 'GUARD1',
         guards: {
-          solPayment: { amount: sol(1), destination: lamportDestination },
+          solPayment: { amount: trz(1), destination: lamportDestination },
         },
       },
       {
@@ -186,7 +186,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
         label: 'GUARD3',
         guards: {
           startDate: { date: toDateTime('2022-09-06T13:00:00.000Z') },
-          solPayment: { amount: sol(2), destination: lamportDestination },
+          solPayment: { amount: trz(2), destination: lamportDestination },
         },
       },
     ],
@@ -202,7 +202,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
         label: 'GUARD1',
         guards: {
           solPayment: {
-            amount: sol(2),
+            amount: trz(2),
             destination: lamportDestination,
           },
         },
@@ -234,7 +234,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
         guards: {
           ...emptyDefaultCandyGuardSettings,
           solPayment: {
-            amount: spokSameAmount(sol(2)),
+            amount: spokSameAmount(trz(2)),
             destination: spokSamePubkey(lamportDestination),
           },
         },
@@ -259,7 +259,7 @@ test('[candyMachineModule] it overrides all previous groups', async (t) => {
 
 test('[candyMachineModule] it can remove all guards and groups', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing Candy Guard with three groups and some default guards.
   const lamportDestination = Keypair.generate().publicKey;
@@ -267,7 +267,7 @@ test('[candyMachineModule] it can remove all guards and groups', async (t) => {
   const splTokenA = Keypair.generate().publicKey;
   const candyGuard = await createCandyGuard(mx, {
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
       endDate: {
         date: toDateTime('2022-09-06T10:00:00.000Z'),
       },
@@ -276,7 +276,7 @@ test('[candyMachineModule] it can remove all guards and groups', async (t) => {
       {
         label: 'GUARD1',
         guards: {
-          solPayment: { amount: sol(1), destination: lamportDestination },
+          solPayment: { amount: trz(1), destination: lamportDestination },
         },
       },
       {
@@ -294,7 +294,7 @@ test('[candyMachineModule] it can remove all guards and groups', async (t) => {
         label: 'GUARD3',
         guards: {
           startDate: { date: toDateTime('2022-09-06T13:00:00.000Z') },
-          solPayment: { amount: sol(2), destination: lamportDestination },
+          solPayment: { amount: trz(2), destination: lamportDestination },
         },
       },
     ],

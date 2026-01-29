@@ -1,6 +1,6 @@
 import type { Trezoaplex } from '@/Trezoaplex';
 import { CreateAuctionHouseInput } from '@/plugins';
-import { sol, Signer, OperationOptions } from '@/types';
+import { trz, Signer, OperationOptions } from '@/types';
 
 export const createAuctionHouse = async (
   mx: Trezoaplex,
@@ -17,7 +17,7 @@ export const createAuctionHouse = async (
     options
   );
 
-  await mx.rpc().airdrop(auctionHouse.feeAccountAddress, sol(100));
+  await mx.rpc().airdrop(auctionHouse.feeAccountAddress, trz(100));
 
   return auctionHouse;
 };

@@ -22,12 +22,12 @@ const Key = 'FindListingsOperation' as const;
  *
  * ```ts
  * // Find all listings in an Auction House.
- * const listings = await metaplex
+ * const listings = await trezoaplex
  *   .auctionHouse()
  *   .findListings({ auctionHouse });
  *
  * // Find listings by seller and mint.
- * const listings = await metaplex
+ * const listings = await trezoaplex
  *   .auctionHouse()
  *   .findListings({ auctionHouse, seller, mint });
  * ```
@@ -82,15 +82,15 @@ export const findListingsOperationHandler: OperationHandler<FindListingsOperatio
   {
     handle: async (
       operation: FindListingsOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindListingsOutput> => {
       const { commitment, programs } = scope;
       const { auctionHouse, seller, metadata, mint } = operation.input;
-      const auctionHouseProgram = metaplex.programs().getAuctionHouse(programs);
+      const auctionHouseProgram = trezoaplex.programs().getAuctionHouse(programs);
 
       let listingQuery = new ListingReceiptGpaBuilder(
-        metaplex,
+        trezoaplex,
         auctionHouseProgram.address
       )
         .mergeConfig({ commitment })
@@ -106,7 +106,7 @@ export const findListingsOperationHandler: OperationHandler<FindListingsOperatio
 
       if (mint) {
         listingQuery = listingQuery.whereMetadata(
-          metaplex.nfts().pdas().metadata({ mint, programs })
+          trezoaplex.nfts().pdas().metadata({ mint, programs })
         );
       }
 

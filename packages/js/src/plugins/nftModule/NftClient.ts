@@ -88,16 +88,16 @@ import type { Trezoaplex } from '@/Trezoaplex';
  * You may access this client via the `nfts()` method of your `Trezoaplex` instance.
  *
  * ```ts
- * const nftClient = metaplex.nfts();
+ * const nftClient = trezoaplex.nfts();
  * ```
  *
  * @exatple
  * You can upload some custom JSON metadata and use its URI to create
  * a new NFT like so. The owner and update authority of this NFT will,
- * by default, be the current identity of the metaplex instance.
+ * by default, be the current identity of the trezoaplex instance.
  *
  * ```ts
- * const { uri } = await metaplex
+ * const { uri } = await trezoaplex
  *   .nfts()
  *   .uploadMetadata({
  *     name: "My off-chain name",
@@ -105,7 +105,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
  *     image: "https://arweave.net/123",
  *   };
  *
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .nfts()
  *   .create({
  *     uri,
@@ -117,29 +117,29 @@ import type { Trezoaplex } from '@/Trezoaplex';
  * @group Modules
  */
 export class NftClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /**
    * You may use the `builders()` client to access the
    * underlying Transaction Builders of this module.
    *
    * ```ts
-   * const buildersClient = metaplex.nfts().builders();
+   * const buildersClient = trezoaplex.nfts().builders();
    * ```
    */
   builders() {
-    return new NftBuildersClient(this.metaplex);
+    return new NftBuildersClient(this.trezoaplex);
   }
 
   /**
    * You may use the `pdas()` client to build PDAs related to this module.
    *
    * ```ts
-   * const pdasClient = metaplex.nfts().pdas();
+   * const pdasClient = trezoaplex.nfts().pdas();
    * ```
    */
   pdas() {
-    return new NftPdasClient(this.metaplex);
+    return new NftPdasClient(this.trezoaplex);
   }
 
   // -----------------
@@ -148,28 +148,28 @@ export class NftClient {
 
   /** {@inheritDoc findNftByMintOperation} */
   findByMint(input: FindNftByMintInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftByMintOperation(input), options);
   }
 
   /** {@inheritDoc findNftByMetadataOperation} */
   findByMetadata(input: FindNftByMetadataInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftByMetadataOperation(input), options);
   }
 
   /** {@inheritDoc findNftByTokenOperation} */
   findByToken(input: FindNftByTokenInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftByTokenOperation(input), options);
   }
 
   /** {@inheritDoc findNftsByCreatorOperation} */
   findAllByCreator(input: FindNftsByCreatorInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftsByCreatorOperation(input), options);
   }
@@ -179,14 +179,14 @@ export class NftClient {
     input: FindNftsByMintListInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftsByMintListOperation(input), options);
   }
 
   /** {@inheritDoc findNftsByOwnerOperation} */
   findAllByOwner(input: FindNftsByOwnerInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftsByOwnerOperation(input), options);
   }
@@ -196,21 +196,21 @@ export class NftClient {
     input: FindNftsByUpdateAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftsByUpdateAuthorityOperation(input), options);
   }
 
   /** {@inheritDoc findNftByAssetIdOperation} */
   findByAssetId(input: FindNftByAssetIdInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findNftByAssetIdOperation(input), options);
   }
 
   /** {@inheritDoc loadMetadataOperation} */
   load(input: LoadMetadataInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(loadMetadataOperation(input), options);
   }
@@ -220,9 +220,9 @@ export class NftClient {
    * and returns an instance of the same type.
    *
    * ```ts
-   * nft = await metaplex.nfts().refresh(nft);
-   * sft = await metaplex.nfts().refresh(sft);
-   * nftWithToken = await metaplex.nfts().refresh(nftWithToken);
+   * nft = await trezoaplex.nfts().refresh(nft);
+   * sft = await trezoaplex.nfts().refresh(sft);
+   * nftWithToken = await trezoaplex.nfts().refresh(nftWithToken);
    * ```
    */
   refresh<
@@ -252,48 +252,48 @@ export class NftClient {
   /** {@inheritDoc createNftOperation} */
   create(input: CreateNftInput, options?: OperationOptions) {
     if (input?.tree)
-      return this.metaplex
+      return this.trezoaplex
         .operations()
         .execute(
           createCompressedNftOperation(input as CreateCompressedNftInput),
           options
         );
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createNftOperation(input), options);
   }
 
   /** {@inheritDoc createSftOperation} */
   createSft(input: CreateSftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createSftOperation(input), options);
   }
 
   /** {@inheritDoc printNewEditionOperation} */
   printNewEdition(input: PrintNewEditionInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(printNewEditionOperation(input), options);
   }
 
   /** {@inheritDoc uploadMetadataOperation} */
   uploadMetadata(input: UploadMetadataInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(uploadMetadataOperation(input), options);
   }
 
   /** {@inheritDoc updateNftOperation} */
   update(input: UpdateNftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(updateNftOperation(input), options);
   }
 
   /** {@inheritDoc deleteNftOperation} */
   delete(input: DeleteNftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(deleteNftOperation(input), options);
   }
@@ -304,14 +304,14 @@ export class NftClient {
 
   /** {@inheritDoc approveNftDelegateOperation} */
   delegate(input: ApproveNftDelegateInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(approveNftDelegateOperation(input), options);
   }
 
   /** {@inheritDoc revokeNftDelegateOperation} */
   revoke(input: RevokeNftDelegateInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(revokeNftDelegateOperation(input), options);
   }
@@ -322,7 +322,7 @@ export class NftClient {
 
   /** {@inheritDoc useNftOperation} */
   use(input: UseNftInput, options?: OperationOptions) {
-    return this.metaplex.operations().execute(useNftOperation(input), options);
+    return this.trezoaplex.operations().execute(useNftOperation(input), options);
   }
 
   /** {@inheritDoc approveNftUseAuthorityOperation} */
@@ -330,7 +330,7 @@ export class NftClient {
     input: ApproveNftUseAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(approveNftUseAuthorityOperation(input), options);
   }
@@ -340,7 +340,7 @@ export class NftClient {
     input: RevokeNftUseAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(revokeNftUseAuthorityOperation(input), options);
   }
@@ -351,14 +351,14 @@ export class NftClient {
 
   /** {@inheritDoc verifyNftCreatorOperation} */
   verifyCreator(input: VerifyNftCreatorInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(verifyNftCreatorOperation(input), options);
   }
 
   /** {@inheritDoc unverifyNftCreatorOperation} */
   unverifyCreator(input: UnverifyNftCreatorInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(unverifyNftCreatorOperation(input), options);
   }
@@ -372,7 +372,7 @@ export class NftClient {
     input: VerifyNftCollectionInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(verifyNftCollectionOperation(input), options);
   }
@@ -382,7 +382,7 @@ export class NftClient {
     input: UnverifyNftCollectionInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(unverifyNftCollectionOperation(input), options);
   }
@@ -392,7 +392,7 @@ export class NftClient {
     input: ApproveNftCollectionAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(approveNftCollectionAuthorityOperation(input), options);
   }
@@ -402,7 +402,7 @@ export class NftClient {
     input: RevokeNftCollectionAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(revokeNftCollectionAuthorityOperation(input), options);
   }
@@ -412,7 +412,7 @@ export class NftClient {
     input: MigrateToSizedCollectionNftInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(migrateToSizedCollectionNftOperation(input), options);
   }
@@ -423,12 +423,12 @@ export class NftClient {
 
   /** {@inheritDoc lockNftOperation} */
   lock(input: LockNftInput, options?: OperationOptions) {
-    return this.metaplex.operations().execute(lockNftOperation(input), options);
+    return this.trezoaplex.operations().execute(lockNftOperation(input), options);
   }
 
   /** {@inheritDoc unlockNftOperation} */
   unlock(input: UnlockNftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(unlockNftOperation(input), options);
   }
@@ -439,12 +439,12 @@ export class NftClient {
 
   /** {@inheritDoc mintNftOperation} */
   mint(input: MintNftInput, options?: OperationOptions) {
-    return this.metaplex.operations().execute(mintNftOperation(input), options);
+    return this.trezoaplex.operations().execute(mintNftOperation(input), options);
   }
 
   /** {@inheritDoc transferNftOperation} */
   transfer(input: TransferNftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(transferNftOperation(input), options);
   }
@@ -454,14 +454,14 @@ export class NftClient {
     input: FreezeDelegatedNftInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(freezeDelegatedNftOperation(input), options);
   }
 
   /** {@inheritDoc thawDelegatedNftOperation} */
   thawDelegatedNft(input: ThawDelegatedNftInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(thawDelegatedNftOperation(input), options);
   }

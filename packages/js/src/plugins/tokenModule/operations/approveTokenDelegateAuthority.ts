@@ -25,7 +25,7 @@ const Key = 'ApproveTokenDelegateAuthorityOperation' as const;
  * Approves a delegate authority for a token account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .tokens()
  *   .approveDelegateAuthority({
  *     delegateAuthority,
@@ -74,7 +74,7 @@ export type ApproveTokenDelegateAuthorityInput = {
    * This may be provided as a PublicKey if and only if
    * the `multiSigners` parameter is provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   owner?: Signer | PublicKey;
 
@@ -111,14 +111,14 @@ export const approveTokenDelegateAuthorityOperationHandler: OperationHandler<App
   {
     handle: async (
       operation: ApproveTokenDelegateAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveTokenDelegateAuthorityOutput> => {
       return approveTokenDelegateAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -142,7 +142,7 @@ export type ApproveTokenDelegateAuthorityBuilderParams = Omit<
  * Approves a delegate authority for a token account.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .tokens()
  *   .builders()
  *   .approveDelegateAuthority({
@@ -155,16 +155,16 @@ export type ApproveTokenDelegateAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const approveTokenDelegateAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: ApproveTokenDelegateAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     delegateAuthority,
     amount = token(1),
-    owner = metaplex.identity(),
+    owner = trezoaplex.identity(),
     tokenAddress,
     multiSigners = [],
   } = params;
@@ -173,10 +173,10 @@ export const approveTokenDelegateAuthorityBuilder = (
     ? [owner.publicKey, [owner]]
     : [owner, multiSigners];
 
-  const tokenProgram = metaplex.programs().getToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
   const tokenAddressOrAta =
     tokenAddress ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: ownerPublicKey,
       programs,

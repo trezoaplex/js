@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const storageModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     const storageClient = new StorageClient();
-    metaplex.storage = () => storageClient;
+    trezoaplex.storage = () => storageClient;
   },
 });
 

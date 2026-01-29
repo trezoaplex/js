@@ -36,10 +36,10 @@ import type { Trezoaplex } from '@/Trezoaplex';
  */
 /** @group Plugins */
 export const tokenModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Token Program.
-    metaplex.programs().register(tokenProgram);
-    metaplex.programs().getToken = function (
+    trezoaplex.programs().register(tokenProgram);
+    trezoaplex.programs().getToken = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -47,8 +47,8 @@ export const tokenModule = (): TrezoaplexPlugin => ({
     };
 
     // Associated Token Program.
-    metaplex.programs().register(associatedTokenProgram);
-    metaplex.programs().getAssociatedToken = function (
+    trezoaplex.programs().register(associatedTokenProgram);
+    trezoaplex.programs().getAssociatedToken = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -56,7 +56,7 @@ export const tokenModule = (): TrezoaplexPlugin => ({
     };
 
     // Operations.
-    const op = metaplex.operations();
+    const op = trezoaplex.operations();
     op.register(
       approveTokenDelegateAuthorityOperation,
       approveTokenDelegateAuthorityOperationHandler
@@ -89,7 +89,7 @@ export const tokenModule = (): TrezoaplexPlugin => ({
     op.register(sendTokensOperation, sendTokensOperationHandler);
     op.register(thawTokensOperation, thawTokensOperationHandler);
 
-    metaplex.tokens = function () {
+    trezoaplex.tokens = function () {
       return new TokenClient(this);
     };
   },

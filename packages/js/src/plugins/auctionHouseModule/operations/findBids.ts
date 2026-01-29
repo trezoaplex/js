@@ -22,17 +22,17 @@ const Key = 'FindBidsOperation' as const;
  *
  * ```ts
  * // Find all bids in an Auction House.
- * const bids = await metaplex
+ * const bids = await trezoaplex
  *   .auctionHouse()
  *   .findBids({ auctionHouse });
  *
  * // Find bids by buyer and mint.
- * const bids = await metaplex
+ * const bids = await trezoaplex
  *   .auctionHouse()
  *   .findBids({ auctionHouse, buyer, mint });
  *
  * // Find bids by metadata.
- * const bids = await metaplex
+ * const bids = await trezoaplex
  *   .auctionHouse()
  *   .findBids({ auctionHouse, metadata });
  * ```
@@ -86,15 +86,15 @@ export type FindBidsOutput = (LazyBid | Bid)[];
 export const findBidsOperationHandler: OperationHandler<FindBidsOperation> = {
   handle: async (
     operation: FindBidsOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<FindBidsOutput> => {
     const { programs, commitment } = scope;
     const { auctionHouse, buyer, metadata, mint } = operation.input;
-    const auctionHouseProgram = metaplex.programs().getAuctionHouse(programs);
+    const auctionHouseProgram = trezoaplex.programs().getAuctionHouse(programs);
 
     let bidQuery = new BidReceiptGpaBuilder(
-      metaplex,
+      trezoaplex,
       auctionHouseProgram.address
     )
       .mergeConfig({ commitment })
@@ -110,7 +110,7 @@ export const findBidsOperationHandler: OperationHandler<FindBidsOperation> = {
 
     if (mint) {
       bidQuery = bidQuery.whereMetadata(
-        metaplex.nfts().pdas().metadata({ mint, programs })
+        trezoaplex.nfts().pdas().metadata({ mint, programs })
       );
     }
 

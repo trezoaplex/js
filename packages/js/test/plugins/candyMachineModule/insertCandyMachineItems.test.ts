@@ -4,7 +4,7 @@ import {
   assertThrows,
   assertThrowsFn,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 import { create32BitsHash, createCandyMachine } from './helpers';
 import { toBigNumber } from '@/index';
@@ -13,7 +13,7 @@ killStuckProcess();
 
 test('[candyMachineModule] it can add items to a candy machine', async (t) => {
   // Given an existing Candy Machine with a capacity of 100 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority,
@@ -54,7 +54,7 @@ test('[candyMachineModule] it can add items to a candy machine', async (t) => {
 
 test('[candyMachineModule] it uses the names and URIs as suffixes when adding items to a candy machine', async (t) => {
   // Given an existing Candy Machine with prefixes for the names and URIs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(9), // Numbers go from 1 to 9.
     itemSettings: {
@@ -97,7 +97,7 @@ test('[candyMachineModule] it uses the names and URIs as suffixes when adding it
 
 test('[candyMachineModule] it cannot add items to a candy machine with hidden settings', async (t) => {
   // Given a Candy Machine with hidden settings.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(10),
     itemSettings: {
@@ -123,7 +123,7 @@ test('[candyMachineModule] it cannot add items to a candy machine with hidden se
 
 test('[candyMachineModule] it cannot add items that would make the candy machine exceed the maximum capacity', async (t) => {
   // Given an existing Candy Machine with a capacity of 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
   });
@@ -144,7 +144,7 @@ test('[candyMachineModule] it cannot add items that would make the candy machine
 
 test('[candyMachineModule] it cannot add items once the candy machine is fully loaded', async (t) => {
   // Given an existing Candy Machine with 2 items loaded and a capacity of 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     items: [
@@ -166,7 +166,7 @@ test('[candyMachineModule] it cannot add items once the candy machine is fully l
 test('[candyMachineModule] it cannot add items if either of them have a name or URI that is too long', async (t) => {
   // Given a Candy Machine with a name limit of 10 characters
   // and a URI limit of 50 characters.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemSettings: {
       type: 'configLines',
@@ -213,7 +213,7 @@ test('[candyMachineModule] it cannot add items if either of them have a name or 
 
 test('[candyMachineModule] it can add items to a custom offset and override existing items', async (t) => {
   // Given an existing Candy Machine with 2 items loaded and capacity of 3 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(3),
     items: [
@@ -264,7 +264,7 @@ test('[candyMachineModule] it can add items to a custom offset and override exis
 
 test('[candyMachineModule] it can override all items of a candy machine', async (t) => {
   // Given an fully loaded Candy Machine with 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     items: [

@@ -24,8 +24,8 @@ const Key = 'UseNftOperation' as const;
  * Utilizes a usable NFT.
  *
  * ```ts
- * await metaplex.nfts().use({ mintAddress });
- * await metaplex.nfts().use({ mintAddress, numberOfUses: 3 });
+ * await trezoaplex.nfts().use({ mintAddress });
+ * await trezoaplex.nfts().use({ mintAddress, numberOfUses: 3 });
  * ```
  *
  * @group Operations
@@ -59,7 +59,7 @@ export type UseNftInput = {
    *
    * This must be a Signer unless a `useAuthority` is provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   owner?: PublicKey | Signer;
 
@@ -97,11 +97,11 @@ export type UseNftOutput = {
 export const useNftOperationHandler: OperationHandler<UseNftOperation> = {
   handle: async (
     operation: UseNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<UseNftOutput> => {
-    return useNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
-      metaplex,
+    return useNftBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+      trezoaplex,
       scope.confirmOptions
     );
   },
@@ -124,7 +124,7 @@ export type UseNftBuilderParams = Omit<UseNftInput, 'confirmOptions'> & {
  * Utilizes a usable NFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .use({ mintAddress });
@@ -134,20 +134,20 @@ export type UseNftBuilderParams = Omit<UseNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const useNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UseNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     numberOfUses = 1,
-    owner = metaplex.identity(),
+    owner = trezoaplex.identity(),
     useAuthority,
   } = params;
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   if (!isSigner(owner) && !useAuthority) {
     throw new ExpectedSignerError(
@@ -159,13 +159,13 @@ export const useNftBuilder = (
   }
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
   const tokenAccount =
     params.ownerTokenAccount ??
-    metaplex
+    trezoaplex
       .tokens()
       .pdas()
       .associatedTokenAccount({
@@ -174,13 +174,13 @@ export const useNftBuilder = (
         programs,
       });
   const useAuthorityRecord = useAuthority
-    ? metaplex.nfts().pdas().useAuthorityRecord({
+    ? trezoaplex.nfts().pdas().useAuthorityRecord({
         mint: mintAddress,
         useAuthority: useAuthority.publicKey,
         programs,
       })
     : undefined;
-  const programAsBurner = metaplex.nfts().pdas().burner({ programs });
+  const programAsBurner = trezoaplex.nfts().pdas().burner({ programs });
 
   return (
     TransactionBuilder.make()

@@ -58,7 +58,7 @@ export const nftBurnGuardManifest: CandyGuardManifest<
   settingsBytes: 32,
   settingsSerializer: createSerializerFromBeet(nftBurnBeet),
   mintSettingsParser: ({
-    metaplex,
+    trezoaplex,
     settings,
     mintSettings,
     payer,
@@ -70,23 +70,23 @@ export const nftBurnGuardManifest: CandyGuardManifest<
 
     const tokenAccount =
       mintSettings.tokenAccount ??
-      metaplex.tokens().pdas().associatedTokenAccount({
+      trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: mintSettings.mint,
         owner: payer.publicKey,
         programs,
       });
 
-    const tokenMetadata = metaplex.nfts().pdas().metadata({
+    const tokenMetadata = trezoaplex.nfts().pdas().metadata({
       mint: mintSettings.mint,
       programs,
     });
 
-    const tokenEdition = metaplex.nfts().pdas().masterEdition({
+    const tokenEdition = trezoaplex.nfts().pdas().masterEdition({
       mint: mintSettings.mint,
       programs,
     });
 
-    const mintCollectionMetadata = metaplex.nfts().pdas().metadata({
+    const mintCollectionMetadata = trezoaplex.nfts().pdas().metadata({
       mint: settings.requiredCollection,
       programs,
     });

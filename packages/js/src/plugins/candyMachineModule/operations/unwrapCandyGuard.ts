@@ -23,7 +23,7 @@ const Key = 'UnwrapCandyGuardOperation' as const;
  * This makes the Candy Machine authority its own mint authority again
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .unwrapCandyGuard({
  *     candyMachine,
@@ -61,14 +61,14 @@ export type UnwrapCandyGuardInput = {
   /**
    * The authority of the Candy Machine as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   candyMachineAuthority?: Signer;
 
   /**
    * The authority of the Candy Guard as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   candyGuardAuthority?: Signer;
 };
@@ -90,14 +90,14 @@ export const unwrapCandyGuardOperationHandler: OperationHandler<UnwrapCandyGuard
   {
     async handle(
       operation: UnwrapCandyGuardOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UnwrapCandyGuardOutput> {
       return unwrapCandyGuardBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -123,7 +123,7 @@ export type UnwrapCandyGuardBuilderParams = Omit<
  * This makes the Candy Machine authority its own mint authority again
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .unwrapCandyGuard({
@@ -136,21 +136,21 @@ export type UnwrapCandyGuardBuilderParams = Omit<
  * @category Constructors
  */
 export const unwrapCandyGuardBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UnwrapCandyGuardBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyGuard,
-    candyGuardAuthority = metaplex.identity(),
+    candyGuardAuthority = trezoaplex.identity(),
     candyMachine,
-    candyMachineAuthority = metaplex.identity(),
+    candyMachineAuthority = trezoaplex.identity(),
   } = params;
 
   // Programs.
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
 
   return TransactionBuilder.make()
     .setFeePayer(payer)

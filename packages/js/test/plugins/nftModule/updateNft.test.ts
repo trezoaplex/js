@@ -8,7 +8,7 @@ import {
   createNft,
   createSft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
   spokSamePubkey,
 } from '../../helpers';
@@ -22,7 +22,7 @@ killStuckProcess();
 
 test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT.
   const nft = await createNft(mx, {
@@ -81,7 +81,7 @@ test('[nftModule] it can update the on-chain metadata of an NFT', async (t: Test
 
 test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing SFT.
   const sft = await createSft(mx, {
@@ -137,7 +137,7 @@ test('[nftModule] it can update the on-chain metadata of an SFT', async (t: Test
 
 test('[nftModule] it can update and verify creators at the same time', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And 4 creators.
   const creatorA = Keypair.generate();
@@ -237,7 +237,7 @@ test('[nftModule] it can update and verify creators at the same time', async (t:
 
 test('[nftModule] it can set the parent Collection of an NFT', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with no parent collection.
   const nft = await createNft(mx);
@@ -270,7 +270,7 @@ test('[nftModule] it can set the parent Collection of an NFT', async (t: Test) =
 
 test('[nftModule] it can set and verify the parent Collection of an NFT', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with no parent collection.
   const nft = await createNft(mx);
@@ -307,7 +307,7 @@ test('[nftModule] it can set and verify the parent Collection of an NFT', async 
 
 test('[nftModule] it can set and verify the parent Collection of an NFT using a delegated authority', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with no parent collection.
   const nft = await createNft(mx);
@@ -347,7 +347,7 @@ test('[nftModule] it can set and verify the parent Collection of an NFT using a 
 
 test('[nftModule] it can update the parent Collection of an NFT even when verified', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And two new collection NFTs A and B.
   const collectionNftA = await createCollectionNft(mx);
@@ -387,7 +387,7 @@ test('[nftModule] it can update the parent Collection of an NFT even when verifi
 
 test('[nftModule] it can unset the parent Collection of an NFT even when verified', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with that belongs to a verified collection.
   const collectionNft = await createCollectionNft(mx);
@@ -418,7 +418,7 @@ test('[nftModule] it can unset the parent Collection of an NFT even when verifie
 
 test('[nftModule] it does not try to remove a collection when the collection parameter is not provided', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an unsized collection.
   const collectionNft = await createNft(mx);
@@ -449,7 +449,7 @@ test('[nftModule] it does not try to remove a collection when the collection par
 
 test('[nftModule] it can add rulesets to programmable NFTs', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing PNFT with no rulesets.
   const nft = await createNft(mx, {
@@ -493,7 +493,7 @@ test('[nftModule] it can add rulesets to programmable NFTs', async (t: Test) => 
 // TODO: Unskip when we can create real rulesets on the SDK.
 test.skip('[nftModule] it can update the ruleset of a programmable NFT', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing PNFT with a ruleset A.
   const ruleSetA = Keypair.generate();
@@ -533,7 +533,7 @@ test.skip('[nftModule] it can update the ruleset of a programmable NFT', async (
 
 test('[nftModule] it can set the collection details of a regular NFT once', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with no collection details.
   const nft = await createNft(mx, { collectionIsSized: false });

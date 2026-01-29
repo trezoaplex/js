@@ -5,7 +5,7 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -14,7 +14,7 @@ import {
   CandyGuard,
   DefaultCandyGuardSettings,
   emptyDefaultCandyGuardSettings,
-  sol,
+  trz,
   toBigNumber,
   toDateTime,
   token,
@@ -24,7 +24,7 @@ killStuckProcess();
 
 test('[candyMachineModule] create candy guard with no guards', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new Candy Guard with no guards.
   const { candyGuard, base } = await mx
@@ -51,7 +51,7 @@ test('[candyMachineModule] create candy guard with no guards', async (t) => {
 
 test('[candyMachineModule] create candy guard with all guards', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new Candy Guard with all guards.
   const lamportDestination = Keypair.generate().publicKey;
@@ -70,11 +70,11 @@ test('[candyMachineModule] create candy guard with all guards', async (t) => {
   const { candyGuard } = await mx.candyMachines().createCandyGuard({
     guards: {
       botTax: {
-        lamports: sol(0.01),
+        lamports: trz(0.01),
         lastInstruction: false,
       },
       solPayment: {
-        amount: sol(1.5),
+        amount: trz(1.5),
         destination: lamportDestination,
       },
       tokenPayment: {
@@ -135,11 +135,11 @@ test('[candyMachineModule] create candy guard with all guards', async (t) => {
     model: 'candyGuard',
     guards: {
       botTax: {
-        lamports: spokSameAmount(sol(0.01)),
+        lamports: spokSameAmount(trz(0.01)),
         lastInstruction: false,
       },
       solPayment: {
-        amount: spokSameAmount(sol(1.5)),
+        amount: spokSameAmount(trz(1.5)),
         destination: spokSamePubkey(lamportDestination),
       },
       tokenPayment: {
@@ -198,7 +198,7 @@ test('[candyMachineModule] create candy guard with all guards', async (t) => {
 
 test('[candyMachineModule] create candy guard with guard groups', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new Candy Guard with no guards.
   const tokenGateMint = Keypair.generate().publicKey;
@@ -210,7 +210,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
       guards: {
         // Bot tax for all groups.
         botTax: {
-          lamports: sol(0.01),
+          lamports: trz(0.01),
           lastInstruction: false,
         },
         // Mint finished after 24h for all groups.
@@ -225,7 +225,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
           guards: {
             startDate: { date: toDateTime('2022-09-05T16:00:00.000Z') },
             solPayment: {
-              amount: sol(1),
+              amount: trz(1),
               destination: mx.identity().publicKey,
             },
             allowList: { merkleRoot },
@@ -237,7 +237,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
           guards: {
             startDate: { date: toDateTime('2022-09-05T18:00:00.000Z') },
             solPayment: {
-              amount: sol(2),
+              amount: trz(2),
               destination: mx.identity().publicKey,
             },
             tokenGate: {
@@ -252,7 +252,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
           guards: {
             startDate: { date: toDateTime('2022-09-05T20:00:00.000Z') },
             solPayment: {
-              amount: sol(3),
+              amount: trz(3),
               destination: mx.identity().publicKey,
             },
             gatekeeper: { network: gatekeeperNetwork, expireOnUse: false },
@@ -268,7 +268,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
     guards: {
       ...emptyDefaultCandyGuardSettings,
       botTax: {
-        lamports: spokSameAmount(sol(0.01)),
+        lamports: spokSameAmount(trz(0.01)),
         lastInstruction: false,
       },
       endDate: {
@@ -284,7 +284,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
             date: spokSameBignum(toDateTime('2022-09-05T16:00:00.000Z')),
           },
           solPayment: {
-            amount: spokSameAmount(sol(1)),
+            amount: spokSameAmount(trz(1)),
             destination: spokSamePubkey(mx.identity().publicKey),
           },
           allowList: { merkleRoot },
@@ -298,7 +298,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
             date: spokSameBignum(toDateTime('2022-09-05T18:00:00.000Z')),
           },
           solPayment: {
-            amount: spokSameAmount(sol(2)),
+            amount: spokSameAmount(trz(2)),
             destination: spokSamePubkey(mx.identity().publicKey),
           },
           tokenGate: {
@@ -315,7 +315,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
             date: spokSameBignum(toDateTime('2022-09-05T20:00:00.000Z')),
           },
           solPayment: {
-            amount: spokSameAmount(sol(3)),
+            amount: spokSameAmount(trz(3)),
             destination: spokSamePubkey(mx.identity().publicKey),
           },
           gatekeeper: {
@@ -330,7 +330,7 @@ test('[candyMachineModule] create candy guard with guard groups', async (t) => {
 
 test('[candyMachineModule] it fails to create a group with a label that is too long', async (t) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new Candy Guard with a group label that is too long.
   const promise = mx.candyMachines().createCandyGuard({
@@ -353,7 +353,7 @@ test('[candyMachineModule] it fails to create a group with a label that is too l
 
 test('[candyMachineModule] create candy guard with explicit authority', async (t) => {
   // Given a Trezoaplex instance and an authority.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const authority = Keypair.generate().publicKey;
 
   // When we create a new Candy Guard using that authority.
@@ -371,7 +371,7 @@ test('[candyMachineModule] create candy guard with explicit authority', async (t
 
 test('[candyMachineModule] create candy guard with explicit payer', async (t) => {
   // Given a Trezoaplex instance and a payer with some SOLs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx);
 
   // When we create a new Candy Guard using that payer.

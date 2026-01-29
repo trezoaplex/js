@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const programModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const programClient = new ProgramClient(metaplex);
-    metaplex.programs = () => programClient;
+  install(trezoaplex: Trezoaplex) {
+    const programClient = new ProgramClient(trezoaplex);
+    trezoaplex.programs = () => programClient;
   },
 });
 

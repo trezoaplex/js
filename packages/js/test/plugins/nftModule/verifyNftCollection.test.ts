@@ -5,7 +5,7 @@ import {
   createCollectionNft,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSamePubkey,
 } from '../../helpers';
 import { assertRefreshedCollectionHasSize } from './helpers';
@@ -15,7 +15,7 @@ killStuckProcess();
 
 test('[nftModule] it can verify the collection of an NFT item', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an unverified collection.
   const collectionAuthority = Keypair.generate();
@@ -53,7 +53,7 @@ test('[nftModule] it can verify the collection of an NFT item', async (t: Test) 
 
 test('[nftModule] it can verify the legacy collection of an NFT item', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an unverified legacy collection.
   const collectionAuthority = Keypair.generate();
@@ -89,7 +89,7 @@ test('[nftModule] it can verify the legacy collection of an NFT item', async (t:
 
 test('[nftModule] it can verify the collection of an NFT item as a metadata delegate', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an unverified collection.
   const collectionAuthority = Keypair.generate();

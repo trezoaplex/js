@@ -62,8 +62,8 @@ export type CandyGuardManifest<
 
 /** The input passed to each guard when building the mint instruction. */
 export type MintSettingsParserInput<Settings, MintSettings> = {
-  /** The metaplex instance used to mint. */
-  metaplex: Trezoaplex;
+  /** The trezoaplex instance used to mint. */
+  trezoaplex: Trezoaplex;
   /** The guard's settings. */
   settings: Settings;
   /** The optional mint settings. */
@@ -86,8 +86,8 @@ export type MintSettingsParserInput<Settings, MintSettings> = {
 
 /** The input passed to each guard when building the route instruction. */
 export type RouteSettingsParserInput<Settings, RouteSettings> = {
-  /** The metaplex instance used when calling the route instruction. */
-  metaplex: Trezoaplex;
+  /** The trezoaplex instance used when calling the route instruction. */
+  trezoaplex: Trezoaplex;
   /** The guard's settings. */
   settings: Settings;
   /** The route settings for that guard. */

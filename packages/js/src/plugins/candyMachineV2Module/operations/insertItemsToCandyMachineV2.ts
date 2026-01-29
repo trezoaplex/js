@@ -27,7 +27,7 @@ const Key = 'InsertItemsToCandyMachineV2Operation' as const;
  * Insert items into an existing Candy Machine.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .insertItems({
  *     candyMachine,
@@ -75,7 +75,7 @@ export type InsertItemsToCandyMachineV2Input = {
   /**
    * The Signer authorized to update the candy machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -113,14 +113,14 @@ export const InsertItemsToCandyMachineV2OperationHandler: OperationHandler<Inser
   {
     async handle(
       operation: InsertItemsToCandyMachineV2Operation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<InsertItemsToCandyMachineV2Output> {
       return insertItemsToCandyMachineV2Builder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -143,7 +143,7 @@ export type InsertItemsToCandyMachineV2BuilderParams = Omit<
  * Insert items into an existing Candy Machine.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .insertItems({ candyMachine, items });
@@ -153,12 +153,12 @@ export type InsertItemsToCandyMachineV2BuilderParams = Omit<
  * @category Constructors
  */
 export const insertItemsToCandyMachineV2Builder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: InsertItemsToCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const authority = params.authority ?? metaplex.identity();
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const authority = params.authority ?? trezoaplex.identity();
   const index = params.index ?? params.candyMachine.itemsLoaded;
   const { items } = params;
   assertNotFull(params.candyMachine, index);

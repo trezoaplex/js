@@ -13,7 +13,7 @@ import { BigNumber, Pda, Program, PublicKey, toBigNumber } from '@/types';
  * @group Module Pdas
  */
 export class NftPdasClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** Finds the Metadata PDA of a given mint address. */
   metadata({ mint, programs }: MintAddressPdaInput): Pda {
@@ -169,7 +169,7 @@ export class NftPdasClient {
   }
 
   private programId(programs?: Program[]) {
-    return this.metaplex.programs().getTokenMetadata(programs).address;
+    return this.trezoaplex.programs().getTokenMetadata(programs).address;
   }
 }
 

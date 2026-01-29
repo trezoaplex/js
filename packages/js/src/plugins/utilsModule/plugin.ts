@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const utilsModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const utilsClient = new UtilsClient(metaplex);
-    metaplex.utils = () => utilsClient;
+  install(trezoaplex: Trezoaplex) {
+    const utilsClient = new UtilsClient(trezoaplex);
+    trezoaplex.utils = () => utilsClient;
   },
 });
 

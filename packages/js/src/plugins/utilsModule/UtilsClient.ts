@@ -13,12 +13,12 @@ const TRANSACTION_FEE = 5000;
  * @group Modules
  */
 export class UtilsClient {
-  protected readonly metaplex: Trezoaplex;
+  protected readonly trezoaplex: Trezoaplex;
   protected cachedRentPerEmptyAccount: SolAmount | null = null;
   protected cachedRentPerByte: SolAmount | null = null;
 
-  constructor(metaplex: Trezoaplex) {
-    this.metaplex = metaplex;
+  constructor(trezoaplex: Trezoaplex) {
+    this.trezoaplex = trezoaplex;
   }
 
   async estimate(
@@ -43,10 +43,10 @@ export class UtilsClient {
       this.cachedRentPerEmptyAccount === null ||
       this.cachedRentPerByte === null
     ) {
-      const rentFor0Bytes = await this.metaplex.rpc().getRent(0);
+      const rentFor0Bytes = await this.trezoaplex.rpc().getRent(0);
 
       // TODO(loris): Infer from header size in bytes.
-      const rentFor1Byte = await this.metaplex.rpc().getRent(1);
+      const rentFor1Byte = await this.trezoaplex.rpc().getRent(1);
       this.cachedRentPerEmptyAccount = rentFor0Bytes;
       this.cachedRentPerByte = subtractAmounts(rentFor1Byte, rentFor0Bytes);
     }

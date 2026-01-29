@@ -13,7 +13,7 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
 import {
@@ -25,7 +25,7 @@ import {
   Pda,
   PublicKey,
   Signer,
-  sol,
+  trz,
   toBigNumber,
   toDateTime,
   TransactionBuilder,
@@ -37,7 +37,7 @@ const SECONDS_IN_A_DAY = 24 * 60 * 60;
 
 test('[candyMachineModule] gatekeeper guard: it allows minting via a gatekeeper service', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork, gatekeeperAuthority } =
     await createGatekeeperNetwork(mx);
 
@@ -87,7 +87,7 @@ test('[candyMachineModule] gatekeeper guard: it allows minting via a gatekeeper 
 
 test('[candyMachineModule] gatekeeper guard: it defaults to calculating the gateway token PDA for us', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork, gatekeeperAuthority } =
     await createGatekeeperNetwork(mx);
 
@@ -132,7 +132,7 @@ test('[candyMachineModule] gatekeeper guard: it defaults to calculating the gate
 
 test('[candyMachineModule] gatekeeper guard: it forbids minting when providing the wrong token', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork } = await createGatekeeperNetwork(mx);
 
   // And a payer without a valid gateway Token Account from that network.
@@ -171,7 +171,7 @@ test('[candyMachineModule] gatekeeper guard: it forbids minting when providing t
 
 test('[candyMachineModule] gatekeeper guard: it allows minting using gateway tokens that expire when they are still valid', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork, gatekeeperAuthority } =
     await createGatekeeperNetwork(mx);
 
@@ -223,7 +223,7 @@ test('[candyMachineModule] gatekeeper guard: it allows minting using gateway tok
 
 test('[candyMachineModule] gatekeeper guard: it forbids minting using gateway tokens that have expired', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork, gatekeeperAuthority } =
     await createGatekeeperNetwork(mx);
 
@@ -269,7 +269,7 @@ test('[candyMachineModule] gatekeeper guard: it forbids minting using gateway to
 
 test('[candyMachineModule] gatekeeper guard: it may immediately mark gateway tokens as expired after using them', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork, gatekeeperAuthority } =
     await createGatekeeperNetwork(mx);
 
@@ -338,7 +338,7 @@ test('[candyMachineModule] gatekeeper guard: it may immediately mark gateway tok
 
 test('[candyMachineModule] gatekeeper guard with bot tax: it charges a bot tax when trying to mint using the wrong token', async (t) => {
   // Given a Gatekeeper Network.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { gatekeeperNetwork } = await createGatekeeperNetwork(mx);
 
   // And a payer without a valid gateway Token Account from that network.
@@ -351,7 +351,7 @@ test('[candyMachineModule] gatekeeper guard with bot tax: it charges a bot tax w
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       gatekeeper: {
@@ -381,7 +381,7 @@ test('[candyMachineModule] gatekeeper guard with bot tax: it charges a bot tax w
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

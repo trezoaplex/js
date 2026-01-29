@@ -40,7 +40,7 @@ const Key = 'CreateCandyMachineOperation' as const;
  * immediately linked to the Candy Machine.
  *
  * ```ts
- *  const { candyMachine } = await metaplex
+ *  const { candyMachine } = await trezoaplex
  *    .candyMachines()
  *    .create({
  *      itemsAvailable: toBigNumber(5000),
@@ -99,7 +99,7 @@ export type CreateCandyMachineInput<
    * Candy Guard. However, when `withoutCandyGuard` is set to `true`, it
    * may be provided as a PublicKey instead.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: PublicKey | Signer;
 
@@ -112,14 +112,14 @@ export type CreateCandyMachineInput<
    * the `create` method of the NFT module and setting `isCollection` to `true`.
    *
    * ```ts
-   * const { nft } = await metaplex.
+   * const { nft } = await trezoaplex.
    *   .nfts()
    *   .create({ isCollection: true, name: 'My Collection', ... });
    * ```
    *
    * You can now use `nft.address` as the address of the collection and
    * provide the update authority as a signer, which by default, should
-   * be `metaplex.identity()`.
+   * be `trezoaplex.identity()`.
    */
   collection: {
     address: PublicKey;
@@ -292,24 +292,24 @@ export const createCandyMachineOperationHandler: OperationHandler<CreateCandyMac
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: CreateCandyMachineOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) {
       const builder = await createCandyMachineBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const candyMachine = await metaplex
+      const candyMachine = await trezoaplex
         .candyMachines()
         .findByAddress<T>(
           { address: output.candyMachineSigner.publicKey },
@@ -360,7 +360,7 @@ export type CreateCandyMachineBuilderContext = Omit<
  * immediately linked to the Candy Machine.
  *
  * ```ts
- *  const transactionBuilder = await metaplex
+ *  const transactionBuilder = await trezoaplex
  *    .candyMachines()
  *    .builders()
  *    .create({
@@ -379,15 +379,15 @@ export type CreateCandyMachineBuilderContext = Omit<
 export const createCandyMachineBuilder = async <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateCandyMachineBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateCandyMachineBuilderContext>> => {
   // Input.
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyMachine = Keypair.generate(),
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
     collection,
     sellerFeeBasisPoints,
     itemsAvailable,
@@ -409,19 +409,19 @@ export const createCandyMachineBuilder = async <
   };
 
   // PDAs.
-  const authorityPda = metaplex.candyMachines().pdas().authority({
+  const authorityPda = trezoaplex.candyMachines().pdas().authority({
     candyMachine: candyMachine.publicKey,
     programs,
   });
-  const collectionMetadata = metaplex.nfts().pdas().metadata({
+  const collectionMetadata = trezoaplex.nfts().pdas().metadata({
     mint: collection.address,
     programs,
   });
-  const collectionMasterEdition = metaplex.nfts().pdas().masterEdition({
+  const collectionMasterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: collection.address,
     programs,
   });
-  const collectionAuthorityRecord = metaplex
+  const collectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({
@@ -431,8 +431,8 @@ export const createCandyMachineBuilder = async <
     });
 
   // Programs.
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   const candyMachineData = toCandyMachineData({
     itemsAvailable,
@@ -450,7 +450,7 @@ export const createCandyMachineBuilder = async <
 
   let mintAuthority = toPublicKey(authority);
   if (!withoutCandyGuard) {
-    const createCandyGuard = metaplex
+    const createCandyGuard = trezoaplex
       .candyMachines()
       .builders()
       .createCandyGuard<T>(
@@ -470,7 +470,7 @@ export const createCandyMachineBuilder = async <
 
   return builder
     .add(
-      await metaplex
+      await trezoaplex
         .system()
         .builders()
         .createAccount(
@@ -516,7 +516,7 @@ export const createCandyMachineBuilder = async <
       }
 
       return builder.add(
-        metaplex.candyMachines().builders().wrapCandyGuard(
+        trezoaplex.candyMachines().builders().wrapCandyGuard(
           {
             candyMachine: candyMachine.publicKey,
             candyMachineAuthority: authority,

@@ -57,7 +57,7 @@ export type Listing = Readonly<{
    * This is the account that stores information about the purchase related to this listing.
    *
    * ```ts
-   * const transactionBuilder = metaplex
+   * const transactionBuilder = trezoaplex
    *   .auctionHouse()
    *   .builders()
    *   .findPurchaseByReceipt({ auctionHouse, receiptAddress: purchaseReceiptAddress });

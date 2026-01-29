@@ -43,7 +43,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
 export class CandyMachineGuardsClient {
   readonly guards: CandyGuardManifest<any, any, any>[] = [];
 
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** Registers one or many guards by providing their manifest. */
   register(...guard: CandyGuardManifest<any, any, any>[]) {
@@ -79,7 +79,7 @@ export class CandyMachineGuardsClient {
     const candyGuardProgram =
       typeof program === 'object' && 'availableGuards' in program
         ? program
-        : this.metaplex.programs().get<CandyGuardProgram>(program);
+        : this.trezoaplex.programs().get<CandyGuardProgram>(program);
 
     return candyGuardProgram.availableGuards.map((name) => this.get(name));
   }
@@ -92,7 +92,7 @@ export class CandyMachineGuardsClient {
   forCandyGuardProgram(
     programs: Program[] = []
   ): CandyGuardManifest<any, any, any>[] {
-    const candyGuardProgram = this.metaplex.programs().getCandyGuard(programs);
+    const candyGuardProgram = this.trezoaplex.programs().getCandyGuard(programs);
 
     return this.forProgram(candyGuardProgram);
   }
@@ -283,7 +283,7 @@ export class CandyMachineGuardsClient {
       if (!guard.mintSettingsParser || !settings) return acc;
 
       const parsedSettings = guard.mintSettingsParser({
-        metaplex: this.metaplex,
+        trezoaplex: this.trezoaplex,
         settings,
         mintSettings,
         owner,
@@ -341,7 +341,7 @@ export class CandyMachineGuardsClient {
     }
 
     const parsedSettings = guardManifest.routeSettingsParser({
-      metaplex: this.metaplex,
+      trezoaplex: this.trezoaplex,
       settings,
       routeSettings,
       payer,

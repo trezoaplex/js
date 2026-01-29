@@ -5,14 +5,14 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 
 killStuckProcess();
 
 test('[nftModule] it can revoke a Use authority for a given Nft', async (t: Test) => {
   // Given we have a Trezoaplex instance and a usable NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,

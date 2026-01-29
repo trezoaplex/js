@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const identityModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     const identityClient = new IdentityClient();
-    metaplex.identity = () => identityClient;
+    trezoaplex.identity = () => identityClient;
   },
 });
 

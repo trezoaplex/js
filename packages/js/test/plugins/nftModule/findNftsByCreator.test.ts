@@ -1,13 +1,13 @@
 import { Keypair, PublicKey } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { metaplex, createNft, killStuckProcess } from '../../helpers';
+import { trezoaplex, createNft, killStuckProcess } from '../../helpers';
 import { Trezoaplex, Metadata } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can fetch all NFTs from the first creator', async (t: Test) => {
-  // Given a metaplex instance and two NFTs from two different creators.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and two NFTs from two different creators.
+  const mx = await trezoaplex();
   const creatorA = Keypair.generate().publicKey;
   const creatorB = Keypair.generate().publicKey;
   const nftA = await createNftWithFirstCreator(mx, 'NFT A', creatorA);
@@ -37,8 +37,8 @@ test('[nftModule] it can fetch all NFTs from the first creator', async (t: Test)
 });
 
 test('[nftModule] it can fetch all NFTs from other creator positions', async (t: Test) => {
-  // Given a metaplex instance and two NFTs from two different creators on the second position.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and two NFTs from two different creators on the second position.
+  const mx = await trezoaplex();
   const creatorA = Keypair.generate().publicKey;
   const creatorB = Keypair.generate().publicKey;
   const nftA = await createNftWithSecondCreator(mx, 'NFT A', creatorA);

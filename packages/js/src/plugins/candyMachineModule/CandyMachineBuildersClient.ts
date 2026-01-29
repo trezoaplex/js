@@ -45,7 +45,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  */
 export class CandyMachineBuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** {@inheritDoc callCandyGuardRouteBuilder} */
   callGuardRoute<
@@ -56,7 +56,7 @@ export class CandyMachineBuildersClient {
     input: CallCandyGuardRouteBuilderParams<Guard, Settings, RouteSettings>,
     options?: TransactionBuilderOptions
   ) {
-    return callCandyGuardRouteBuilder(this.metaplex, input, options);
+    return callCandyGuardRouteBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createCandyMachineBuilder} */
@@ -64,7 +64,7 @@ export class CandyMachineBuildersClient {
     input: CreateCandyMachineBuilderParams<T>,
     options?: TransactionBuilderOptions
   ) {
-    return createCandyMachineBuilder(this.metaplex, input, options);
+    return createCandyMachineBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createCandyGuardBuilder} */
@@ -72,7 +72,7 @@ export class CandyMachineBuildersClient {
     input: CreateCandyGuardBuilderParams<T>,
     options?: TransactionBuilderOptions
   ) {
-    return createCandyGuardBuilder(this.metaplex, input, options);
+    return createCandyGuardBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc deleteCandyMachineBuilder} */
@@ -80,7 +80,7 @@ export class CandyMachineBuildersClient {
     input: DeleteCandyMachineBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return deleteCandyMachineBuilder(this.metaplex, input, options);
+    return deleteCandyMachineBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc deleteCandyGuardBuilder} */
@@ -88,7 +88,7 @@ export class CandyMachineBuildersClient {
     input: DeleteCandyGuardBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return deleteCandyGuardBuilder(this.metaplex, input, options);
+    return deleteCandyGuardBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc insertCandyMachineItemsBuilder} */
@@ -96,7 +96,7 @@ export class CandyMachineBuildersClient {
     input: InsertCandyMachineItemsBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return insertCandyMachineItemsBuilder(this.metaplex, input, options);
+    return insertCandyMachineItemsBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc mintFromCandyMachineBuilder} */
@@ -107,7 +107,7 @@ export class CandyMachineBuildersClient {
     input: MintFromCandyMachineBuilderParams<Settings, MintSettings>,
     options?: TransactionBuilderOptions
   ) {
-    return mintFromCandyMachineBuilder(this.metaplex, input, options);
+    return mintFromCandyMachineBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc unwrapCandyGuardBuilder} */
@@ -115,7 +115,7 @@ export class CandyMachineBuildersClient {
     input: UnwrapCandyGuardBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return unwrapCandyGuardBuilder(this.metaplex, input, options);
+    return unwrapCandyGuardBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateCandyMachineBuilder} */
@@ -123,7 +123,7 @@ export class CandyMachineBuildersClient {
     input: UpdateCandyMachineBuilderParams<T>,
     options?: TransactionBuilderOptions
   ) {
-    return updateCandyMachineBuilder(this.metaplex, input, options);
+    return updateCandyMachineBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateCandyGuardBuilder} */
@@ -131,7 +131,7 @@ export class CandyMachineBuildersClient {
     input: UpdateCandyGuardBuilderParams<T>,
     options?: TransactionBuilderOptions
   ) {
-    return updateCandyGuardBuilder(this.metaplex, input, options);
+    return updateCandyGuardBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateCandyGuardAuthorityBuilder} */
@@ -139,7 +139,7 @@ export class CandyMachineBuildersClient {
     input: UpdateCandyGuardAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return updateCandyGuardAuthorityBuilder(this.metaplex, input, options);
+    return updateCandyGuardAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc wrapCandyGuardBuilder} */
@@ -147,6 +147,6 @@ export class CandyMachineBuildersClient {
     input: WrapCandyGuardBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return wrapCandyGuardBuilder(this.metaplex, input, options);
+    return wrapCandyGuardBuilder(this.trezoaplex, input, options);
   }
 }

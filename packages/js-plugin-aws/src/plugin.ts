@@ -6,7 +6,7 @@ export const awsStorage = (
   client: S3Client,
   bucketName: string
 ): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    metaplex.storage().setDriver(new AwsStorageDriver(client, bucketName));
+  install(trezoaplex: Trezoaplex) {
+    trezoaplex.storage().setDriver(new AwsStorageDriver(client, bucketName));
   },
 });

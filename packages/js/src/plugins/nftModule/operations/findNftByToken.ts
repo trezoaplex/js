@@ -19,7 +19,7 @@ const Key = 'FindNftByTokenOperation' as const;
  * Finds an NFT or an SFT by its token address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .nfts()
  *   .findByToken({ token };
  * ```
@@ -70,15 +70,15 @@ export const findNftByTokenOperationHandler: OperationHandler<FindNftByTokenOper
   {
     handle: async (
       operation: FindNftByTokenOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftByTokenOutput> => {
       const token = toTokenAccount(
-        await metaplex.rpc().getAccount(operation.input.token)
+        await trezoaplex.rpc().getAccount(operation.input.token)
       );
       scope.throwIfCanceled();
 
-      const asset = await metaplex.nfts().findByMint(
+      const asset = await trezoaplex.nfts().findByMint(
         {
           ...operation.input,
           mintAddress: token.data.mint,

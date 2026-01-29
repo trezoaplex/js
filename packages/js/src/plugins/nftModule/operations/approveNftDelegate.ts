@@ -42,7 +42,7 @@ const Key = 'ApproveNftDelegateOperation' as const;
  * Approve a new delegate authority for an NFT or SFT.
  *
  * ```ts
- * await metaplex.nfts().delegate({
+ * await trezoaplex.nfts().delegate({
  *   nftOrSft,
  *   delegate,
  *   delegateArgs
@@ -87,7 +87,7 @@ export type ApproveNftDelegateInput = {
    * based on the delegate type, i.g. `delegate.type`.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?:
     | Signer
@@ -126,14 +126,14 @@ export const approveNftDelegateOperationHandler: OperationHandler<ApproveNftDele
   {
     handle: async (
       operation: ApproveNftDelegateOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveNftDelegateOutput> => {
       return approveNftDelegateBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -157,7 +157,7 @@ export type ApproveNftDelegateBuilderParams = Omit<
  * Approve a new delegate authority for an NFT or SFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .delegate({
@@ -171,28 +171,28 @@ export type ApproveNftDelegateBuilderParams = Omit<
  * @category Constructors
  */
 export const approveNftDelegateBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: ApproveNftDelegateBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     nftOrSft,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
     authorizationDetails,
   } = params;
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: nftOrSft.address,
     programs,
   });
-  const masterEdition = metaplex.nfts().pdas().masterEdition({
+  const masterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: nftOrSft.address,
     programs,
   });
@@ -200,7 +200,7 @@ export const approveNftDelegateBuilder = (
   // New Delegate.
   const { delegateRecord, delegate, isTokenDelegate } =
     parseTokenMetadataDelegateInput(
-      metaplex,
+      trezoaplex,
       nftOrSft.address,
       params.delegate,
       programs
@@ -214,7 +214,7 @@ export const approveNftDelegateBuilder = (
     tokenMetadataAuthority = {
       __kind: 'holder',
       owner: authority,
-      token: metaplex.tokens().pdas().associatedTokenAccount({
+      token: trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: nftOrSft.address,
         owner: authority.publicKey,
         programs,
@@ -224,7 +224,7 @@ export const approveNftDelegateBuilder = (
     tokenMetadataAuthority = { __kind: 'metadata', updateAuthority: authority };
   }
 
-  const auth = parseTokenMetadataAuthorization(metaplex, {
+  const auth = parseTokenMetadataAuthorization(trezoaplex, {
     mint: nftOrSft.address,
     authority: tokenMetadataAuthority,
     authorizationDetails,

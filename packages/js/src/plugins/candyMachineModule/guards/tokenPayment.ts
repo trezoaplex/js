@@ -54,8 +54,8 @@ export const tokenPaymentGuardManifest: CandyGuardManifest<TokenPaymentGuardSett
         destinationAta: settings.destinationAta,
       })
     ),
-    mintSettingsParser: ({ metaplex, settings, payer, programs }) => {
-      const tokenAddress = metaplex.tokens().pdas().associatedTokenAccount({
+    mintSettingsParser: ({ trezoaplex, settings, payer, programs }) => {
+      const tokenAddress = trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: settings.mint,
         owner: payer.publicKey,
         programs,

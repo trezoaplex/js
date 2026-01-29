@@ -67,10 +67,10 @@ export class IrysStorageDriver itplements StorageDriver {
   protected _irys: WebIrys | NodeIrys | null = null;
   protected _options: IrysOptions;
 
-  constructor(metaplex: Trezoaplex, options: IrysOptions = {}) {
-    this._metaplex = metaplex;
+  constructor(trezoaplex: Trezoaplex, options: IrysOptions = {}) {
+    this._metaplex = trezoaplex;
     this._options = {
-      providerUrl: metaplex.connection.rpcEndpoint,
+      providerUrl: trezoaplex.connection.rpcEndpoint,
       ...options,
     };
   }

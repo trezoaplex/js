@@ -9,7 +9,7 @@ import { Pda, Program, PublicKey } from '@/types';
  * @group Module Pdas
  */
 export class CandyMachinePdasClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** Finds the Authority PDA for the given Candy Machine. */
   authority({
@@ -21,7 +21,7 @@ export class CandyMachinePdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const program = this.metaplex.programs().getCandyMachine(programs);
+    const program = this.trezoaplex.programs().getCandyMachine(programs);
     return Pda.find(program.address, [
       Buffer.from('candy_machine', 'utf8'),
       candyMachine.toBuffer(),
@@ -38,7 +38,7 @@ export class CandyMachinePdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const program = this.metaplex.programs().getCandyGuard(programs);
+    const program = this.trezoaplex.programs().getCandyGuard(programs);
     return Pda.find(program.address, [
       Buffer.from('candy_guard', 'utf8'),
       base.toBuffer(),
@@ -67,7 +67,7 @@ export class CandyMachinePdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const program = this.metaplex.programs().getCandyGuard(programs);
+    const program = this.trezoaplex.programs().getCandyGuard(programs);
     return Pda.find(program.address, [
       Buffer.from('mint_limit', 'utf8'),
       Buffer.from([id]),
@@ -99,7 +99,7 @@ export class CandyMachinePdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const program = this.metaplex.programs().getCandyGuard(programs);
+    const program = this.trezoaplex.programs().getCandyGuard(programs);
     return Pda.find(program.address, [
       Buffer.from('allow_list', 'utf8'),
       merkleRoot,
@@ -128,7 +128,7 @@ export class CandyMachinePdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const program = this.metaplex.programs().getCandyGuard(programs);
+    const program = this.trezoaplex.programs().getCandyGuard(programs);
     return Pda.find(program.address, [
       Buffer.from('freeze_escrow', 'utf8'),
       destination.toBuffer(),

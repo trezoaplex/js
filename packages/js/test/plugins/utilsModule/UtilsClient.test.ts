@@ -1,12 +1,12 @@
 import test, { Test } from 'tape';
-import { metaplex, killStuckProcess } from '../../helpers';
+import { trezoaplex, killStuckProcess } from '../../helpers';
 import { addAmounts, lamports, multiplyAmount } from '@/types';
 
 killStuckProcess();
 
 test('[utilsModule] it can estimate transaction fees', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we estimate the transaction fees.
   const feesFor1Tx = mx.utils().estimateTransactionFee(1);
@@ -19,7 +19,7 @@ test('[utilsModule] it can estimate transaction fees', async (t: Test) => {
 
 test('[utilsModule] it can estimate rent-exemption fees', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we estimate the rent of 1Kb for one account.
   const rent = mx.utils().estimateRent(1024, 1);
@@ -31,7 +31,7 @@ test('[utilsModule] it can estimate rent-exemption fees', async (t: Test) => {
 
 test('[utilsModule] it can estimate rent-exemption fees for multiple accounts', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we estimate the rent of 1Kb for two accounts.
   const rent = await mx.utils().estimateRent(1024, 2);
@@ -47,7 +47,7 @@ test('[utilsModule] it can estimate rent-exemption fees for multiple accounts', 
 
 test('[utilsModule] it can estimate transaction and storage fees in one method', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we estimate the total price of storing 1Kb
   // across two accounts and using 3 transactions.

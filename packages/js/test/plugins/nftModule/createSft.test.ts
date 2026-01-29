@@ -8,7 +8,7 @@ import test, { Test } from 'tape';
 import {
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -19,7 +19,7 @@ killStuckProcess();
 
 test('[nftModule] it can create an SFT with minimum configuration', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And we uploaded some metadata containing an image.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
@@ -79,7 +79,7 @@ test('[nftModule] it can create an SFT with minimum configuration', async (t: Te
 
 test('[nftModule] it can create an SFT with maximum configuration', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And a various keypairs for different access.
   const payer = await createWallet(mx);
@@ -185,7 +185,7 @@ test('[nftModule] it can create an SFT with maximum configuration', async (t: Te
 
 test('[nftModule] it can create an SFT from an existing mint', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing mint.
   const mintAuthority = Keypair.generate();
@@ -223,7 +223,7 @@ test('[nftModule] it can create an SFT from an existing mint', async (t: Test) =
 
 test('[nftModule] it can create an SFT with a new associated token', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new SFT with a token account.
   const { sft } = await mx.nfts().createSft({
@@ -255,7 +255,7 @@ test('[nftModule] it can create an SFT with a new associated token', async (t: T
 
 test('[nftModule] it can create an SFT with a new non-associated token', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new SFT with a non-associated token account.
   const tokenSigner = Keypair.generate();
@@ -288,7 +288,7 @@ test('[nftModule] it can create an SFT with a new non-associated token', async (
 
 test('[nftModule] it can create an SFT from an existing mint and mint to an existing token account', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And a token and a mint account.
   const tokenSigner = Keypair.generate();
@@ -330,7 +330,7 @@ test('[nftModule] it can create an SFT from an existing mint and mint to an exis
 
 test('[nftModule] it can create an SFT with additional verified creators', async (t: Test) => {
   // Given we have a Trezoaplex instance and 2 additional creators.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const creatorA = Keypair.generate();
   const creatorB = Keypair.generate();
 

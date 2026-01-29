@@ -21,7 +21,7 @@ const Key = 'DeleteCandyGuardOperation' as const;
  * Deletes a Candy Guard account by withdrawing its rent-exempt balance.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .deleteCandyGuard({
  *     candyGuard,
@@ -59,7 +59,7 @@ export type DeleteCandyGuardInput = {
    * This is the account that will received the rent-exemption
    * lamports from the Candy Guard account.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 };
@@ -81,14 +81,14 @@ export const deleteCandyGuardOperationHandler: OperationHandler<DeleteCandyGuard
   {
     async handle(
       operation: DeleteCandyGuardOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<DeleteCandyGuardOutput> {
       return deleteCandyGuardBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -112,7 +112,7 @@ export type DeleteCandyGuardBuilderParams = Omit<
  * Deletes a Candy Guard account by withdrawing its rent-exempt balance.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .deleteCandyGuard({
@@ -125,14 +125,14 @@ export type DeleteCandyGuardBuilderParams = Omit<
  * @category Constructors
  */
 export const deleteCandyGuardBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: DeleteCandyGuardBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { candyGuard, authority = metaplex.identity() } = params;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { candyGuard, authority = trezoaplex.identity() } = params;
 
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
 
   return TransactionBuilder.make()
     .setFeePayer(payer)

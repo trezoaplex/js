@@ -20,7 +20,7 @@ const Key = 'FindNftsByMintListOperation' as const;
  * Finds multiple NFTs and SFTs by a given list of mint addresses.
  *
  * ```ts
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .findAllByMintList({ mints: [...] };
  * ```
@@ -64,16 +64,16 @@ export const findNftsByMintListOperationHandler: OperationHandler<FindNftsByMint
   {
     handle: async (
       operation: FindNftsByMintListOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftsByMintListOutput> => {
       const { commitment, programs } = scope;
       const { mints } = operation.input;
-      const nftPdas = metaplex.nfts().pdas();
+      const nftPdas = trezoaplex.nfts().pdas();
       const metadataPdas = mints.map((mint) =>
         nftPdas.metadata({ mint, programs })
       );
-      const metadataInfos = await GmaBuilder.make(metaplex, metadataPdas, {
+      const metadataInfos = await GmaBuilder.make(trezoaplex, metadataPdas, {
         commitment,
       }).get();
       scope.throwIfCanceled();

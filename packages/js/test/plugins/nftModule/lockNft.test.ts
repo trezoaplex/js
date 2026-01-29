@@ -5,13 +5,13 @@ import {
 } from '@trezoaplex-foundation/tpl-token-metadata';
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { createNft, killStuckProcess, metaplex } from '../../helpers';
+import { createNft, killStuckProcess, trezoaplex } from '../../helpers';
 
 killStuckProcess();
 
 test('[nftModule] utility delegates can lock programmable NFTs', async (t: Test) => {
   // Given an existing PNFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftOwner = Keypair.generate();
   const nft = await createNft(mx, {
     tokenStandard: TokenStandard.ProgrammableNonFungible,

@@ -25,7 +25,7 @@ const Key = 'InsertCandyMachineItemsOperation' as const;
  * the prefixes configured in the config line settings.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .insertItems({
  *     candyMachine,
@@ -73,7 +73,7 @@ export type InsertCandyMachineItemsInput = {
   /**
    * The Signer authorized to update the candy machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -124,14 +124,14 @@ export const insertCandyMachineItemsOperationHandler: OperationHandler<InsertCan
   {
     async handle(
       operation: InsertCandyMachineItemsOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<InsertCandyMachineItemsOutput> {
       return insertCandyMachineItemsBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -157,7 +157,7 @@ export type InsertCandyMachineItemsBuilderParams = Omit<
  * the prefixes configured in the config line settings.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .insertItems({ candyMachine, items });
@@ -167,12 +167,12 @@ export type InsertCandyMachineItemsBuilderParams = Omit<
  * @category Constructors
  */
 export const insertCandyMachineItemsBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: InsertCandyMachineItemsBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const authority = params.authority ?? metaplex.identity();
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const authority = params.authority ?? trezoaplex.identity();
   const index = params.index ?? params.candyMachine.itemsLoaded;
   const { items } = params;
 
@@ -180,7 +180,7 @@ export const insertCandyMachineItemsBuilder = (
   assertAllItemConstraints(params.candyMachine, items);
 
   // Programs.
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
 
   return TransactionBuilder.make()
     .setFeePayer(payer)

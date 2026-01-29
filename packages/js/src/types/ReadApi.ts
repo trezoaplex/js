@@ -2,7 +2,7 @@
   Types specific to the ReadApi
 */
 
-import type { ConcurrentMerkleTreeAccount } from '@trezoa/spl-account-compression';
+import type { ConcurrentMerkleTreeAccount } from '@trezoa/tpl-account-compression';
 import type { Metadata } from '@/plugins';
 import type { Option } from '@/utils';
 

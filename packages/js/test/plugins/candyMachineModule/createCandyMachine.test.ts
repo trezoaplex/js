@@ -6,7 +6,7 @@ import {
   createCollectionNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -17,7 +17,7 @@ import {
   candyMachineProgram,
   defaultCandyGuardProgram,
   emptyDefaultCandyGuardSettings,
-  sol,
+  trz,
   toBigNumber,
   toDateTime,
 } from '@/index';
@@ -26,7 +26,7 @@ killStuckProcess();
 
 test('[candyMachineModule] create candy machine with minimum configuration', async (t) => {
   // Given an existing Collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
 
   // When we create a new Candy Machine with minimum configuration.
@@ -96,7 +96,7 @@ test('[candyMachineModule] create candy machine with minimum configuration', asy
 
 test('[candyMachineModule] create candy machine with maximum configuration', async (t) => {
   // Given an existing Collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionUpdateAuthority = await createWallet(mx);
   const collectionNft = await createCollectionNft(mx, {
     updateAuthority: collectionUpdateAuthority,
@@ -135,8 +135,8 @@ test('[candyMachineModule] create candy machine with maximum configuration', asy
         { address: creatorB, share: 50 },
       ],
       guards: {
-        botTax: { lamports: sol(0.01), lastInstruction: false },
-        solPayment: { amount: sol(1.5), destination: treasury },
+        botTax: { lamports: trz(0.01), lastInstruction: false },
+        solPayment: { amount: trz(1.5), destination: treasury },
       },
       groups: [
         {
@@ -199,11 +199,11 @@ test('[candyMachineModule] create candy machine with maximum configuration', asy
       guards: {
         ...emptyDefaultCandyGuardSettings,
         botTax: {
-          lamports: spokSameAmount(sol(0.01)),
+          lamports: spokSameAmount(trz(0.01)),
           lastInstruction: false,
         },
         solPayment: {
-          amount: spokSameAmount(sol(1.5)),
+          amount: spokSameAmount(trz(1.5)),
           destination: spokSamePubkey(treasury),
         },
       },
@@ -239,7 +239,7 @@ test('[candyMachineModule] create candy machine with maximum configuration', asy
 
 test('[candyMachineModule] it fails to wrap a Candy Guard if the authority is provided as a public key', async (t) => {
   // Given an existing Collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
 
   // When we create a new Candy Machine with a Candy Guard
@@ -264,7 +264,7 @@ test('[candyMachineModule] it fails to wrap a Candy Guard if the authority is pr
 
 test('[candyMachineModule] create candy machine without a candy guard', async (t) => {
   // Given an existing Collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
 
   // When we create a new Candy Machine without a Candy Guard.
@@ -290,7 +290,7 @@ test('[candyMachineModule] create candy machine without a candy guard', async (t
 
 test('[candyMachineModule] create candy machine with hidden settings', async (t) => {
   // Given an existing Collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
 
   // When we create a new Candy Machine with hidden settings.

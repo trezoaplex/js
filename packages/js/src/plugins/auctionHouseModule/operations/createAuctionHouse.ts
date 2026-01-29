@@ -33,7 +33,7 @@ const Key = 'CreateAuctionHouseOperation' as const;
  * Creates an Auction House.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .create({ sellerFeeBasisPoints: 500 }); // 5% fee
  * ```
@@ -41,7 +41,7 @@ const Key = 'CreateAuctionHouseOperation' as const;
  * Provide `auctioneerAuthority` in case you want to enable Auctioneer.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .create({ sellerFeeBasisPoints: 500, auctioneerAuthority: mx.identity().publicKey };
  * ```
@@ -108,21 +108,21 @@ export type CreateAuctionHouseInput = {
    * The Authority wallet of the Auction House.
    * It is used to sign off listings and bids in case `requiresSignOff` is true.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: PublicKey | Signer;
 
   /**
    * The account that is marked as a destination of withdrawal from the fee account.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   feeWithdrawalDestination?: PublicKey;
 
   /**
    * The account that is marked as the owner of treasury withdrawal destination.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   treasuryWithdrawalDestinationOwner?: PublicKey;
 
@@ -167,23 +167,23 @@ export const createAuctionHouseOperationHandler: OperationHandler<CreateAuctionH
   {
     async handle(
       operation: CreateAuctionHouseOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateAuctionHouseOutput> {
       const builder = createAuctionHouseBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const auctionHouse = await metaplex.auctionHouse().findByAddress(
+      const auctionHouse = await trezoaplex.auctionHouse().findByAddress(
         {
           address: output.auctionHouseAddress,
           auctioneerAuthority: operation.input.auctioneerAuthority,
@@ -224,7 +224,7 @@ export type CreateAuctionHouseBuilderContext = Omit<
  * Creates an Auction House.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .createAuctionHouse({ sellerFeeBasisPoints: 500 }) // 5% fee
@@ -234,22 +234,22 @@ export type CreateAuctionHouseBuilderContext = Omit<
  * @category Constructors
  */
 export const createAuctionHouseBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateAuctionHouseBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateAuctionHouseBuilderContext> => {
   // Data.
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const canChangeSalePrice = params.canChangeSalePrice ?? false;
   const requiresSignOff = params.requiresSignOff ?? canChangeSalePrice;
 
   // Accounts.
-  const authority = params.authority ?? metaplex.identity();
+  const authority = params.authority ?? trezoaplex.identity();
   const treasuryMint = params.treasuryMint ?? WRAPPED_SOL_MINT;
   const treasuryWithdrawalDestinationOwner =
-    params.treasuryWithdrawalDestinationOwner ?? metaplex.identity().publicKey;
+    params.treasuryWithdrawalDestinationOwner ?? trezoaplex.identity().publicKey;
   const feeWithdrawalDestination =
-    params.feeWithdrawalDestination ?? metaplex.identity().publicKey;
+    params.feeWithdrawalDestination ?? trezoaplex.identity().publicKey;
 
   // Auctioneer delegate instruction needs to be signed by authority
   if (params.auctioneerAuthority && !isSigner(authority)) {
@@ -263,7 +263,7 @@ export const createAuctionHouseBuilder = (
   }
 
   // PDAs.
-  const auctionHouse = metaplex
+  const auctionHouse = trezoaplex
     .auctionHouse()
     .pdas()
     .auctionHouse({
@@ -271,17 +271,17 @@ export const createAuctionHouseBuilder = (
       treasuryMint,
       programs,
     });
-  const auctionHouseFeeAccount = metaplex.auctionHouse().pdas().fee({
+  const auctionHouseFeeAccount = trezoaplex.auctionHouse().pdas().fee({
     auctionHouse,
     programs,
   });
-  const auctionHouseTreasury = metaplex.auctionHouse().pdas().treasury({
+  const auctionHouseTreasury = trezoaplex.auctionHouse().pdas().treasury({
     auctionHouse,
     programs,
   });
   const treasuryWithdrawalDestination = treasuryMint.equals(WRAPPED_SOL_MINT)
     ? treasuryWithdrawalDestinationOwner
-    : metaplex.tokens().pdas().associatedTokenAccount({
+    : trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: treasuryMint,
         owner: treasuryWithdrawalDestinationOwner,
         programs,
@@ -333,7 +333,7 @@ export const createAuctionHouseBuilder = (
               auctionHouse,
               authority: toPublicKey(authority as Signer),
               auctioneerAuthority,
-              ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+              ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
                 auctionHouse,
                 auctioneerAuthority,
                 programs,

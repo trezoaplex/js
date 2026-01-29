@@ -16,8 +16,8 @@ const URI_START = SYMBOL_START + MAX_SYMBOL_LENGTH + 4;
 const CREATORS_START = URI_START + MAX_URI_LENGTH + 2 + 1 + 4;
 
 export class TokenMetadataGpaBuilder extends GpaBuilder {
-  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
-    super(metaplex, programId ?? PROGRAM_ID);
+  constructor(trezoaplex: Trezoaplex, programId?: PublicKey) {
+    super(trezoaplex, programId ?? PROGRAM_ID);
   }
 
   whereKey(key: Key) {
@@ -26,8 +26,8 @@ export class TokenMetadataGpaBuilder extends GpaBuilder {
 }
 
 export class MetadataV1GpaBuilder extends TokenMetadataGpaBuilder {
-  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
-    super(metaplex, programId);
+  constructor(trezoaplex: Trezoaplex, programId?: PublicKey) {
+    super(trezoaplex, programId);
     this.whereKey(Key.MetadataV1);
   }
 

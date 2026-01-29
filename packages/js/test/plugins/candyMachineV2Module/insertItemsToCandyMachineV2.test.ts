@@ -1,5 +1,5 @@
 import test from 'tape';
-import { assertThrows, killStuckProcess, metaplex } from '../../helpers';
+import { assertThrows, killStuckProcess, trezoaplex } from '../../helpers';
 import { createCandyMachineV2 } from './helpers';
 import {
   MAX_NAME_LENGTH,
@@ -11,7 +11,7 @@ killStuckProcess();
 
 test('[candyMachineV2Module] it can add items to a candy machine', async (t) => {
   // Given an existing Candy Machine with a capacity of 100 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(100),
   });
@@ -40,7 +40,7 @@ test('[candyMachineV2Module] it can add items to a candy machine', async (t) => 
 
 test('[candyMachineV2Module] it cannot add items that would make the candy machine exceed the maximum capacity', async (t) => {
   // Given an existing Candy Machine with a capacity of 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(2),
   });
@@ -62,7 +62,7 @@ test('[candyMachineV2Module] it cannot add items that would make the candy machi
 
 test('[candyMachineV2Module] it cannot add items once the candy machine is fully loaded', async (t) => {
   // Given an existing Candy Machine with 2 items loaded and a capacity of 2 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(2),
     items: [
@@ -84,7 +84,7 @@ test('[candyMachineV2Module] it cannot add items once the candy machine is fully
 
 test('[candyMachineV2Module] it cannot add items if either of them have a name or URI that is too long', async (t) => {
   // Given an existing Candy Machine.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx);
 
   // When we try to add items that are too long.
@@ -111,7 +111,7 @@ test('[candyMachineV2Module] it cannot add items if either of them have a name o
 
 test('[candyMachineV2Module] it can add items to a custom offset and override existing items', async (t) => {
   // Given an existing Candy Machine with 2 items loaded and capacity of 3 items.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachineV2(mx, {
     itemsAvailable: toBigNumber(3),
     items: [

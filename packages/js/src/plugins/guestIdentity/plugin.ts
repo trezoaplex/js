@@ -5,7 +5,7 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const guestIdentity = (publicKey?: PublicKey): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    metaplex.identity().setDriver(new GuestIdentityDriver(publicKey));
+  install(trezoaplex: Trezoaplex) {
+    trezoaplex.identity().setDriver(new GuestIdentityDriver(publicKey));
   },
 });

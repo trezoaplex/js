@@ -31,7 +31,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class TokenBuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   // -----------------
   // Create
@@ -42,7 +42,7 @@ export class TokenBuildersClient {
     input: CreateMintBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createMintBuilder(this.metaplex, input, options);
+    return createMintBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createTokenBuilder} */
@@ -50,7 +50,7 @@ export class TokenBuildersClient {
     input: CreateTokenBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createTokenBuilder(this.metaplex, input, options);
+    return createTokenBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createTokenIfMissingBuilder} @internal */
@@ -58,7 +58,7 @@ export class TokenBuildersClient {
     input: CreateTokenIfMissingBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createTokenIfMissingBuilder(this.metaplex, input, options);
+    return createTokenIfMissingBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createTokenWithMintBuilder} */
@@ -66,7 +66,7 @@ export class TokenBuildersClient {
     input: CreateTokenWithMintBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createTokenWithMintBuilder(this.metaplex, input, options);
+    return createTokenWithMintBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -75,12 +75,12 @@ export class TokenBuildersClient {
 
   /** {@inheritDoc mintTokensBuilder} */
   mint(input: MintTokensBuilderParams, options?: TransactionBuilderOptions) {
-    return mintTokensBuilder(this.metaplex, input, options);
+    return mintTokensBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc sendTokensBuilder} */
   send(input: SendTokensBuilderParams, options?: TransactionBuilderOptions) {
-    return sendTokensBuilder(this.metaplex, input, options);
+    return sendTokensBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc freezeTokensBuilder} */
@@ -88,12 +88,12 @@ export class TokenBuildersClient {
     input: FreezeTokensBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return freezeTokensBuilder(this.metaplex, input, options);
+    return freezeTokensBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc thawTokensBuilder} */
   thaw(input: ThawTokensBuilderParams, options?: TransactionBuilderOptions) {
-    return thawTokensBuilder(this.metaplex, input, options);
+    return thawTokensBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -105,7 +105,7 @@ export class TokenBuildersClient {
     input: ApproveTokenDelegateAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return approveTokenDelegateAuthorityBuilder(this.metaplex, input, options);
+    return approveTokenDelegateAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc revokeTokenDelegateAuthorityBuilder} */
@@ -113,6 +113,6 @@ export class TokenBuildersClient {
     input: RevokeTokenDelegateAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return revokeTokenDelegateAuthorityBuilder(this.metaplex, input, options);
+    return revokeTokenDelegateAuthorityBuilder(this.trezoaplex, input, options);
   }
 }

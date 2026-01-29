@@ -191,10 +191,10 @@ export class TransactionBuilder<C extends object = object> {
   }
 
   async sendAndConfirm(
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     confirmOptions?: ConfirmOptions
   ): Promise<{ response: SendAndConfirmTransactionResponse } & C> {
-    const response = await metaplex
+    const response = await trezoaplex
       .rpc()
       .sendAndConfirmTransaction(this, confirmOptions);
 

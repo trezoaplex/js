@@ -9,14 +9,14 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 
 killStuckProcess();
 
 test('[nftModule] it can revoke a collection delegate', async (t: Test) => {
   // Given an existing NFT with an approved collection delegate.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
   const collectionDelegate = Keypair.generate();
   await mx.nfts().delegate({
@@ -57,7 +57,7 @@ test('[nftModule] it can revoke a collection delegate', async (t: Test) => {
 
 test('[nftModule] a collection delegate can revoke itself', async (t: Test) => {
   // Given an existing NFT with an approved collection delegate.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
   const collectionDelegate = Keypair.generate();
   await mx.nfts().delegate({
@@ -99,7 +99,7 @@ test('[nftModule] a collection delegate can revoke itself', async (t: Test) => {
 
 test('[nftModule] it can revoke a transfer delegate', async (t: Test) => {
   // Given an existing NFT with an approved transfer delegate.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftOwner = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: nftOwner.publicKey,
@@ -144,7 +144,7 @@ test('[nftModule] it can revoke a transfer delegate', async (t: Test) => {
 
 test('[nftModule] a transfer delegate cannot revoke itself', async (t: Test) => {
   // Given an existing NFT with an approved transfer delegate.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftOwner = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: nftOwner.publicKey,

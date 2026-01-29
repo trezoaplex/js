@@ -15,14 +15,14 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class SystemBuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** {@inheritDoc createAccountBuilder} */
   createAccount(
     input: CreateAccountBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createAccountBuilder(this.metaplex, input, options);
+    return createAccountBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc transferSolBuilder} */
@@ -30,6 +30,6 @@ export class SystemBuildersClient {
     input: TransferSolBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return transferSolBuilder(this.metaplex, input, options);
+    return transferSolBuilder(this.trezoaplex, input, options);
   }
 }

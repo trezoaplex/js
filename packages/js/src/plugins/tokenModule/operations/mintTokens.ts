@@ -25,7 +25,7 @@ const Key = 'MintTokensOperation' as const;
  * Mint tokens to an account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .tokens()
  *   .mint({
  *     mintAddress,
@@ -63,7 +63,7 @@ export type MintTokensInput = {
   /**
    * The owner of the token account to mint to.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   toOwner?: PublicKey;
 
@@ -85,7 +85,7 @@ export type MintTokensInput = {
    * This may be provided as a PublicKey if and only if
    * the `multiSigners` parameter is provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   mintAuthority?: PublicKey | Signer;
 
@@ -114,37 +114,37 @@ export const mintTokensOperationHandler: OperationHandler<MintTokensOperation> =
   {
     async handle(
       operation: MintTokensOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MintTokensOutput> {
       const { programs, confirmOptions } = scope;
       const {
         mintAddress,
-        toOwner = metaplex.identity().publicKey,
+        toOwner = trezoaplex.identity().publicKey,
         toToken,
       } = operation.input;
 
       const destination =
         toToken ??
-        metaplex.tokens().pdas().associatedTokenAccount({
+        trezoaplex.tokens().pdas().associatedTokenAccount({
           mint: mintAddress,
           owner: toOwner,
           programs,
         });
       const destinationAddress = toPublicKey(destination);
-      const destinationAccountExists = await metaplex
+      const destinationAccountExists = await trezoaplex
         .rpc()
         .accountExists(destinationAddress);
       scope.throwIfCanceled();
 
       const builder = await mintTokensBuilder(
-        metaplex,
+        trezoaplex,
         { ...operation.input, toTokenExists: destinationAccountExists },
         scope
       );
       scope.throwIfCanceled();
 
-      return builder.sendAndConfirm(metaplex, confirmOptions);
+      return builder.sendAndConfirm(trezoaplex, confirmOptions);
     },
   };
 
@@ -185,7 +185,7 @@ export type MintTokensBuilderParams = Omit<
  * Mint tokens to an account.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .tokens()
  *   .builders()
  *   .mint({
@@ -199,18 +199,18 @@ export type MintTokensBuilderParams = Omit<
  * @category Constructors
  */
 export const mintTokensBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: MintTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     amount,
-    toOwner = metaplex.identity().publicKey,
+    toOwner = trezoaplex.identity().publicKey,
     toToken,
     toTokenExists = true,
-    mintAuthority = metaplex.identity(),
+    mintAuthority = trezoaplex.identity(),
     multiSigners = [],
   } = params;
 
@@ -218,10 +218,10 @@ export const mintTokensBuilder = async (
     ? [mintAuthority.publicKey, [mintAuthority]]
     : [mintAuthority, multiSigners];
 
-  const tokenProgram = metaplex.programs().getToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
   const destination =
     toToken ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: toOwner,
       programs,
@@ -232,7 +232,7 @@ export const mintTokensBuilder = async (
 
       // Create token account if missing.
       .add(
-        await metaplex
+        await trezoaplex
           .tokens()
           .builders()
           .createTokenIfMissing(

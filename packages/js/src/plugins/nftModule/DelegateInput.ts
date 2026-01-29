@@ -48,7 +48,7 @@ export type DelegateInputWithData<T extends PublicKey | Signer = PublicKey> =
 export const parseTokenMetadataDelegateInput = <
   T extends PublicKey | Signer = PublicKey
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   mint: PublicKey,
   input: DelegateInput<T>,
   programs?: Program[]
@@ -64,7 +64,7 @@ export const parseTokenMetadataDelegateInput = <
       isTokenDelegate: false,
       delegate: input.delegate,
       approver: input.updateAuthority,
-      delegateRecord: metaplex
+      delegateRecord: trezoaplex
         .nfts()
         .pdas()
         .metadataDelegateRecord({
@@ -81,7 +81,7 @@ export const parseTokenMetadataDelegateInput = <
 
   const tokenAccount =
     input.token ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint,
       owner: input.owner,
       programs,
@@ -90,7 +90,7 @@ export const parseTokenMetadataDelegateInput = <
     isTokenDelegate: true,
     delegate: input.delegate,
     approver: input.owner,
-    delegateRecord: metaplex.nfts().pdas().tokenRecord({
+    delegateRecord: trezoaplex.nfts().pdas().tokenRecord({
       mint,
       token: tokenAccount,
       programs,

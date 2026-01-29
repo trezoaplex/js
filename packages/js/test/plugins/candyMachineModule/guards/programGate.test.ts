@@ -5,14 +5,14 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
 import {
   toBigNumber,
   PublicKey,
   NftWithToken,
-  sol,
+  trz,
   isEqualToAmount,
   TransactionBuilder,
 } from '@/index';
@@ -25,7 +25,7 @@ const MEMO_PROGRAM_ID = new PublicKey(
 
 test('[candyMachineModule] programGate guard: it allows minting with specified program in transaction', async (t) => {
   // Given a loaded Candy Machine with a programGate guard allowing the memo program.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
@@ -64,7 +64,7 @@ test('[candyMachineModule] programGate guard: it allows minting with specified p
 
 test('[candyMachineModule] programGate guard: it forbids minting with unspecified program in transaction', async (t) => {
   // Given a loaded Candy Machine with a programGate guard allowing no additional programs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
@@ -98,7 +98,7 @@ test('[candyMachineModule] programGate guard: it forbids minting with unspecifie
 test('[candyMachineModule] programGate guard: it forbids candy machine creation with more than 5 specified programs', async (t) => {
   // When we try to create a Candy Machine with a
   // programGate guard allowing more than 5 programs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const promise = createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
@@ -116,13 +116,13 @@ test('[candyMachineModule] programGate guard: it forbids candy machine creation 
 test('[candyMachineModule] programGate guard with bot tax: it charges a bot tax when minting with unspecified program in transaction', async (t) => {
   // Given a loaded Candy Machine with a botTax guard
   // and a programGate guard allowing no additional programs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: false,
       },
       programGate: {
@@ -154,7 +154,7 @@ test('[candyMachineModule] programGate guard with bot tax: it charges a bot tax 
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

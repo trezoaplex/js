@@ -20,7 +20,7 @@ const Key = 'UploadMetadataOperation' as const;
  * Uploads a JSON Metadata object to the current storage provider.
  *
  * ```ts
- * const { uri } = await metaplex
+ * const { uri } = await trezoaplex
  *   .nfts()
  *   .uploadMetadata({
  *     name: "My NFT",
@@ -77,16 +77,16 @@ export const uploadMetadataOperationHandler: OperationHandler<UploadMetadataOper
   {
     handle: async (
       operation: UploadMetadataOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UploadMetadataOutput> => {
       const rawMetadata = operation.input;
       const files = getAssetsFromJsonMetadata(rawMetadata);
-      const assetUris = await metaplex.storage().uploadAll(files);
+      const assetUris = await trezoaplex.storage().uploadAll(files);
       scope.throwIfCanceled();
 
       const metadata = replaceAssetsWithUris(rawMetadata, assetUris);
-      const uri = await metaplex.storage().uploadJson(metadata);
+      const uri = await trezoaplex.storage().uploadJson(metadata);
 
       return { uri, metadata, assetUris };
     },

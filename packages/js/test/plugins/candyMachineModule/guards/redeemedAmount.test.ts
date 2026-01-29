@@ -3,20 +3,20 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import {
   assertMintingWasSuccessful,
   createCandyMachine,
   SEQUENTIAL_ITEM_SETTINGS,
 } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber } from '@/index';
+import { isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] redeemedAmount guard: it allows minting until a threshold of NFTs have been redeemed', async (t) => {
   // Given a loaded Candy Machine with a redeemedAmount guard with a threshold of 1 NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -52,7 +52,7 @@ test('[candyMachineModule] redeemedAmount guard: it allows minting until a thres
 
 test('[candyMachineModule] redeemedAmount guard: it forbids minting once the redeemed threshold has been reached', async (t) => {
   // Given a loaded Candy Machine with a redeemedAmount guard with a threshold of 1 NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -97,7 +97,7 @@ test('[candyMachineModule] redeemedAmount guard: it forbids minting once the red
 test('[candyMachineModule] redeemedAmount guard with bot tax: it charges a bot tax when trying to mint once the threshold has been reached', async (t) => {
   // Given a loaded Candy Machine with a bot tax guard
   // and a redeemedAmount guard with a threshold of 1 NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -107,7 +107,7 @@ test('[candyMachineModule] redeemedAmount guard with bot tax: it charges a bot t
     ],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       redeemedAmount: {
@@ -141,7 +141,7 @@ test('[candyMachineModule] redeemedAmount guard with bot tax: it charges a bot t
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

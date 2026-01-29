@@ -9,14 +9,14 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 
 killStuckProcess();
 
 test('[nftModule] it can approve a collection delegate', async (t: Test) => {
   // Given an existing NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx);
 
   // When we approve a new collection delegate authority.
@@ -45,7 +45,7 @@ test('[nftModule] it can approve a collection delegate', async (t: Test) => {
 
 test('[nftModule] it can approve a transfer delegate', async (t: Test) => {
   // Given an existing PNFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftOwner = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: nftOwner.publicKey,
@@ -83,7 +83,7 @@ test('[nftModule] it can approve a transfer delegate', async (t: Test) => {
 
 test('[nftModule] it cannot approve a transfer delegate without data', async (t: Test) => {
   // Given an existing NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftOwner = Keypair.generate();
   const nft = await createNft(mx, {
     tokenOwner: nftOwner.publicKey,

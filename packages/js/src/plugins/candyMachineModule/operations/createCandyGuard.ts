@@ -24,13 +24,13 @@ const Key = 'CreateCandyGuardOperation' as const;
  * Creates a new Candy Guard account with the provided settings.
  *
  * ```ts
- * const { candyGuard } = await metaplex
+ * const { candyGuard } = await trezoaplex
  *   .candyMachines()
  *   .createCandyGuard({
  *     guards: {
  *       startDate: { date: toDateTime('2022-09-05T20:00:00.000Z') },
- *       solPayment: { amount: sol(1.5), },
- *       botTax: { lamports: sol(0.01), lastInstruction: true },
+ *       solPayment: { amount: trz(1.5), },
+ *       botTax: { lamports: trz(0.01), lastInstruction: true },
  *     },
  *   };
  * ```
@@ -76,7 +76,7 @@ export type CreateCandyGuardInput<
   /**
    * The authority that will be allowed to update the Candy Guard.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   authority?: PublicKey;
 
@@ -131,23 +131,23 @@ export const createCandyGuardOperationHandler: OperationHandler<CreateCandyGuard
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: CreateCandyGuardOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateCandyGuardOutput<T>> {
       const builder = createCandyGuardBuilder<T>(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const candyGuard = await metaplex
+      const candyGuard = await trezoaplex
         .candyMachines()
         .findCandyGuardByBaseAddress<T>(
           { address: output.base.publicKey },
@@ -186,14 +186,14 @@ export type CreateCandyGuardBuilderContext = Omit<
  * Creates a new Candy Guard account with the provided settings.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .createCandyGuard({
  *     guards: {
  *       startDate: { date: toDateTime('2022-09-05T20:00:00.000Z') },
- *       solPayment: { amount: sol(1.5), },
- *       botTax: { lamports: sol(0.01), lastInstruction: true },
+ *       solPayment: { amount: trz(1.5), },
+ *       botTax: { lamports: trz(0.01), lastInstruction: true },
  *     },
  *   });
  * ```
@@ -204,20 +204,20 @@ export type CreateCandyGuardBuilderContext = Omit<
 export const createCandyGuardBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateCandyGuardBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateCandyGuardBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const base = params.base ?? Keypair.generate();
-  const authority = params.authority ?? metaplex.identity().publicKey;
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
-  const candyGuard = metaplex.candyMachines().pdas().candyGuard({
+  const authority = params.authority ?? trezoaplex.identity().publicKey;
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
+  const candyGuard = trezoaplex.candyMachines().pdas().candyGuard({
     base: base.publicKey,
     programs,
   });
 
-  const serializedSettings = metaplex
+  const serializedSettings = trezoaplex
     .candyMachines()
     .guards()
     .serializeSettings<T>(params.guards, params.groups ?? [], programs);

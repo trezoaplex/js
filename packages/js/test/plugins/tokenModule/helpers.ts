@@ -21,17 +21,17 @@ export const assertTokenHasAmount = (
 
 export const assertRefreshedTokenHasAmount = async (
   t: Test,
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   token: Token | TokenWithMint,
   amount: SplTokenAmount
 ) => {
-  const refreshedToken = await refreshToken(metaplex, token);
+  const refreshedToken = await refreshToken(trezoaplex, token);
   assertTokenHasAmount(t, refreshedToken, amount);
 };
 
 export const refreshToken = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   token: Token | TokenWithMint
 ) => {
-  return metaplex.tokens().findTokenByAddress({ address: token.address });
+  return trezoaplex.tokens().findTokenByAddress({ address: token.address });
 };

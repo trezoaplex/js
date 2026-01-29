@@ -20,7 +20,7 @@ const Key = 'LoadBidOperation' as const;
  * Transforms a `LazyBid` model into a `Bid` model.
  *
  * ```ts
- * const bid = await metaplex
+ * const bid = await trezoaplex
  *   .auctionHouse()
  *   .loadBid({ lazyBid };
  * ```
@@ -59,7 +59,7 @@ export type LoadBidInput = {
 export const loadBidOperationHandler: OperationHandler<LoadBidOperation> = {
   handle: async (
     operation: LoadBidOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const { lazyBid, loadJsonMetadata = true } = operation.input;
@@ -71,7 +71,7 @@ export const loadBidOperationHandler: OperationHandler<LoadBidOperation> = {
     };
 
     if (lazyBid.tokenAddress) {
-      const asset = await metaplex
+      const asset = await trezoaplex
         .nfts()
         .findByToken({ token: lazyBid.tokenAddress, loadJsonMetadata }, scope);
       scope.throwIfCanceled();
@@ -89,7 +89,7 @@ export const loadBidOperationHandler: OperationHandler<LoadBidOperation> = {
         tokens: amount(lazyBid.tokens, asset.mint.currency),
       };
     }
-    const asset = await metaplex
+    const asset = await trezoaplex
       .nfts()
       .findByMetadata(
         { metadata: lazyBid.metadataAddress, loadJsonMetadata },

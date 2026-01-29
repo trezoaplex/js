@@ -21,7 +21,7 @@ const Key = 'ApproveNftCollectionAuthorityOperation' as const;
  * Approves a new collection authority.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .approveCollectionAuthority({
  *     mintAddress,
@@ -59,7 +59,7 @@ export type ApproveNftCollectionAuthorityInput = {
   /**
    * The update authority of the NFT or SFT as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   updateAuthority?: Signer;
 };
@@ -81,14 +81,14 @@ export const approveNftCollectionAuthorityOperationHandler: OperationHandler<App
   {
     handle: async (
       operation: ApproveNftCollectionAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ApproveNftCollectionAuthorityOutput> => {
       return approveNftCollectionAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -112,7 +112,7 @@ export type ApproveNftCollectionAuthorityBuilderParams = Omit<
  * Approves a new collection authority.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .approveCollectionAuthority({
@@ -125,27 +125,27 @@ export type ApproveNftCollectionAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const approveNftCollectionAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: ApproveNftCollectionAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
     collectionAuthority,
-    updateAuthority = metaplex.identity(),
+    updateAuthority = trezoaplex.identity(),
   } = params;
 
   // Programs.
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const collectionAuthorityRecord = metaplex
+  const collectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({

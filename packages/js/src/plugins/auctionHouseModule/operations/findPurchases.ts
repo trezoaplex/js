@@ -30,22 +30,22 @@ const Key = 'FindPurchasesOperation' as const;
  *
  * ```ts
  * // Find all purchases in an Auction House.
- * const purchases = await metaplex
+ * const purchases = await trezoaplex
  *   .auctionHouse()
  *   .findPurchases({ auctionHouse });
  *
  * // Find purchases by buyer and mint.
- * const purchases = await metaplex
+ * const purchases = await trezoaplex
  *   .auctionHouse()
  *   .findPurchases({ auctionHouse, buyer, mint });
  *
  * // Find purchases by metadata.
- * const purchases = await metaplex
+ * const purchases = await trezoaplex
  *   .auctionHouse()
  *   .findPurchases({ auctionHouse, metadata });
  *
  * // Find purchases by seller and buyer.
- * const purchases = await metaplex
+ * const purchases = await trezoaplex
  *   .auctionHouse()
  *   .findPurchases({ auctionHouse, seller, buyer });
  * ```
@@ -103,16 +103,16 @@ export const findPurchasesOperationHandler: OperationHandler<FindPurchasesOperat
   {
     handle: async (
       operation: FindPurchasesOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindPurchasesOutput> => {
       const { programs, commitment } = scope;
       const { auctionHouse, buyer, seller, metadata, mint } = operation.input;
 
-      const auctionHouseProgram = metaplex.programs().getAuctionHouse(programs);
+      const auctionHouseProgram = trezoaplex.programs().getAuctionHouse(programs);
 
       let purchaseQuery = new PurchaseReceiptGpaBuilder(
-        metaplex,
+        trezoaplex,
         auctionHouseProgram.address
       )
         .mergeConfig({ commitment })
@@ -136,7 +136,7 @@ export const findPurchasesOperationHandler: OperationHandler<FindPurchasesOperat
 
       if (mint) {
         purchaseQuery = purchaseQuery.whereMetadata(
-          metaplex.nfts().pdas().metadata({ mint, programs })
+          trezoaplex.nfts().pdas().metadata({ mint, programs })
         );
       }
 

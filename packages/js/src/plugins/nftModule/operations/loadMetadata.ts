@@ -18,7 +18,7 @@ const Key = 'LoadMetadataOperation' as const;
  * Transforms a `Metadata` model into a `Nft` or `Sft` model.
  *
  * ```ts
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .load({ metadata };
  * ```
@@ -94,12 +94,12 @@ export const loadMetadataOperationHandler: OperationHandler<LoadMetadataOperatio
   {
     handle: async (
       operation: LoadMetadataOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<LoadMetadataOutput> => {
       const { metadata, loadJsonMetadata = true } = operation.input;
 
-      let nftOrSft = await metaplex.nfts().findByMint(
+      let nftOrSft = await trezoaplex.nfts().findByMint(
         {
           ...operation.input,
           mintAddress: metadata.mintAddress,

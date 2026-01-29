@@ -21,7 +21,7 @@ const Key = 'RevokeNftUseAuthorityOperation' as const;
  * Revokes an existing use authority.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .revokeUseAuthority({ mintAddress, user };
  * ```
@@ -56,7 +56,7 @@ export type RevokeNftUseAuthorityInput = {
   /**
    * The owner of the NFT or SFT as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   owner?: Signer;
 
@@ -87,14 +87,14 @@ export const revokeNftUseAuthorityOperationHandler: OperationHandler<RevokeNftUs
   {
     handle: async (
       operation: RevokeNftUseAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<RevokeNftUseAuthorityOutput> => {
       return revokeNftUseAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -118,7 +118,7 @@ export type RevokeNftUseAuthorityBuilderParams = Omit<
  * Revokes an existing use authority.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .revokeUseAuthority({ mintAddress, user });
@@ -128,31 +128,31 @@ export type RevokeNftUseAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const revokeNftUseAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: RevokeNftUseAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { mintAddress, user, owner = metaplex.identity() } = params;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { mintAddress, user, owner = trezoaplex.identity() } = params;
 
   // Programs.
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const useAuthorityRecord = metaplex.nfts().pdas().useAuthorityRecord({
+  const useAuthorityRecord = trezoaplex.nfts().pdas().useAuthorityRecord({
     mint: mintAddress,
     useAuthority: user,
     programs,
   });
   const ownerTokenAddress =
     params.ownerTokenAddress ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: owner.publicKey,
       programs,

@@ -18,7 +18,7 @@ const Key = 'FindPurchaseByTradeStateOperation' as const;
  * Finds a Purchase by its trade state address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findPurchaseByTradeState({ sellerTradeState, buyerTradeState, auctionHouse };
  * ```
@@ -69,17 +69,17 @@ export const findPurchaseByTradeStateOperationHandler: OperationHandler<FindPurc
   {
     handle: async (
       operation: FindPurchaseByTradeStateOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { sellerTradeState, buyerTradeState } = operation.input;
-      const receiptAddress = metaplex.auctionHouse().pdas().purchaseReceipt({
+      const receiptAddress = trezoaplex.auctionHouse().pdas().purchaseReceipt({
         listingTradeState: sellerTradeState,
         bidTradeState: buyerTradeState,
         programs: scope.programs,
       });
 
-      return metaplex
+      return trezoaplex
         .auctionHouse()
         .findPurchaseByReceipt({ receiptAddress, ...operation.input }, scope);
     },

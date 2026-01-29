@@ -57,7 +57,7 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  * */
 export class NftBuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   // -----------------
   // Create, Update and Delete
@@ -65,7 +65,7 @@ export class NftBuildersClient {
 
   /** {@inheritDoc createNftBuilder} */
   create(input: CreateNftBuilderParams, options?: TransactionBuilderOptions) {
-    return createNftBuilder(this.metaplex, input, options);
+    return createNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc createSftBuilder} */
@@ -73,7 +73,7 @@ export class NftBuildersClient {
     input: CreateSftBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createSftBuilder(this.metaplex, input, options);
+    return createSftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc printNewEditionBuilder} */
@@ -81,17 +81,17 @@ export class NftBuildersClient {
     input: PrintNewEditionBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return printNewEditionBuilder(this.metaplex, input, options);
+    return printNewEditionBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateNftBuilder} */
   update(input: UpdateNftBuilderParams, options?: TransactionBuilderOptions) {
-    return updateNftBuilder(this.metaplex, input, options);
+    return updateNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc deleteNftBuilder} */
   delete(input: DeleteNftBuilderParams, options?: TransactionBuilderOptions) {
-    return deleteNftBuilder(this.metaplex, input, options);
+    return deleteNftBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -103,7 +103,7 @@ export class NftBuildersClient {
     input: ApproveNftDelegateBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return approveNftDelegateBuilder(this.metaplex, input, options);
+    return approveNftDelegateBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc revokeNftDelegateBuilder} */
@@ -111,7 +111,7 @@ export class NftBuildersClient {
     input: RevokeNftDelegateBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return revokeNftDelegateBuilder(this.metaplex, input, options);
+    return revokeNftDelegateBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -120,7 +120,7 @@ export class NftBuildersClient {
 
   /** {@inheritDoc useNftBuilder} */
   use(input: UseNftBuilderParams, options?: TransactionBuilderOptions) {
-    return useNftBuilder(this.metaplex, input, options);
+    return useNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc approveNftUseAuthorityBuilder} */
@@ -128,7 +128,7 @@ export class NftBuildersClient {
     input: ApproveNftUseAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return approveNftUseAuthorityBuilder(this.metaplex, input, options);
+    return approveNftUseAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc revokeNftUseAuthorityBuilder} */
@@ -136,7 +136,7 @@ export class NftBuildersClient {
     input: RevokeNftUseAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return revokeNftUseAuthorityBuilder(this.metaplex, input, options);
+    return revokeNftUseAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -148,7 +148,7 @@ export class NftBuildersClient {
     input: VerifyNftCreatorBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return verifyNftCreatorBuilder(this.metaplex, input, options);
+    return verifyNftCreatorBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc unverifyNftCreatorBuilder} */
@@ -156,7 +156,7 @@ export class NftBuildersClient {
     input: UnverifyNftCreatorBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return unverifyNftCreatorBuilder(this.metaplex, input, options);
+    return unverifyNftCreatorBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -168,7 +168,7 @@ export class NftBuildersClient {
     input: VerifyNftCollectionBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return verifyNftCollectionBuilder(this.metaplex, input, options);
+    return verifyNftCollectionBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc unverifyNftCollectionBuilder} */
@@ -176,7 +176,7 @@ export class NftBuildersClient {
     input: UnverifyNftCollectionBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return unverifyNftCollectionBuilder(this.metaplex, input, options);
+    return unverifyNftCollectionBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc approveNftCollectionAuthorityBuilder} */
@@ -184,7 +184,7 @@ export class NftBuildersClient {
     input: ApproveNftCollectionAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return approveNftCollectionAuthorityBuilder(this.metaplex, input, options);
+    return approveNftCollectionAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc revokeNftCollectionAuthorityBuilder} */
@@ -192,7 +192,7 @@ export class NftBuildersClient {
     input: RevokeNftCollectionAuthorityBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return revokeNftCollectionAuthorityBuilder(this.metaplex, input, options);
+    return revokeNftCollectionAuthorityBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc migrateToSizedCollectionNftBuilder} */
@@ -200,7 +200,7 @@ export class NftBuildersClient {
     input: MigrateToSizedCollectionNftBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return migrateToSizedCollectionNftBuilder(this.metaplex, input, options);
+    return migrateToSizedCollectionNftBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -209,12 +209,12 @@ export class NftBuildersClient {
 
   /** {@inheritDoc lockNftBuilder} */
   lock(input: LockNftBuilderParams, options?: TransactionBuilderOptions) {
-    return lockNftBuilder(this.metaplex, input, options);
+    return lockNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc unlockNftBuilder} */
   unlock(input: UnlockNftBuilderParams, options?: TransactionBuilderOptions) {
-    return unlockNftBuilder(this.metaplex, input, options);
+    return unlockNftBuilder(this.trezoaplex, input, options);
   }
 
   // -----------------
@@ -223,7 +223,7 @@ export class NftBuildersClient {
 
   /** {@inheritDoc mintNftBuilder} */
   mint(input: MintNftBuilderParams, options?: TransactionBuilderOptions) {
-    return mintNftBuilder(this.metaplex, input, options);
+    return mintNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc transferNftBuilder} */
@@ -231,7 +231,7 @@ export class NftBuildersClient {
     input: TransferNftBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return transferNftBuilder(this.metaplex, input, options);
+    return transferNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc freezeDelegatedNftBuilder} */
@@ -239,7 +239,7 @@ export class NftBuildersClient {
     input: FreezeDelegatedNftBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return freezeDelegatedNftBuilder(this.metaplex, input, options);
+    return freezeDelegatedNftBuilder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc thawDelegatedNftBuilder} */
@@ -247,6 +247,6 @@ export class NftBuildersClient {
     input: ThawDelegatedNftBuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return thawDelegatedNftBuilder(this.metaplex, input, options);
+    return thawDelegatedNftBuilder(this.trezoaplex, input, options);
   }
 }

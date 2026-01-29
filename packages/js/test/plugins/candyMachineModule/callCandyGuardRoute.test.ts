@@ -3,16 +3,16 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../helpers';
 import { createCandyMachine } from './helpers';
-import { getMerkleProof, getMerkleRoot, sol } from '@/index';
+import { getMerkleProof, getMerkleRoot, trz } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] it can call the route instruction of a specific guard', async (t) => {
   // Given a Candy Machine with an allowList guard which supports the route instruction.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowedWallets = [
     payer.publicKey.toBase58(),
@@ -58,7 +58,7 @@ test('[candyMachineModule] it can call the route instruction of a specific guard
 
 test('[candyMachineModule] it can call the route instruction of a specific guard on a group', async (t) => {
   // Given a Candy Machine with two allowList guards which supports the route instruction.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const allowedWalletsA = [
     payer.publicKey.toBase58(),
@@ -132,12 +132,12 @@ test('[candyMachineModule] it can call the route instruction of a specific guard
 
 test('[candyMachineModule] it fails to call the route instruction of a guard that does not support it', async (t) => {
   // Given a Candy Machine with a botTax guard which does not supports the route instruction.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
       botTax: {
         lastInstruction: true,
-        lamports: sol(0.1),
+        lamports: trz(0.1),
       },
     },
   });
@@ -155,7 +155,7 @@ test('[candyMachineModule] it fails to call the route instruction of a guard tha
 
 test('[candyMachineModule] it fails to call the route instruction on a Candy Machine with no Candy Guard account', async (t) => {
   // Given a Candy Machine without a Candy Guard account.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     withoutCandyGuard: true,
   });
@@ -176,7 +176,7 @@ test('[candyMachineModule] it fails to call the route instruction on a Candy Mac
 
 test('[candyMachineModule] it fails if no group label is provided on Candy Machines using groups', async (t) => {
   // Given a Candy Machine using guard groups.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     groups: [
       {
@@ -204,7 +204,7 @@ test('[candyMachineModule] it fails if no group label is provided on Candy Machi
 
 test('[candyMachineModule] it fails if a group label is provided on Candy Machines not using groups', async (t) => {
   // Given a Candy Machine not using guard groups.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     guards: {
       allowList: { merkleRoot: getMerkleRoot(['a']) },
@@ -229,7 +229,7 @@ test('[candyMachineModule] it fails if a group label is provided on Candy Machin
 test('[candyMachineModule] it fails if the guard is not enabled on the resolved guards', async (t) => {
   // Given a Candy Machine with two guard groups such that
   // group A has the allowList guard enabled and group B does not.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine } = await createCandyMachine(mx, {
     groups: [
       {

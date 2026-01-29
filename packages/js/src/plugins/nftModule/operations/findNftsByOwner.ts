@@ -19,7 +19,7 @@ const Key = 'FindNftsByOwnerOperation' as const;
  * Finds multiple NFTs and SFTs by a given owner.
  *
  * ```ts
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .findAllByOwner({ owner };
  * ```
@@ -63,21 +63,21 @@ export const findNftsByOwnerOperationHandler: OperationHandler<FindNftsByOwnerOp
   {
     handle: async (
       operation: FindNftsByOwnerOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftsByOwnerOutput> => {
       const { programs } = scope;
       const { owner } = operation.input;
 
-      const tokenProgram = metaplex.programs().getToken(programs);
-      const mints = await new TokenGpaBuilder(metaplex, tokenProgram.address)
+      const tokenProgram = trezoaplex.programs().getToken(programs);
+      const mints = await new TokenGpaBuilder(trezoaplex, tokenProgram.address)
         .selectMint()
         .whereOwner(owner)
         .whereAmount(1)
         .getDataAsPublicKeys();
       scope.throwIfCanceled();
 
-      const nfts = await metaplex.nfts().findAllByMintList({ mints }, scope);
+      const nfts = await trezoaplex.nfts().findAllByMintList({ mints }, scope);
       scope.throwIfCanceled();
 
       return nfts.filter((nft): nft is Metadata | Nft | Sft => nft !== null);

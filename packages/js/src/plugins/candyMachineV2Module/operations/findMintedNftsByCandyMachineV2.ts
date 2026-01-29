@@ -19,7 +19,7 @@ const Key = 'FindMintedNftsByCandyMachineV2Operation' as const;
  * Find all minted NFTs from a given Candy Machine address.
  *
  * ```ts
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .candyMachinesV2()
  *   .findMintedNfts({ candyMachine };
  * ```
@@ -70,7 +70,7 @@ export const findMintedNftsByCandyMachineV2OperationHandler: OperationHandler<Fi
   {
     handle: async (
       operation: FindMintedNftsByCandyMachineV2Operation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { candyMachine, version = 2 } = operation.input;
@@ -79,7 +79,7 @@ export const findMintedNftsByCandyMachineV2OperationHandler: OperationHandler<Fi
           ? findCandyMachineV2CreatorPda(candyMachine)
           : candyMachine;
 
-      const mintedNfts = await metaplex
+      const mintedNfts = await trezoaplex
         .nfts()
         .findAllByCreator({ creator: firstCreator, position: 1 }, scope);
 

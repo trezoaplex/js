@@ -64,7 +64,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
 export const auctionHouseModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Auction House Program.
     const auctionHouseProgram = {
       name: 'AuctionHouseProgram',
@@ -72,15 +72,15 @@ export const auctionHouseModule = (): TrezoaplexPlugin => ({
       errorResolver: (error: ErrorWithLogs) =>
         cusper.errorFromProgramLogs(error.logs, false),
     };
-    metaplex.programs().register(auctionHouseProgram);
-    metaplex.programs().getAuctionHouse = function (
+    trezoaplex.programs().register(auctionHouseProgram);
+    trezoaplex.programs().getAuctionHouse = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
       return this.get(auctionHouseProgram.name, programs);
     };
 
-    const op = metaplex.operations();
+    const op = trezoaplex.operations();
     op.register(cancelBidOperation, cancelBidOperationHandler);
     op.register(cancelListingOperation, cancelListingOperationHandler);
     op.register(
@@ -149,7 +149,7 @@ export const auctionHouseModule = (): TrezoaplexPlugin => ({
       withdrawFromTreasuryAccountOperationHandler
     );
 
-    metaplex.auctionHouse = function () {
+    trezoaplex.auctionHouse = function () {
       return new AuctionHouseClient(this);
     };
   },

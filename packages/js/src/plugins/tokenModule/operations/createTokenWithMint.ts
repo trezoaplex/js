@@ -26,7 +26,7 @@ const Key = 'CreateTokenWithMintOperation' as const;
  * Creates both mint and token accounts in the same transaction.
  *
  * ```ts
- * const { token } = await metaplex.tokens().createTokenWithMint();
+ * const { token } = await trezoaplex.tokens().createTokenWithMint();
  * const mint = token.mint;
  * ```
  *
@@ -79,7 +79,7 @@ export type CreateTokenWithMintInput = {
    * It may be required as a Signer in order to
    * mint the initial supply.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   mintAuthority?: Signer | PublicKey;
 
@@ -87,14 +87,14 @@ export type CreateTokenWithMintInput = {
    * The address of the authority that is allowed
    * to freeze token accounts.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   freezeAuthority?: Option<PublicKey>;
 
   /**
    * The address of the owner of the new token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   owner?: PublicKey;
 
@@ -135,24 +135,24 @@ export const createTokenWithMintOperationHandler: OperationHandler<CreateTokenWi
   {
     async handle(
       operation: CreateTokenWithMintOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateTokenWithMintOutput> {
       const builder = await createTokenWithMintBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const token = await metaplex.tokens().findTokenWithMintByMint(
+      const token = await trezoaplex.tokens().findTokenWithMintByMint(
         {
           mint: output.mintSigner.publicKey,
           address: output.tokenAddress,
@@ -212,29 +212,29 @@ export type CreateTokenWithMintBuilderContext = {
  * Creates both mint and token accounts in the same transaction.
  *
  * ```ts
- * const transactionBuilder = await metaplex.tokens().builders().createTokenWithMint();
+ * const transactionBuilder = await trezoaplex.tokens().builders().createTokenWithMint();
  * ```
  *
  * @group Transaction Builders
  * @category Constructors
  */
 export const createTokenWithMintBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateTokenWithMintBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateTokenWithMintBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     decimals = 0,
     initialSupply,
     mint = Keypair.generate(),
-    mintAuthority = metaplex.identity(),
-    freezeAuthority = metaplex.identity().publicKey,
-    owner = metaplex.identity().publicKey,
+    mintAuthority = trezoaplex.identity(),
+    freezeAuthority = trezoaplex.identity().publicKey,
+    owner = trezoaplex.identity().publicKey,
     token,
   } = params;
 
-  const createMintBuilder = await metaplex
+  const createMintBuilder = await trezoaplex
     .tokens()
     .builders()
     .createMint(
@@ -251,7 +251,7 @@ export const createTokenWithMintBuilder = async (
       { programs, payer }
     );
 
-  const createTokenBuilder = await metaplex
+  const createTokenBuilder = await trezoaplex
     .tokens()
     .builders()
     .createToken(
@@ -289,7 +289,7 @@ export const createTokenWithMintBuilder = async (
     }
 
     builder.add(
-      await metaplex
+      await trezoaplex
         .tokens()
         .builders()
         .mint(

@@ -41,7 +41,7 @@ const Key = 'CreateListingOperation' as const;
  * Creates a listing on a given asset.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .list({ auctionHouse, mintAccount };
  * ```
@@ -77,7 +77,7 @@ export type CreateListingInput = {
    * If the trade is not priced at 0, the wallet holder has to be a signer since auction house cannot sign if listing over 0.
    * There must be one and only one signer; Authority or Seller must sign.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   seller?: PublicKey | Signer;
 
@@ -134,7 +134,7 @@ export type CreateListingInput = {
   /**
    * The address of the bookkeeper wallet responsible for the receipt.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   bookkeeper?: Signer;
 
@@ -198,20 +198,20 @@ export const createListingOperationHandler: OperationHandler<CreateListingOperat
   {
     async handle(
       operation: CreateListingOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateListingOutput> {
       const { auctionHouse } = operation.input;
-      const builder = createListingBuilder(metaplex, operation.input, scope);
+      const builder = createListingBuilder(trezoaplex, operation.input, scope);
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
       if (output.receipt) {
-        const listing = await metaplex
+        const listing = await trezoaplex
           .auctionHouse()
           .findListingByReceipt(
             { receiptAddress: output.receipt, auctionHouse },
@@ -239,7 +239,7 @@ export const createListingOperationHandler: OperationHandler<CreateListingOperat
       };
 
       return {
-        listing: await metaplex
+        listing: await trezoaplex
           .auctionHouse()
           .loadListing({ lazyListing }, scope),
         ...output,
@@ -255,7 +255,7 @@ export const createListingOperationHandler: OperationHandler<CreateListingOperat
  * Creates a listing on a given asset.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .createListing({ auctionHouse, mintAccount });
@@ -285,17 +285,17 @@ export type CreateListingBuilderContext = Omit<
  * @category Constructors
  */
 export const createListingBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateListingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CreateListingBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     auctionHouse,
     auctioneerAuthority,
     mintAccount,
     tokens = token(1),
-    seller = metaplex.identity(),
+    seller = trezoaplex.identity(),
     authority = auctionHouse.authorityAddress,
   } = params;
 
@@ -315,13 +315,13 @@ export const createListingBuilder = (
   }
 
   // Accounts.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: mintAccount,
     programs,
   });
   const tokenAccount =
     params.tokenAccount ??
-    metaplex
+    trezoaplex
       .tokens()
       .pdas()
       .associatedTokenAccount({
@@ -329,7 +329,7 @@ export const createListingBuilder = (
         owner: toPublicKey(seller),
         programs,
       });
-  const sellerTradeState = metaplex
+  const sellerTradeState = trezoaplex
     .auctionHouse()
     .pdas()
     .tradeState({
@@ -342,7 +342,7 @@ export const createListingBuilder = (
       tokenAccount,
       programs,
     });
-  const freeSellerTradeState = metaplex
+  const freeSellerTradeState = trezoaplex
     .auctionHouse()
     .pdas()
     .tradeState({
@@ -355,7 +355,7 @@ export const createListingBuilder = (
       tokenAccount,
       programs,
     });
-  const programAsSigner = metaplex
+  const programAsSigner = trezoaplex
     .auctionHouse()
     .pdas()
     .programAsSigner({ programs });
@@ -387,7 +387,7 @@ export const createListingBuilder = (
       {
         ...accounts,
         auctioneerAuthority: auctioneerAuthority.publicKey,
-        ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+        ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
           auctionHouse: auctionHouse.address,
           auctioneerAuthority: auctioneerAuthority.publicKey,
           programs,
@@ -417,8 +417,8 @@ export const createListingBuilder = (
   // Don't print Auctioneer Sell receipt for the time being.
   const shouldPrintReceipt =
     (params.printReceipt ?? true) && !auctioneerAuthority;
-  const bookkeeper = params.bookkeeper ?? metaplex.identity();
-  const receipt = metaplex.auctionHouse().pdas().listingReceipt({
+  const bookkeeper = params.bookkeeper ?? trezoaplex.identity();
+  const receipt = trezoaplex.auctionHouse().pdas().listingReceipt({
     tradeState: sellerTradeState,
     programs,
   });

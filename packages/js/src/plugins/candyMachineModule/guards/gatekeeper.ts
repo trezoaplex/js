@@ -83,13 +83,13 @@ export const gatekeeperGuardManifest: CandyGuardManifest<
     (settings) => ({ ...settings, gatekeeperNetwork: settings.network })
   ),
   mintSettingsParser: ({
-    metaplex,
+    trezoaplex,
     settings,
     mintSettings,
     payer,
     programs,
   }) => {
-    const gatewayProgram = metaplex.programs().getGateway(programs);
+    const gatewayProgram = trezoaplex.programs().getGateway(programs);
     const tokenAccount =
       mintSettings?.tokenAccount ??
       Pda.find(gatewayProgram.address, [

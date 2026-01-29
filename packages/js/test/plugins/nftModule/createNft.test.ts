@@ -11,7 +11,7 @@ import {
   createCollectionNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameAmount,
   spokSameBignum,
   spokSamePubkey,
@@ -26,7 +26,7 @@ killStuckProcess();
 
 test('[nftModule] it can create an NFT with minimum configuration', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And we uploaded some metadata containing an image.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
@@ -105,7 +105,7 @@ test('[nftModule] it can create an NFT with minimum configuration', async (t: Te
 
 test('[nftModule] it can create an NFT with maximum configuration', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And we uploaded some metadata.
   const { uri, metadata } = await mx.nfts().uploadMetadata({
@@ -215,7 +215,7 @@ test('[nftModule] it can create an NFT with maximum configuration', async (t: Te
 
 test('[nftModule] it can create an NFT from an existing mint', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing mint.
   const mintAuthority = Keypair.generate();
@@ -257,7 +257,7 @@ test('[nftModule] it can create an NFT from an existing mint', async (t: Test) =
 
 test('[nftModule] it can make another signer wallet pay for the storage and transaction fees', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const initialIdentityBalance = await mx.connection.getBalance(
     mx.identity().publicKey
   );
@@ -284,7 +284,7 @@ test('[nftModule] it can make another signer wallet pay for the storage and tran
 
 test('[nftModule] it can create an NFT with an invalid URI', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create an NFT with an invalid URI.
   const { nft } = await mx
@@ -301,7 +301,7 @@ test('[nftModule] it can create an NFT with an invalid URI', async (t: Test) => 
 
 test('[nftModule] it can create a collection NFT', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a collection NFT.
   const { nft } = await mx
@@ -321,7 +321,7 @@ test('[nftModule] it can create a collection NFT', async (t: Test) => {
 
 test('[nftModule] it can create an NFT with a parent Collection', async (t: Test) => {
   // Given a Trezoaplex instance and a collection NFT
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
   assertCollectionHasSize(t, collectionNft, 0);
 
@@ -346,7 +346,7 @@ test('[nftModule] it can create an NFT with a parent Collection', async (t: Test
 
 test('[nftModule] it can create an NFT with a verified parent Collection', async (t: Test) => {
   // Given a Trezoaplex instance and a collection NFT with an explicit update authority.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionUpdateAuthority = Keypair.generate();
   const collectionNft = await createCollectionNft(mx, {
     updateAuthority: collectionUpdateAuthority,
@@ -376,7 +376,7 @@ test('[nftModule] it can create an NFT with a verified parent Collection', async
 
 test('[nftModule] it can create an NFT with a verified parent Collection using a delegated authority', async (t: Test) => {
   // Given a Trezoaplex instance and a collection NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const collectionNft = await createCollectionNft(mx);
   assertCollectionHasSize(t, collectionNft, 0);
 
@@ -411,7 +411,7 @@ test('[nftModule] it can create an NFT with a verified parent Collection using a
 
 test('[nftModule] it can create a programmable NFT', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // When we create a new Programmable NFT.
   const ruleSet = Keypair.generate();
@@ -438,7 +438,7 @@ test('[nftModule] it can create a programmable NFT', async (t: Test) => {
 
 test('[nftModule] it cannot create a programmable NFT from mint with supply greater than zero', async (t: Test) => {
   // Given a mint account with a supply of 1.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const mintAddress = Keypair.generate();
   await mx.tokens().createTokenWithMint({
     mint: mintAddress,

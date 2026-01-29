@@ -57,7 +57,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
  * You may access this client via the `candyMachines()` method of your `Trezoaplex` instance.
  *
  * ```ts
- * const candyMachineClient = metaplex.candyMachines();
+ * const candyMachineClient = trezoaplex.candyMachines();
  * ```
  *
  * @exatple
@@ -67,7 +67,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
  * a Candy Guard linked to the new Candy Machine.
  *
  * ```ts
- *  const { candyMachine } = await metaplex
+ *  const { candyMachine } = await trezoaplex
  *    .candyMachines()
  *    .create({
  *      itemsAvailable: toBigNumber(5000),
@@ -85,8 +85,8 @@ import type { Trezoaplex } from '@/Trezoaplex';
 export class CandyMachineClient {
   protected readonly guardsClient: CandyMachineGuardsClient;
 
-  constructor(readonly metaplex: Trezoaplex) {
-    this.guardsClient = new CandyMachineGuardsClient(metaplex);
+  constructor(readonly trezoaplex: Trezoaplex) {
+    this.guardsClient = new CandyMachineGuardsClient(trezoaplex);
   }
 
   /**
@@ -94,7 +94,7 @@ export class CandyMachineClient {
    * available as well as register your own guards.
    *
    * ```ts
-   * const guardsClient = metaplex.candyMachines().guards();
+   * const guardsClient = trezoaplex.candyMachines().guards();
    * ```
    */
   guards() {
@@ -106,22 +106,22 @@ export class CandyMachineClient {
    * underlying Transaction Builders of this module.
    *
    * ```ts
-   * const buildersClient = metaplex.candyMachines().builders();
+   * const buildersClient = trezoaplex.candyMachines().builders();
    * ```
    */
   builders() {
-    return new CandyMachineBuildersClient(this.metaplex);
+    return new CandyMachineBuildersClient(this.trezoaplex);
   }
 
   /**
    * You may use the `pdas()` client to build PDAs related to this module.
    *
    * ```ts
-   * const pdasClient = metaplex.candyMachines().pdas();
+   * const pdasClient = trezoaplex.candyMachines().pdas();
    * ```
    */
   pdas() {
-    return new CandyMachinePdasClient(this.metaplex);
+    return new CandyMachinePdasClient(this.trezoaplex);
   }
 
   /** {@inheritDoc callCandyGuardRouteOperation} */
@@ -139,7 +139,7 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(callCandyGuardRouteOperation(input), options);
   }
@@ -151,7 +151,7 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createCandyMachineOperation(input), options);
   }
@@ -163,21 +163,21 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createCandyGuardOperation(input), options);
   }
 
   /** {@inheritDoc deleteCandyMachineOperation} */
   delete(input: DeleteCandyMachineInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(deleteCandyMachineOperation(input), options);
   }
 
   /** {@inheritDoc deleteCandyGuardOperation} */
   deleteCandyGuard(input: DeleteCandyGuardInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(deleteCandyGuardOperation(input), options);
   }
@@ -186,7 +186,7 @@ export class CandyMachineClient {
   findAllCandyGuardsByAuthority<
     T extends CandyGuardsSettings = DefaultCandyGuardSettings
   >(input: FindCandyGuardsByAuthorityInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findCandyGuardsByAuthorityOperation<T>(input), options);
   }
@@ -196,7 +196,7 @@ export class CandyMachineClient {
     input: FindCandyMachineByAddressInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findCandyMachineByAddressOperation<T>(input), options);
   }
@@ -205,7 +205,7 @@ export class CandyMachineClient {
   findCandyGuardByAddress<
     T extends CandyGuardsSettings = DefaultCandyGuardSettings
   >(input: FindCandyGuardByAddressInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findCandyGuardByAddressOperation<T>(input), options);
   }
@@ -215,7 +215,7 @@ export class CandyMachineClient {
    * address used to derived its PDA.
    *
    * ```ts
-   * const candyGuard = await metaplex
+   * const candyGuard = await trezoaplex
    *   .candyMachines()
    *   .findCandyGuardByBaseAddress({ address: base });
    * ```
@@ -229,7 +229,7 @@ export class CandyMachineClient {
 
   /** {@inheritDoc insertCandyMachineItemsOperation} */
   insertItems(input: InsertCandyMachineItemsInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(insertCandyMachineItemsOperation(input), options);
   }
@@ -247,7 +247,7 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(mintFromCandyMachineOperation(input), options);
   }
@@ -256,8 +256,8 @@ export class CandyMachineClient {
    * Helper method that refetches a given Candy Machine or Candy Guard.
    *
    * ```ts
-   * const candyMachine = await metaplex.candyMachines().refresh(candyMachine);
-   * const candyGuard = await metaplex.candyMachines().refresh(candyGuard);
+   * const candyMachine = await trezoaplex.candyMachines().refresh(candyMachine);
+   * const candyGuard = await trezoaplex.candyMachines().refresh(candyGuard);
    * ```
    */
   async refresh<
@@ -274,7 +274,7 @@ export class CandyMachineClient {
 
   /** {@inheritDoc unwrapCandyGuardOperation} */
   unwrapCandyGuard(input: UnwrapCandyGuardInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(unwrapCandyGuardOperation(input), options);
   }
@@ -286,7 +286,7 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(updateCandyMachineOperation(input), options);
   }
@@ -298,7 +298,7 @@ export class CandyMachineClient {
     >,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(updateCandyGuardOperation(input), options);
   }
@@ -308,14 +308,14 @@ export class CandyMachineClient {
     input: UpdateCandyGuardAuthorityInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(updateCandyGuardAuthorityOperation(input), options);
   }
 
   /** {@inheritDoc wrapCandyGuardOperation} */
   wrapCandyGuard(input: WrapCandyGuardInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(wrapCandyGuardOperation(input), options);
   }

@@ -6,7 +6,7 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
 } from '../../helpers';
 import { Nft } from '@/index';
@@ -15,7 +15,7 @@ killStuckProcess();
 
 test('[nftModule] it can approve a use authority for a given Nft', async (t: Test) => {
   // Given we have a Trezoaplex instance and a usable NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,
@@ -54,7 +54,7 @@ test('[nftModule] it can approve a use authority for a given Nft', async (t: Tes
 
 test('[nftModule] approve use authorities cannot use more than the agreed amount', async (t: Test) => {
   // Given we have a Trezoaplex instance and a usable NFT with 10 remaining uses.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nft = await createNft(mx, {
     uses: {
       useMethod: UseMethod.Multiple,

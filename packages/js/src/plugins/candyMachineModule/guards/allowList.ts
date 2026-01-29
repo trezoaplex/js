@@ -62,12 +62,12 @@ export type AllowListGuardSettings = {
  * that the wallet has been allowed to mint.
  *
  * ```ts
- * await metaplex.candyMachines().callGuardRoute({
+ * await trezoaplex.candyMachines().callGuardRoute({
  *   candyMachine,
  *   guard: 'allowList',
  *   settings: {
  *     path: 'proof',
- *     merkleProof: getMerkleProof(allowedWallets, metaplex.identity().publicKey.toBase58()),
+ *     merkleProof: getMerkleProof(allowedWallets, trezoaplex.identity().publicKey.toBase58()),
  *   },
  * });
  *
@@ -103,7 +103,7 @@ export const allowListGuardManifest: CandyGuardManifest<
     (settings) => ({ merkleRoot: Array.from(settings.merkleRoot) })
   ),
   mintSettingsParser: ({
-    metaplex,
+    trezoaplex,
     settings,
     payer,
     candyMachine,
@@ -115,7 +115,7 @@ export const allowListGuardManifest: CandyGuardManifest<
         {
           isSigner: false,
           isWritable: false,
-          address: metaplex.candyMachines().pdas().merkleProof({
+          address: trezoaplex.candyMachines().pdas().merkleProof({
             merkleRoot: settings.merkleRoot,
             user: payer.publicKey,
             candyMachine,
@@ -126,7 +126,7 @@ export const allowListGuardManifest: CandyGuardManifest<
     };
   },
   routeSettingsParser: ({
-    metaplex,
+    trezoaplex,
     settings,
     routeSettings,
     programs,
@@ -144,7 +144,7 @@ export const allowListGuardManifest: CandyGuardManifest<
         {
           isSigner: false,
           isWritable: true,
-          address: metaplex.candyMachines().pdas().merkleProof({
+          address: trezoaplex.candyMachines().pdas().merkleProof({
             merkleRoot: settings.merkleRoot,
             user: payer.publicKey,
             candyMachine,
@@ -154,7 +154,7 @@ export const allowListGuardManifest: CandyGuardManifest<
         {
           isSigner: false,
           isWritable: false,
-          address: metaplex.programs().getSystem(programs).address,
+          address: trezoaplex.programs().getSystem(programs).address,
         },
       ],
     };

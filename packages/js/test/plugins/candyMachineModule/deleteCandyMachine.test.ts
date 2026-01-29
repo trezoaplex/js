@@ -1,6 +1,6 @@
 import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
-import { killStuckProcess, metaplex } from '../../helpers';
+import { killStuckProcess, trezoaplex } from '../../helpers';
 import { createCandyMachine } from './helpers';
 import { assert } from '@/index';
 
@@ -8,7 +8,7 @@ killStuckProcess();
 
 test('[candyMachineModule] it can delete a Candy Machine', async (t) => {
   // Given an existing Candy Machine with a Candy Guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const candyMachineAuthority = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: candyMachineAuthority,
@@ -30,7 +30,7 @@ test('[candyMachineModule] it can delete a Candy Machine', async (t) => {
 
 test('[candyMachineModule] it can delete a Candy Machine with its Candy Guard', async (t) => {
   // Given an existing Candy Machine with a Candy Guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const candyMachineAuthority = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: candyMachineAuthority,

@@ -23,7 +23,7 @@ const Key = 'RevokeTokenDelegateAuthorityOperation' as const;
  * Revokes the current delegate authority for a token account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .tokens()
  *   .revokeDelegateAuthority({ mintAddress };
  * ```
@@ -57,7 +57,7 @@ export type RevokeTokenDelegateAuthorityInput = {
    * This may be provided as a PublicKey if and only if
    * the `multiSigners` parameter is provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   owner?: Signer | PublicKey;
 
@@ -94,14 +94,14 @@ export const revokeTokenDelegateAuthorityOperationHandler: OperationHandler<Revo
   {
     handle: async (
       operation: RevokeTokenDelegateAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<RevokeTokenDelegateAuthorityOutput> => {
       return revokeTokenDelegateAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -125,7 +125,7 @@ export type RevokeTokenDelegateAuthorityBuilderParams = Omit<
  * Revokes the current delegate authority for a token account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .tokens()
  *   .builders()
  *   .revokeDelegateAuthority({ mintAddress });
@@ -135,14 +135,14 @@ export type RevokeTokenDelegateAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const revokeTokenDelegateAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: RevokeTokenDelegateAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
-    owner = metaplex.identity(),
+    owner = trezoaplex.identity(),
     tokenAddress,
     multiSigners = [],
   } = params;
@@ -151,10 +151,10 @@ export const revokeTokenDelegateAuthorityBuilder = (
     ? [owner.publicKey, [owner]]
     : [owner, multiSigners];
 
-  const tokenProgram = metaplex.programs().getToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
   const tokenAccount =
     tokenAddress ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: ownerPublicKey,
       programs,

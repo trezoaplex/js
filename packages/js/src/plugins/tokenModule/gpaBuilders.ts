@@ -5,8 +5,8 @@ import { GpaBuilder } from '@/utils';
 import { BigNumber } from '@/types';
 
 export class MintGpaBuilder extends GpaBuilder {
-  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
-    super(metaplex, programId ?? TOKEN_PROGRAM_ID);
+  constructor(trezoaplex: Trezoaplex, programId?: PublicKey) {
+    super(trezoaplex, programId ?? TOKEN_PROGRAM_ID);
     this.whereSize(MINT_SIZE);
   }
 
@@ -31,8 +31,8 @@ export class MintGpaBuilder extends GpaBuilder {
 }
 
 export class TokenGpaBuilder extends GpaBuilder {
-  constructor(metaplex: Trezoaplex, programId?: PublicKey) {
-    super(metaplex, programId ?? TOKEN_PROGRAM_ID);
+  constructor(trezoaplex: Trezoaplex, programId?: PublicKey) {
+    super(trezoaplex, programId ?? TOKEN_PROGRAM_ID);
     this.whereSize(ACCOUNT_SIZE);
   }
 

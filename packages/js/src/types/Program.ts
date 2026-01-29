@@ -14,5 +14,5 @@ export type Program = {
   address: PublicKey;
   clusterFilter?: (cluster: Cluster) => boolean;
   errorResolver?: (error: ErrorWithLogs) => ErrorWithCode | null | undefined;
-  gpaResolver?: (metaplex: Trezoaplex) => GpaBuilder;
+  gpaResolver?: (trezoaplex: Trezoaplex) => GpaBuilder;
 };

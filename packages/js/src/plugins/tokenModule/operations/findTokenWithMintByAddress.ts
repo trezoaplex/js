@@ -21,7 +21,7 @@ const Key = 'FindTokenWithMintByAddressOperation' as const;
  * by providing the token address.
  *
  * ```ts
- * const tokenWithMint = await metaplex.tokens().findTokenWithMintByAddress({ address });
+ * const tokenWithMint = await trezoaplex.tokens().findTokenWithMintByAddress({ address });
  * ```
  *
  * @group Operations
@@ -57,18 +57,18 @@ export const findTokenWithMintByAddressOperationHandler: OperationHandler<FindTo
   {
     handle: async (
       operation: FindTokenWithMintByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TokenWithMint> => {
       const { commitment } = scope;
       const { address } = operation.input;
 
       const tokenAccount = toTokenAccount(
-        await metaplex.rpc().getAccount(address, commitment)
+        await trezoaplex.rpc().getAccount(address, commitment)
       );
 
       const mintAccount = toMintAccount(
-        await metaplex.rpc().getAccount(tokenAccount.data.mint, commitment)
+        await trezoaplex.rpc().getAccount(tokenAccount.data.mint, commitment)
       );
 
       return toTokenWithMint(tokenAccount, toMint(mintAccount));

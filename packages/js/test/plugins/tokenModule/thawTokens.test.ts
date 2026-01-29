@@ -1,14 +1,14 @@
 import { AccountState } from '@trezoa/tpl-token';
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { killStuckProcess, metaplex } from '../../helpers';
+import { killStuckProcess, trezoaplex } from '../../helpers';
 import { refreshToken } from './helpers';
 
 killStuckProcess();
 
 test('[tokenModule] the freeze authority can thaw any frozen token account', async (t: Test) => {
   // Given a Trezoaplex instance and an existing token account.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const freezeAuthority = Keypair.generate();
   const owner = Keypair.generate();
   const { token: tokenWithMint } = await mx.tokens().createTokenWithMint({

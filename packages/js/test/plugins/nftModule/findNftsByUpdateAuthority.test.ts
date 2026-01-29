@@ -1,6 +1,6 @@
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { metaplex, createNft, killStuckProcess } from '../../helpers';
+import { trezoaplex, createNft, killStuckProcess } from '../../helpers';
 import type { Metadata, Trezoaplex } from '@/index';
 
 killStuckProcess();
@@ -12,8 +12,8 @@ const createNftWithAuthority = (
 ) => createNft(mx, { name, updateAuthority });
 
 test('[nftModule] it can fetch all NFTs for a given update authority', async (t: Test) => {
-  // Given a metaplex instance and 2 wallet.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and 2 wallet.
+  const mx = await trezoaplex();
   const walletA = Keypair.generate();
   const walletB = Keypair.generate();
 

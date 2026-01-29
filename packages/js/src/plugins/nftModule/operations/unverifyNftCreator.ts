@@ -24,7 +24,7 @@ const Key = 'UnverifyNftCreatorOperation' as const;
  * Unverifies the creator of an NFT or SFT.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .nfts()
  *   .unverifyCreator({ mintAddress, creator };
  * ```
@@ -56,7 +56,7 @@ export type UnverifyNftCreatorInput = {
   /**
    * The creator of the NFT or SFT as a Signer.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   creator?: Signer;
 };
@@ -78,14 +78,14 @@ export const unverifyNftCreatorOperationHandler: OperationHandler<UnverifyNftCre
   {
     handle: async (
       operation: UnverifyNftCreatorOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UnverifyNftCreatorOutput> => {
       return unverifyNftCreatorBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -109,7 +109,7 @@ export type UnverifyNftCreatorBuilderParams = Omit<
  * Unverifies the creator of an NFT or SFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .unverifyCreator({ mintAddress, creator });
@@ -119,16 +119,16 @@ export type UnverifyNftCreatorBuilderParams = Omit<
  * @category Constructors
  */
 export const unverifyNftCreatorBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UnverifyNftCreatorBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { mintAddress, creator = metaplex.identity() } = params;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { mintAddress, creator = trezoaplex.identity() } = params;
 
   // Programs.
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
 
   return (
     TransactionBuilder.make()
@@ -139,7 +139,7 @@ export const unverifyNftCreatorBuilder = (
         instruction: createUnverifyInstruction(
           {
             authority: creator.publicKey,
-            metadata: metaplex.nfts().pdas().metadata({
+            metadata: trezoaplex.nfts().pdas().metadata({
               mint: mintAddress,
               programs,
             }),

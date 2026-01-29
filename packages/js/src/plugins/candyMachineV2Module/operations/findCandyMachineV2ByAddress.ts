@@ -24,7 +24,7 @@ const Key = 'FindCandyMachineV2ByAddressOperation' as const;
  * Find an existing Candy Machine by its address.
  *
  * ```ts
- * const candyMachine = await metaplex.candyMachinesV2().findbyAddress({ address });
+ * const candyMachine = await trezoaplex.candyMachinesV2().findbyAddress({ address });
  * ```
  *
  * @group Operations
@@ -60,13 +60,13 @@ export const findCandyMachineV2ByAddressOperationHandler: OperationHandler<FindC
   {
     handle: async (
       operation: FindCandyMachineV2ByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { commitment } = scope;
       const { address } = operation.input;
       const collectionPda = findCandyMachineV2CollectionPda(address);
-      const accounts = await metaplex
+      const accounts = await trezoaplex
         .rpc()
         .getMultipleAccounts([address, collectionPda], commitment);
 
@@ -78,7 +78,7 @@ export const findCandyMachineV2ByAddressOperationHandler: OperationHandler<FindC
       );
 
       const mint = account.data.tokenMint
-        ? await metaplex
+        ? await trezoaplex
             .tokens()
             .findMintByAddress({ address: account.data.tokenMint }, scope)
         : null;

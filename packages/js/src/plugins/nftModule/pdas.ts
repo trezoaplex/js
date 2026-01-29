@@ -5,7 +5,7 @@ import { BigNumber, Pda, toBigNumber } from '@/types';
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().metadata(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().metadata(...)` instead.
  */
 export const findMetadataPda = (
   mint: PublicKey,
@@ -20,7 +20,7 @@ export const findMetadataPda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().masterEdition(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().masterEdition(...)` instead.
  */
 export const findMasterEditionV2Pda = (
   mint: PublicKey,
@@ -36,7 +36,7 @@ export const findMasterEditionV2Pda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().edition(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().edition(...)` instead.
  */
 export const findEditionPda = (
   mint: PublicKey,
@@ -52,7 +52,7 @@ export const findEditionPda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().editionMarker(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().editionMarker(...)` instead.
  */
 export const findEditionMarkerPda = (
   mint: PublicKey,
@@ -70,7 +70,7 @@ export const findEditionMarkerPda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().collectionAuthorityRecord(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().collectionAuthorityRecord(...)` instead.
  */
 export const findCollectionAuthorityRecordPda = (
   mint: PublicKey,
@@ -88,7 +88,7 @@ export const findCollectionAuthorityRecordPda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().useAuthorityRecord(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().useAuthorityRecord(...)` instead.
  */
 export const findUseAuthorityRecordPda = (
   mint: PublicKey,
@@ -106,7 +106,7 @@ export const findUseAuthorityRecordPda = (
 
 /**
  * @group Pdas
- * @deprecated Please use `metaplex.nfts().pdas().burner(...)` instead.
+ * @deprecated Please use `trezoaplex.nfts().pdas().burner(...)` instead.
  */
 export const findProgramAsBurnerPda = (
   programId: PublicKey = PROGRAM_ID

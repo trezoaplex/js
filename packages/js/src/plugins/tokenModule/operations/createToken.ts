@@ -30,7 +30,7 @@ const Key = 'CreateTokenOperation' as const;
  * Creates a new token account.
  *
  * ```ts
- * const { token } = await metaplex.tokens().createToken({ mint });
+ * const { token } = await trezoaplex.tokens().createToken({ mint });
  * ```
  *
  * @group Operations
@@ -62,7 +62,7 @@ export type CreateTokenInput = {
   /**
    * The address of the owner of the new token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   owner?: PublicKey;
 
@@ -97,24 +97,24 @@ export const createTokenOperationHandler: OperationHandler<CreateTokenOperation>
   {
     async handle(
       operation: CreateTokenOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CreateTokenOutput> {
       const builder = await createTokenBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const token = await metaplex
+      const token = await trezoaplex
         .tokens()
         .findTokenByAddress({ address: output.tokenAddress }, scope);
 
@@ -157,22 +157,22 @@ export type CreateTokenBuilderContext = {
  * Creates a new token account.
  *
  * ```ts
- * const transactionBuilder = await metaplex.tokens().builders().createToken({ mint });
+ * const transactionBuilder = await trezoaplex.tokens().builders().createToken({ mint });
  * ```
  *
  * @group Transaction Builders
  * @category Constructors
  */
 export const createTokenBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateTokenBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateTokenBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { mint, owner = metaplex.identity().publicKey, token } = params;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { mint, owner = trezoaplex.identity().publicKey, token } = params;
 
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const associatedTokenProgram = metaplex
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const associatedTokenProgram = trezoaplex
     .programs()
     .getAssociatedToken(programs);
 
@@ -181,7 +181,7 @@ export const createTokenBuilder = async (
     TransactionBuilder.make<CreateTokenBuilderContext>().setFeePayer(payer);
 
   if (isAssociatedToken) {
-    const associatedTokenAddress = metaplex
+    const associatedTokenAddress = trezoaplex
       .tokens()
       .pdas()
       .associatedTokenAccount({ mint, owner, programs });
@@ -215,7 +215,7 @@ export const createTokenBuilder = async (
 
       // Create an empty account for the Token.
       .add(
-        await metaplex
+        await trezoaplex
           .system()
           .builders()
           .createAccount(
@@ -281,14 +281,14 @@ export type CreateTokenIfMissingBuilderParams = Omit<
  * @internal
  */
 export const createTokenIfMissingBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateTokenIfMissingBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateTokenBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mint,
-    owner = metaplex.identity().publicKey,
+    owner = trezoaplex.identity().publicKey,
     token,
     tokenExists = true,
     tokenVariable = 'token',
@@ -296,7 +296,7 @@ export const createTokenIfMissingBuilder = async (
 
   const destination =
     token ??
-    metaplex.tokens().pdas().associatedTokenAccount({ mint, owner, programs });
+    trezoaplex.tokens().pdas().associatedTokenAccount({ mint, owner, programs });
   const destinationAddress = toPublicKey(destination);
   const builder = TransactionBuilder.make<CreateTokenBuilderContext>()
     .setFeePayer(payer)
@@ -321,7 +321,7 @@ export const createTokenIfMissingBuilder = async (
   }
 
   return builder.add(
-    await metaplex
+    await trezoaplex
       .tokens()
       .builders()
       .createToken(

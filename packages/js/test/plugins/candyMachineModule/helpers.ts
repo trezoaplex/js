@@ -33,7 +33,7 @@ export const SEQUENTIAL_ITEM_SETTINGS: CandyMachineConfigLineSettings = {
 };
 
 export const createCandyMachine = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   input?: Partial<CreateCandyMachineInput> & {
     items?: Pick<CandyMachineItem, 'name' | 'uri'>[];
   }
@@ -42,11 +42,11 @@ export const createCandyMachine = async (
   if (input?.collection) {
     collection = input.collection;
   } else {
-    const nft = await createCollectionNft(metaplex);
-    collection = { address: nft.address, updateAuthority: metaplex.identity() };
+    const nft = await createCollectionNft(trezoaplex);
+    collection = { address: nft.address, updateAuthority: trezoaplex.identity() };
   }
 
-  let { candyMachine } = await metaplex.candyMachines().create({
+  let { candyMachine } = await trezoaplex.candyMachines().create({
     collection,
     sellerFeeBasisPoints: 200,
     itemsAvailable: toBigNumber(1000),
@@ -54,25 +54,25 @@ export const createCandyMachine = async (
   });
 
   if (input?.items) {
-    await metaplex.candyMachines().insertItems({
+    await trezoaplex.candyMachines().insertItems({
       candyMachine,
       authority:
         input.authority && isSigner(input.authority)
           ? input.authority
-          : metaplex.identity(),
+          : trezoaplex.identity(),
       items: input.items,
     });
-    candyMachine = await metaplex.candyMachines().refresh(candyMachine);
+    candyMachine = await trezoaplex.candyMachines().refresh(candyMachine);
   }
 
   return { candyMachine, collection };
 };
 
 export const createCandyGuard = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   input?: Partial<CreateCandyGuardInput>
 ) => {
-  const { candyGuard } = await metaplex
+  const { candyGuard } = await trezoaplex
     .candyMachines()
     .createCandyGuard({ guards: {}, ...input });
 
@@ -99,7 +99,7 @@ export function create32BitsHashString(
 
 export const assertMintingWasSuccessful = async (
   t: Test,
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   input: {
     candyMachine: CandyMachine;
     collectionUpdateAuthority: PublicKey;
@@ -143,7 +143,7 @@ export const assertMintingWasSuccessful = async (
     creators: [
       {
         address: spokSamePubkey(
-          metaplex.candyMachines().pdas().authority({
+          trezoaplex.candyMachines().pdas().authority({
             candyMachine: candyMachine.address,
           })
         ),
@@ -173,7 +173,7 @@ export const assertMintingWasSuccessful = async (
   // And the Candy Machine data was updated.
   const expectedMinted = candyMachine.itemsMinted.addn(1);
   const expectedRemaining = candyMachine.itemsAvailable.sub(expectedMinted);
-  const updatedCandyMachine = await metaplex
+  const updatedCandyMachine = await trezoaplex
     .candyMachines()
     .refresh(candyMachine);
   spok(t, updatedCandyMachine, {

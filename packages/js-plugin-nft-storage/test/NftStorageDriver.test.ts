@@ -1,7 +1,7 @@
 import { toTrezoaplexFile } from '@trezoaplex-foundation/js';
 import test, { Test } from 'tape';
 import { nftStorage, NftStorageDriver } from '../src';
-import { killStuckProcess, metaplex } from './helpers';
+import { killStuckProcess, trezoaplex } from './helpers';
 
 killStuckProcess();
 
@@ -11,7 +11,7 @@ killStuckProcess();
 
 test.skip('[nftStorage] it can upload one file', async (t: Test) => {
   // Given a Trezoaplex instance using NFT.Storage.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   mx.use(nftStorage());
 
   // When we upload some asset.
@@ -37,7 +37,7 @@ test.skip('[nftStorage] it can upload one file', async (t: Test) => {
 
 test.skip('[nftStorage] it can upload one file without a Gateway URL', async (t: Test) => {
   // Given a Trezoaplex instance using NFT.Storage without Gateway URLs.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   mx.use(nftStorage({ useGatewayUrls: false }));
 
   // When we upload some asset.
@@ -52,7 +52,7 @@ test.skip('[nftStorage] it can upload one file without a Gateway URL', async (t:
 
 test.skip('[nftStorage] it can upload multiple files in batch', async (t: Test) => {
   // Given a Trezoaplex instance using NFT.Storage with a batch size of 1.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   mx.use(nftStorage({ batchSize: 1 }));
 
   // When we upload two assets.
@@ -81,7 +81,7 @@ test.skip('[nftStorage] it can upload multiple files in batch', async (t: Test) 
 
 test.skip('[nftStorage] it can keep track of upload progress', async (t: Test) => {
   // Given a Trezoaplex instance using NFT.Storage.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   mx.use(nftStorage());
 
   // And a progress callback that counts the stored chunks.

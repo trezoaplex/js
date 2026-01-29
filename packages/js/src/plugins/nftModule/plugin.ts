@@ -78,7 +78,7 @@ import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
 export const nftModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Token Metadata Program.
     const tokenMetadataProgram = {
       name: 'TokenMetadataProgram',
@@ -86,8 +86,8 @@ export const nftModule = (): TrezoaplexPlugin => ({
       errorResolver: (error: ErrorWithLogs) =>
         cusper.errorFromProgramLogs(error.logs, false),
     };
-    metaplex.programs().register(tokenMetadataProgram);
-    metaplex.programs().getTokenMetadata = function (
+    trezoaplex.programs().register(tokenMetadataProgram);
+    trezoaplex.programs().getTokenMetadata = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -95,7 +95,7 @@ export const nftModule = (): TrezoaplexPlugin => ({
     };
 
     // Operations.
-    const op = metaplex.operations();
+    const op = trezoaplex.operations();
     op.register(
       approveNftCollectionAuthorityOperation,
       approveNftCollectionAuthorityOperationHandler
@@ -174,7 +174,7 @@ export const nftModule = (): TrezoaplexPlugin => ({
     );
     op.register(verifyNftCreatorOperation, verifyNftCreatorOperationHandler);
 
-    metaplex.nfts = function () {
+    trezoaplex.nfts = function () {
       return new NftClient(this);
     };
   },

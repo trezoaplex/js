@@ -17,7 +17,7 @@ export type GpaSortCallback = (
 
 export class GpaBuilder {
   /** The connection instance to use when fetching accounts. */
-  protected readonly metaplex: Trezoaplex;
+  protected readonly trezoaplex: Trezoaplex;
 
   /** The public key of the program we want to retrieve accounts from. */
   protected readonly programId: PublicKey;
@@ -28,8 +28,8 @@ export class GpaBuilder {
   /** When provided, reorder accounts using this callback. */
   protected sortCallback?: GpaSortCallback;
 
-  constructor(metaplex: Trezoaplex, programId: PublicKey) {
-    this.metaplex = metaplex;
+  constructor(trezoaplex: Trezoaplex, programId: PublicKey) {
+    this.trezoaplex = trezoaplex;
     this.programId = programId;
   }
 
@@ -84,7 +84,7 @@ export class GpaBuilder {
   }
 
   async get(): Promise<UnparsedAccount[]> {
-    const accounts = await this.metaplex
+    const accounts = await this.trezoaplex
       .rpc()
       .getProgramAccounts(this.programId, this.config);
 
@@ -115,6 +115,6 @@ export class GpaBuilder {
     // TODO(loris): Throw a custom Trezoaplex error if the data is not a public key.
     const cb = callback ?? ((account) => new PublicKey(account.data));
 
-    return new GmaBuilder(this.metaplex, await this.getAndMap(cb), options);
+    return new GmaBuilder(this.trezoaplex, await this.getAndMap(cb), options);
   }
 }

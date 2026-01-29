@@ -6,7 +6,7 @@ export default createConfigs({
   dependenciesToExcludeInBundle: [
     '@trezoaplex-foundation/js',
     '@ipld/dag-pb',
-    '@nftstorage/metaplex-auth',
+    '@nftstorage/trezoaplex-auth',
     'ipfs-car',
     'ipfs-unixfs',
     'multiformats',

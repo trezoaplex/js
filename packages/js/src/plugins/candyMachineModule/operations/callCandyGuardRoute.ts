@@ -35,7 +35,7 @@ const Key = 'CallCandyGuardRouteOperation' as const;
  * the `path` property to distinguish them.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .candyMachines()
  *   .callGuardRoute({
  *     candyMachine,
@@ -149,16 +149,16 @@ export const callCandyGuardRouteOperationHandler: OperationHandler<
     RouteSettings extends CandyGuardsRouteSettings = DefaultCandyGuardRouteSettings
   >(
     operation: CallCandyGuardRouteOperation<Guard, Settings, RouteSettings>,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<CallCandyGuardRouteOutput> {
     const builder = callCandyGuardRouteBuilder<Guard, Settings, RouteSettings>(
-      metaplex,
+      trezoaplex,
       operation.input,
       scope
     );
 
-    return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+    return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
   },
 };
 
@@ -198,7 +198,7 @@ export type CallCandyGuardRouteBuilderParams<
  * the `path` property to distinguish them.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .callGuardRoute({
@@ -219,11 +219,11 @@ export const callCandyGuardRouteBuilder = <
   Settings extends CandyGuardsSettings = DefaultCandyGuardSettings,
   RouteSettings extends CandyGuardsRouteSettings = DefaultCandyGuardRouteSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CallCandyGuardRouteBuilderParams<Guard, Settings, RouteSettings>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { candyMachine, guard, settings, group = null } = params;
 
   if (!candyMachine.candyGuard) {
@@ -231,7 +231,7 @@ export const callCandyGuardRouteBuilder = <
   }
 
   // Route instruction.
-  const parsedRouteSettings = metaplex
+  const parsedRouteSettings = trezoaplex
     .candyMachines()
     .guards()
     .parseRouteSettings(
@@ -261,12 +261,12 @@ export const callCandyGuardRouteBuilder = <
       },
       label: group,
     },
-    metaplex.programs().getCandyGuard(programs).address
+    trezoaplex.programs().getCandyGuard(programs).address
   );
   routeInstruction.keys.push(...parsedRouteSettings.accountMetas);
 
   // As promised, we override the guard index here.
-  const availableGuards = metaplex
+  const availableGuards = trezoaplex
     .candyMachines()
     .guards()
     .forCandyGuardProgram(programs);

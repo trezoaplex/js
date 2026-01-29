@@ -39,8 +39,8 @@ export const tokenBurnGuardManifest: CandyGuardManifest<TokenBurnGuardSettings> 
       (settings) => ({ ...settings, amount: token(settings.amount) }),
       (settings) => ({ ...settings, amount: settings.amount.basisPoints })
     ),
-    mintSettingsParser: ({ metaplex, settings, payer, programs }) => {
-      const tokenAccount = metaplex.tokens().pdas().associatedTokenAccount({
+    mintSettingsParser: ({ trezoaplex, settings, payer, programs }) => {
+      const tokenAccount = trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: settings.mint,
         owner: payer.publicKey,
         programs,

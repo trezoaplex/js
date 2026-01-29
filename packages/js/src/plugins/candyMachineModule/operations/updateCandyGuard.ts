@@ -19,14 +19,14 @@ const Key = 'UpdateCandyGuardOperation' as const;
  * will replace the existing ones.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .updateCandyGuard({
  *     candyGuard: candyGuard.address,
  *     guards: {
  *       startDate: { date: toDateTime('2022-09-05T20:00:00.000Z') },
- *       solPayment: { amount: sol(1.5), },
- *       botTax: { lamports: sol(0.01), lastInstruction: true },
+ *       solPayment: { amount: trz(1.5), },
+ *       botTax: { lamports: trz(0.01), lastInstruction: true },
  *     },
  *     groups: [],
  *   };
@@ -93,7 +93,7 @@ export type UpdateCandyGuardInput<
   /**
    * The Signer authorized to update the candy Guard.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 };
@@ -115,14 +115,14 @@ export const updateCandyGuardOperationHandler: OperationHandler<UpdateCandyGuard
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: UpdateCandyGuardOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyGuardOutput> {
       return updateCandyGuardBuilder<T>(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -148,15 +148,15 @@ export type UpdateCandyGuardBuilderParams<
  * will replace the existing ones.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .updateCandyGuard({
  *     candyGuard: candyGuard.address,
  *     guards: {
  *       startDate: { date: toDateTime('2022-09-05T20:00:00.000Z') },
- *       solPayment: { amount: sol(1.5), },
- *       botTax: { lamports: sol(0.01), lastInstruction: true },
+ *       solPayment: { amount: trz(1.5), },
+ *       botTax: { lamports: trz(0.01), lastInstruction: true },
  *     },
  *     groups: [],
  *   });
@@ -168,20 +168,20 @@ export type UpdateCandyGuardBuilderParams<
 export const updateCandyGuardBuilder = <
   T extends CandyGuardsSettings = DefaultCandyGuardSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyGuardBuilderParams<T>,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyGuard,
     guards,
     groups,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
   } = params;
 
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
-  const serializedSettings = metaplex
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
+  const serializedSettings = trezoaplex
     .candyMachines()
     .guards()
     .serializeSettings<T>(guards, groups, programs);

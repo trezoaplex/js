@@ -15,14 +15,14 @@ import type { Trezoaplex } from '@/Trezoaplex';
  */
 /** @group Plugins */
 export const systemModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Program.
     const systemProgram = {
       name: 'SystemProgram',
       address: SystemProgram.programId,
     };
-    metaplex.programs().register(systemProgram);
-    metaplex.programs().getSystem = function (
+    trezoaplex.programs().register(systemProgram);
+    trezoaplex.programs().getSystem = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -30,11 +30,11 @@ export const systemModule = (): TrezoaplexPlugin => ({
     };
 
     // Operations.
-    const op = metaplex.operations();
+    const op = trezoaplex.operations();
     op.register(createAccountOperation, createAccountOperationHandler);
     op.register(transferSolOperation, transferSolOperationHandler);
 
-    metaplex.system = function () {
+    trezoaplex.system = function () {
       return new SystemClient(this);
     };
   },

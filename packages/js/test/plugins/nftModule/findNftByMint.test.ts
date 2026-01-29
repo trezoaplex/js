@@ -1,7 +1,7 @@
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
 import {
-  metaplex,
+  trezoaplex,
   createNft,
   killStuckProcess,
   createSft,
@@ -11,8 +11,8 @@ import { NftWithToken } from '@/plugins';
 killStuckProcess();
 
 test('[nftModule] it can fetch an NFT by its mint address', async (t: Test) => {
-  // Given a metaplex instance and an existing NFT.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and an existing NFT.
+  const mx = await trezoaplex();
   const mint = Keypair.generate();
   const nft = await createNft(mx, {
     useNewMint: mint,
@@ -35,8 +35,8 @@ test('[nftModule] it can fetch an NFT by its mint address', async (t: Test) => {
 });
 
 test('[nftModule] it can fetch an SFT by its mint address', async (t: Test) => {
-  // Given a metaplex instance and an existing SFT.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and an existing SFT.
+  const mx = await trezoaplex();
   const mint = Keypair.generate();
   const sft = await createSft(mx, {
     useNewMint: mint,
@@ -54,7 +54,7 @@ test('[nftModule] it can fetch an SFT by its mint address', async (t: Test) => {
 
 test('[nftModule] it can fetch an NFT with an invalid URI', async (t: Test) => {
   // Given an existing NFT with an invalid URI.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { nft } = await mx.nfts().create({
     name: 'Some NFT',
     sellerFeeBasisPoints: 200,

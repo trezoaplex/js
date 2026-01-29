@@ -5,7 +5,7 @@ import {
   createCollectionNft,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSamePubkey,
 } from '../../helpers';
 import { assertRefreshedCollectionHasSize } from './helpers';
@@ -15,7 +15,7 @@ killStuckProcess();
 
 test('[nftModule] it can approve a collection authority for a given NFT', async (t: Test) => {
   // Given a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an unverified collection.
   const collectionAuthority = Keypair.generate();

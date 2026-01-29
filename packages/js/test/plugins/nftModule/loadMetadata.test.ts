@@ -1,7 +1,7 @@
 import test, { Test } from 'tape';
 import spok from 'spok';
 import {
-  metaplex,
+  trezoaplex,
   createNft,
   killStuckProcess,
   spokSamePubkey,
@@ -19,8 +19,8 @@ import {
 killStuckProcess();
 
 test('[nftModule] it can load a Metadata model into an NFT', async (t: Test) => {
-  // Given a metaplex instance and a Metadata model.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and a Metadata model.
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, {
     name: 'On-chain Name',
     json: { name: 'Json Name' },
@@ -50,8 +50,8 @@ test('[nftModule] it can load a Metadata model into an NFT', async (t: Test) => 
 });
 
 test('[nftModule] it can load a Metadata model into an SFT', async (t: Test) => {
-  // Given a metaplex instance and a Metadata model.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and a Metadata model.
+  const mx = await trezoaplex();
   const originalSft = await createSft(mx, {
     name: 'On-chain Name',
     json: { name: 'Json Name' },
@@ -78,8 +78,8 @@ test('[nftModule] it can load a Metadata model into an SFT', async (t: Test) => 
 });
 
 test('[nftModule] it can load a Metadata model into an NftWithToken', async (t: Test) => {
-  // Given a metaplex instance and a Metadata model.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and a Metadata model.
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, {
     name: 'On-chain Name',
     json: { name: 'Json Name' },

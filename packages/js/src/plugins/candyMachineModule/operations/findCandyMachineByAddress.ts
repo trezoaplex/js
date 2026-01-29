@@ -20,7 +20,7 @@ const Key = 'FindCandyMachineByAddressOperation' as const;
  * Find an existing Candy Machine by its address.
  *
  * ```ts
- * const candyMachine = await metaplex
+ * const candyMachine = await trezoaplex
  *   .candyMachines()
  *   .findbyAddress({ address };
  * ```
@@ -65,16 +65,16 @@ export const findCandyMachineByAddressOperationHandler: OperationHandler<FindCan
   {
     async handle<T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyMachineByAddressOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) {
       const { address } = operation.input;
       const { commitment, programs } = scope;
-      const potentialCandyGuardAddress = metaplex
+      const potentialCandyGuardAddress = trezoaplex
         .candyMachines()
         .pdas()
         .candyGuard({ base: address, programs });
-      const [candyMachineAccount, potentialCandyGuardAccount] = await metaplex
+      const [candyMachineAccount, potentialCandyGuardAccount] = await trezoaplex
         .rpc()
         .getMultipleAccounts([address, potentialCandyGuardAddress], commitment);
       scope.throwIfCanceled();
@@ -92,7 +92,7 @@ export const findCandyMachineByAddressOperationHandler: OperationHandler<FindCan
       ) {
         return {
           ...candyMachine,
-          candyGuard: toCandyGuard<T>(potentialCandyGuardAccount, metaplex),
+          candyGuard: toCandyGuard<T>(potentialCandyGuardAccount, trezoaplex),
         };
       }
 
@@ -104,7 +104,7 @@ export const findCandyMachineByAddressOperationHandler: OperationHandler<FindCan
       }
 
       // Fetch the content of the mint authority PDA.
-      const mintAuthorityAccount = await metaplex
+      const mintAuthorityAccount = await trezoaplex
         .rpc()
         .getAccount(mintAuthority, commitment);
       scope.throwIfCanceled();
@@ -113,12 +113,12 @@ export const findCandyMachineByAddressOperationHandler: OperationHandler<FindCan
         // Identity the program owner as a Candy Guard program
         // and parse the Candy Guard accordingly.
         assertAccountExists(mintAuthorityAccount);
-        const program = metaplex.programs().get(mintAuthorityAccount.owner);
+        const program = trezoaplex.programs().get(mintAuthorityAccount.owner);
         assertCandyGuardProgram(program);
 
         return {
           ...candyMachine,
-          candyGuard: toCandyGuard<T>(mintAuthorityAccount, metaplex),
+          candyGuard: toCandyGuard<T>(mintAuthorityAccount, trezoaplex),
         };
       } catch (error) {
         // If anything goes wrong, assume there is no Candy Guard

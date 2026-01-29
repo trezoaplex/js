@@ -71,7 +71,7 @@ import { OperationOptions } from '@/types';
  * You may access this client via the `auctionHouse()` method of your `Trezoaplex` instance.
  *
  * ```ts
- * const auctionHouseClient = metaplex.auctionHouse();
+ * const auctionHouseClient = trezoaplex.auctionHouse();
  * ```
  *
  * @exatple
@@ -80,7 +80,7 @@ import { OperationOptions } from '@/types';
  * the authority of the Auction House.
  *
  * ```ts
- * const { auctionHouse } = await metaplex
+ * const { auctionHouse } = await trezoaplex
  *   .auctionHouse()
  *   .create({
  *     sellerFeeBasisPoints: 500, // 5% royalties
@@ -91,62 +91,62 @@ import { OperationOptions } from '@/types';
  * @group Modules
  */
 export class AuctionHouseClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /**
    * You may use the `builders()` client to access the
    * underlying Transaction Builders of this module.
    *
    * ```ts
-   * const buildersClient = metaplex.auctions().builders();
+   * const buildersClient = trezoaplex.auctions().builders();
    * ```
    */
   builders() {
-    return new AuctionHouseBuildersClient(this.metaplex);
+    return new AuctionHouseBuildersClient(this.trezoaplex);
   }
 
   /**
    * You may use the `pdas()` client to build PDAs related to this module.
    *
    * ```ts
-   * const pdasClient = metaplex.auctionHouse().pdas();
+   * const pdasClient = trezoaplex.auctionHouse().pdas();
    * ```
    */
   pdas() {
-    return new AuctionHousePdasClient(this.metaplex);
+    return new AuctionHousePdasClient(this.trezoaplex);
   }
 
   /** {@inheritDoc createBidOperation} */
   bid(input: CreateBidInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createBidOperation(input), options);
   }
 
   /** {@inheritDoc directBuyOperation} */
   buy(input: DirectBuyInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(directBuyOperation(input), options);
   }
 
   /** {@inheritDoc cancelBidOperation} */
   cancelBid(input: CancelBidInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(cancelBidOperation(input), options);
   }
 
   /** {@inheritDoc cancelListingOperation} */
   cancelListing(input: CancelListingInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(cancelListingOperation(input), options);
   }
 
   /** {@inheritDoc createAuctionHouseOperation} */
   create(input: CreateAuctionHouseInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createAuctionHouseOperation(input), options);
   }
@@ -156,14 +156,14 @@ export class AuctionHouseClient {
     input: DepositToBuyerAccountInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(depositToBuyerAccountOperation(input), options);
   }
 
   /** {@inheritDoc executeSaleOperation} */
   executeSale(input: ExecuteSaleInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(executeSaleOperation(input), options);
   }
@@ -173,7 +173,7 @@ export class AuctionHouseClient {
     input: FindAuctionHouseByAddressInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findAuctionHouseByAddressOperation(input), options);
   }
@@ -183,14 +183,14 @@ export class AuctionHouseClient {
     input: FindAuctionHouseByCreatorAndMintInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findAuctionHouseByCreatorAndMintOperation(input), options);
   }
 
   /** {@inheritDoc findBidByReceiptOperation} */
   findBidByReceipt(input: FindBidByReceiptInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findBidByReceiptOperation(input), options);
   }
@@ -200,14 +200,14 @@ export class AuctionHouseClient {
     input: FindBidByTradeStateInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findBidByTradeStateOperation(input), options);
   }
 
   /** {@inheritDoc findBidsOperation} */
   findBids(input: FindBidsInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findBidsOperation(input), options);
   }
@@ -217,7 +217,7 @@ export class AuctionHouseClient {
     input: FindListingByTradeStateInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findListingByTradeStateOperation(input), options);
   }
@@ -227,14 +227,14 @@ export class AuctionHouseClient {
     input: FindListingByReceiptInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findListingByReceiptOperation(input), options);
   }
 
   /** {@inheritDoc findListingsOperation} */
   findListings(input: FindListingsInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findListingsOperation(input), options);
   }
@@ -244,7 +244,7 @@ export class AuctionHouseClient {
     input: FindPurchaseByTradeStateInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findPurchaseByTradeStateOperation(input), options);
   }
@@ -254,61 +254,61 @@ export class AuctionHouseClient {
     input: FindPurchaseByReceiptInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findPurchaseByReceiptOperation(input), options);
   }
 
   /** {@inheritDoc findPurchasesOperation} */
   findPurchases(input: FindPurchasesInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(findPurchasesOperation(input), options);
   }
 
   /** {@inheritDoc getBuyerBalanceOperation} */
   getBuyerBalance(input: GetBuyerBalanceInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(getBuyerBalanceOperation(input), options);
   }
 
   /** {@inheritDoc createListingOperation} */
   list(input: CreateListingInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(createListingOperation(input), options);
   }
 
   /** {@inheritDoc loadBidOperation} */
   loadBid(input: LoadBidInput, options?: OperationOptions) {
-    return this.metaplex.operations().execute(loadBidOperation(input), options);
+    return this.trezoaplex.operations().execute(loadBidOperation(input), options);
   }
 
   /** {@inheritDoc loadListingOperation} */
   loadListing(input: LoadListingInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(loadListingOperation(input), options);
   }
 
   /** {@inheritDoc loadPurchaseOperation} */
   loadPurchase(input: LoadPurchaseInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(loadPurchaseOperation(input), options);
   }
 
   /** {@inheritDoc directSellOperation} */
   sell(input: DirectSellInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(directSellOperation(input), options);
   }
 
   /** {@inheritDoc updateAuctionHouseOperation} */
   update(input: UpdateAuctionHouseInput, options?: OperationOptions) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(updateAuctionHouseOperation(input), options);
   }
@@ -318,7 +318,7 @@ export class AuctionHouseClient {
     input: WithdrawFromBuyerAccountInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(withdrawFromBuyerAccountOperation(input), options);
   }
@@ -328,7 +328,7 @@ export class AuctionHouseClient {
     input: WithdrawFromFeeAccountInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(withdrawFromFeeAccountOperation(input), options);
   }
@@ -338,7 +338,7 @@ export class AuctionHouseClient {
     input: WithdrawFromTreasuryAccountInput,
     options?: OperationOptions
   ) {
-    return this.metaplex
+    return this.trezoaplex
       .operations()
       .execute(withdrawFromTreasuryAccountOperation(input), options);
   }

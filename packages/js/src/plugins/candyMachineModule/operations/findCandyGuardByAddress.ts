@@ -19,7 +19,7 @@ const Key = 'FindCandyGuardByAddressOperation' as const;
  * Find an existing Candy Guard by its address.
  *
  * ```ts
- * const candyGuard = await metaplex
+ * const candyGuard = await trezoaplex
  *   .candyMachines()
  *   .findCandyGuardbyAddress({ address };
  * ```
@@ -62,15 +62,15 @@ export const findCandyGuardByAddressOperationHandler: OperationHandler<FindCandy
   {
     handle: async <T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyGuardByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<CandyGuard<T>> => {
       const { address } = operation.input;
-      const account = await metaplex
+      const account = await trezoaplex
         .rpc()
         .getAccount(address, scope.commitment);
       assertAccountExists(account);
 
-      return toCandyGuard<T>(account, metaplex);
+      return toCandyGuard<T>(account, trezoaplex);
     },
   };

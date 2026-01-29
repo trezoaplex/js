@@ -1,13 +1,13 @@
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { metaplex, createNft, killStuckProcess } from '../../helpers';
+import { trezoaplex, createNft, killStuckProcess } from '../../helpers';
 import { isMetadata, Metadata } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can fetch all NFTs from a provided mint list', async (t: Test) => {
-  // Given a metaplex instance and two NFTs on-chain.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and two NFTs on-chain.
+  const mx = await trezoaplex();
   const nftA = await createNft(mx, { name: 'NFT A' });
   const nftB = await createNft(mx, { name: 'NFT B' });
 
@@ -26,8 +26,8 @@ test('[nftModule] it can fetch all NFTs from a provided mint list', async (t: Te
 });
 
 test('[nftModule] it returns null when an NFT is not found in a mint list', async (t: Test) => {
-  // Given a metaplex instance and one NFT on-chain.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and one NFT on-chain.
+  const mx = await trezoaplex();
   const nft = await createNft(mx, { name: 'Some NFT' });
 
   // And two mint addresses with no NFT associated to them.
@@ -47,8 +47,8 @@ test('[nftModule] it returns null when an NFT is not found in a mint list', asyn
 });
 
 test('[nftModule] it returns Metadata models by default', async (t: Test) => {
-  // Given a metaplex instance and an NFT on-chain.
-  const mx = await metaplex();
+  // Given a trezoaplex instance and an NFT on-chain.
+  const mx = await trezoaplex();
   const nft = await createNft(mx, { name: 'Some NFT' });
 
   // When we fetch that NFT by providing an array of mint addresses.

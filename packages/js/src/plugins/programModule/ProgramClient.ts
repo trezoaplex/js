@@ -8,7 +8,7 @@ import { Program, Cluster } from '@/types';
  */
 export class ProgramClient {
   protected programs: Program[] = [];
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   register(program: Program): void {
     this.programs.unshift(program);
@@ -25,7 +25,7 @@ export class ProgramClient {
   }
 
   allForCurrentCluster(overrides: Program[] = []): Program[] {
-    return this.allForCluster(this.metaplex.cluster, overrides);
+    return this.allForCluster(this.trezoaplex.cluster, overrides);
   }
 
   get<T extends Program = Program>(
@@ -39,7 +39,7 @@ export class ProgramClient {
         : programs.find((program) => program.address.equals(nameOrAddress));
 
     if (!program) {
-      throw new ProgramNotRecognizedError(nameOrAddress, this.metaplex.cluster);
+      throw new ProgramNotRecognizedError(nameOrAddress, this.trezoaplex.cluster);
     }
 
     return program as T;

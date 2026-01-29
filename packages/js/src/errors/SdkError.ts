@@ -17,7 +17,7 @@ export class OperationHandlerMissingError extends SdkError {
     const message =
       `No operation handler was registered for the [${operationKey}] operation. ` +
       `Did you forget to register it? You may do this by using: ` +
-      `"metaplex.operations().register(operation, operationHandler)".`;
+      `"trezoaplex.operations().register(operation, operationHandler)".`;
     super(message);
   }
 }
@@ -96,8 +96,8 @@ export class OperationUnauthorizedForGuestsError extends SdkError {
     const message =
       `Trying to access the [${operation}] operation as a guest. ` +
       `Ensure your wallet is connected using the identity driver. ` +
-      `For instance, by using "metaplex.use(walletAdapterIdentity(wallet))" or ` +
-      `"metaplex.use(keypairIdentity(keypair))".`;
+      `For instance, by using "trezoaplex.use(walletAdapterIdentity(wallet))" or ` +
+      `"trezoaplex.use(keypairIdentity(keypair))".`;
     super(message);
   }
 }
@@ -205,7 +205,7 @@ export class ProgramNotRecognizedError extends SdkError {
       `The provided program ${isName ? 'name' : 'address'} [${toString}] ` +
       `is not recognized in the [${cluster}] cluster.` +
       'Did you forget to register this program? ' +
-      'If so, you may use "metaplex.programs().register(myProgram)" to fix this.';
+      'If so, you may use "trezoaplex.programs().register(myProgram)" to fix this.';
     super(message);
     this.nameOrAddress = nameOrAddress;
     this.cluster = cluster;

@@ -20,7 +20,7 @@ const Key = 'FindNftsByUpdateAuthorityOperation' as const;
  * Finds multiple NFTs and SFTs by a given update authority.
  *
  * ```ts
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .findAllByUpdateAuthority({ updateAuthority };
  * ```
@@ -64,14 +64,14 @@ export const findNftsByUpdateAuthorityOperationHandler: OperationHandler<FindNft
   {
     handle: async (
       operation: FindNftsByUpdateAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftsByUpdateAuthorityOutput> => {
       const { updateAuthority } = operation.input;
 
       const gpaBuilder = new MetadataV1GpaBuilder(
-        metaplex,
-        metaplex.programs().getTokenMetadata(scope.programs).address
+        trezoaplex,
+        trezoaplex.programs().getTokenMetadata(scope.programs).address
       );
 
       const nfts = await gpaBuilder.whereUpdateAuthority(updateAuthority).get();

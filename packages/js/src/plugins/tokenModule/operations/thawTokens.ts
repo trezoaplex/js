@@ -23,7 +23,7 @@ const Key = 'ThawTokensOperation' as const;
  * Thaws a token account.
  *
  * ```ts
- * await metaplex.tokens().thaw({ mintAddress, freezeAuthority });
+ * await trezoaplex.tokens().thaw({ mintAddress, freezeAuthority });
  * ```
  *
  * @group Operations
@@ -60,7 +60,7 @@ export type ThawTokensInput = {
   /**
    * The owner of the token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   tokenOwner?: PublicKey;
 
@@ -97,11 +97,11 @@ export const thawTokensOperationHandler: OperationHandler<ThawTokensOperation> =
   {
     async handle(
       operation: ThawTokensOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<ThawTokensOutput> {
-      return thawTokensBuilder(metaplex, operation.input, scope).sendAndConfirm(
-        metaplex,
+      return thawTokensBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+        trezoaplex,
         scope.confirmOptions
       );
     },
@@ -127,21 +127,21 @@ export type ThawTokensBuilderParams = Omit<
  * Thaws a token account.
  *
  * ```ts
- * const transactionBuilder = metaplex.tokens().builders().thaw({ mintAddress, freezeAuthority });
+ * const transactionBuilder = trezoaplex.tokens().builders().thaw({ mintAddress, freezeAuthority });
  * ```
  *
  * @group Transaction Builders
  * @category Constructors
  */
 export const thawTokensBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: ThawTokensBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     mintAddress,
-    tokenOwner = metaplex.identity().publicKey,
+    tokenOwner = trezoaplex.identity().publicKey,
     tokenAddress,
     multiSigners = [],
     freezeAuthority,
@@ -151,10 +151,10 @@ export const thawTokensBuilder = (
     ? [freezeAuthority.publicKey, [freezeAuthority]]
     : [freezeAuthority, multiSigners];
 
-  const tokenProgram = metaplex.programs().getToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
   const tokenAddressOrAta =
     tokenAddress ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: mintAddress,
       owner: tokenOwner,
       programs,

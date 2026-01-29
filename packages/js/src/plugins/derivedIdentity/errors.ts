@@ -15,7 +15,7 @@ export class UninitializedDerivedIdentityError extends DerivedIdentityError {
       'The derived identity module has not been initialized. ' +
       'Before using the derived identity, you must provide a message that ' +
       'will be used to derived a Keypair from the current identity. ' +
-      'You may do that by calling "metaplex.derivedIdentity().deriveFrom(message)".';
+      'You may do that by calling "trezoaplex.derivedIdentity().deriveFrom(message)".';
     super(message);
   }
 }

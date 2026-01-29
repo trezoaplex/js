@@ -4,16 +4,16 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber, token } from '@/index';
+import { isEqualToAmount, trz, toBigNumber, token } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] tokenGate guard: it allows minting when the payer owns a specific token', async (t) => {
   // Given a payer with one token.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -58,7 +58,7 @@ test('[candyMachineModule] tokenGate guard: it allows minting when the payer own
 
 test('[candyMachineModule] tokenGate guard: it allows minting when the payer owns multiple tokens from a specific mint', async (t) => {
   // Given a payer with 42 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -103,7 +103,7 @@ test('[candyMachineModule] tokenGate guard: it allows minting when the payer own
 
 test('[candyMachineModule] tokenGate guard: it defaults to using the associated token account of the payer', async (t) => {
   // Given a payer with one token using an associated token account.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -143,7 +143,7 @@ test('[candyMachineModule] tokenGate guard: it defaults to using the associated 
 
 test('[candyMachineModule] tokenGate guard: it forbids minting when the owner does not own a specific token', async (t) => {
   // Given a payer with zero tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -183,7 +183,7 @@ test('[candyMachineModule] tokenGate guard: it forbids minting when the owner do
 
 test('[candyMachineModule] tokenGate guard: it forbids minting when the owner does not own enough tokens', async (t) => {
   // Given a payer with 5 tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -223,7 +223,7 @@ test('[candyMachineModule] tokenGate guard: it forbids minting when the owner do
 
 test('[candyMachineModule] tokenGate guard with bot tax: it charges a bot tax when trying to mint without the right amount of tokens', async (t) => {
   // Given a payer with zero tokens.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const { token: payerTokens } = await mx.tokens().createTokenWithMint({
     mintAuthority: Keypair.generate(),
@@ -237,7 +237,7 @@ test('[candyMachineModule] tokenGate guard with bot tax: it charges a bot tax wh
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       tokenGate: {
@@ -267,7 +267,7 @@ test('[candyMachineModule] tokenGate guard with bot tax: it charges a bot tax wh
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });

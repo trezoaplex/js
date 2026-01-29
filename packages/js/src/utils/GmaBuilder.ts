@@ -11,28 +11,28 @@ export type GmaBuilderOptions = {
 };
 
 export class GmaBuilder {
-  protected readonly metaplex: Trezoaplex;
+  protected readonly trezoaplex: Trezoaplex;
   protected readonly publicKeys: PublicKey[];
   protected readonly commitment?: Commitment;
   protected chunkSize: number;
 
   constructor(
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     publicKeys: PublicKey[],
     options: GmaBuilderOptions = {}
   ) {
-    this.metaplex = metaplex;
+    this.trezoaplex = trezoaplex;
     this.chunkSize = options.chunkSize ?? 100;
     this.commitment = options.commitment;
     this.publicKeys = publicKeys;
   }
 
   static make(
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     publicKeys: PublicKey[],
     options: GmaBuilderOptions = {}
   ) {
-    return new GmaBuilder(metaplex, publicKeys, options);
+    return new GmaBuilder(trezoaplex, publicKeys, options);
   }
 
   chunkBy(n: number) {
@@ -111,7 +111,7 @@ export class GmaBuilder {
   ): Promise<UnparsedMaybeAccount[]> {
     try {
       // TODO(loris): Use lower level RPC call to add dataSlice support.
-      return await this.metaplex
+      return await this.trezoaplex
         .rpc()
         .getMultipleAccounts(publicKeys, this.commitment);
     } catch (error) {

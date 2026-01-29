@@ -40,7 +40,7 @@ const Key = 'FindNftByMintOperation' as const;
  * Finds an NFT or an SFT by its mint address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .nfts()
  *   .findByMint({ mintAddress };
  * ```
@@ -116,7 +116,7 @@ export const findNftByMintOperationHandler: OperationHandler<FindNftByMintOperat
   {
     handle: async (
       operation: FindNftByMintOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftByMintOutput> => {
       const { programs, commitment } = scope;
@@ -128,13 +128,13 @@ export const findNftByMintOperationHandler: OperationHandler<FindNftByMintOperat
       } = operation.input;
 
       const associatedTokenAddress = tokenOwner
-        ? metaplex.tokens().pdas().associatedTokenAccount({
+        ? trezoaplex.tokens().pdas().associatedTokenAccount({
             mint: mintAddress,
             owner: tokenOwner,
             programs,
           })
         : undefined;
-      const nftPdas = metaplex.nfts().pdas();
+      const nftPdas = trezoaplex.nfts().pdas();
       const accountAddresses = [
         mintAddress,
         nftPdas.metadata({ mint: mintAddress, programs }),
@@ -142,7 +142,7 @@ export const findNftByMintOperationHandler: OperationHandler<FindNftByMintOperat
         tokenAddress ?? associatedTokenAddress,
       ].filter((address): address is PublicKey => !!address);
 
-      const accounts = await metaplex
+      const accounts = await trezoaplex
         .rpc()
         .getMultipleAccounts(accountAddresses, commitment);
       scope.throwIfCanceled();
@@ -154,7 +154,7 @@ export const findNftByMintOperationHandler: OperationHandler<FindNftByMintOperat
 
       if (loadJsonMetadata) {
         try {
-          const json = await metaplex
+          const json = await trezoaplex
             .storage()
             .downloadJson<JsonMetadata>(metadata.uri, scope);
           metadata = { ...metadata, jsonLoaded: true, json };

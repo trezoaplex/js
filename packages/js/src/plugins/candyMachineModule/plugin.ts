@@ -67,14 +67,14 @@ import type { Trezoaplex } from '@/Trezoaplex';
 
 /** @group Plugins */
 export const candyMachineModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Client.
-    const client = new CandyMachineClient(metaplex);
-    metaplex.candyMachines = () => client;
+    const client = new CandyMachineClient(trezoaplex);
+    trezoaplex.candyMachines = () => client;
 
     // Candy Machine Program.
-    metaplex.programs().register(candyMachineProgram);
-    metaplex.programs().getCandyMachine = function (
+    trezoaplex.programs().register(candyMachineProgram);
+    trezoaplex.programs().getCandyMachine = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -82,8 +82,8 @@ export const candyMachineModule = (): TrezoaplexPlugin => ({
     };
 
     // Candy Guard Program.
-    metaplex.programs().register(defaultCandyGuardProgram);
-    metaplex.programs().getCandyGuard = function <T extends CandyGuardProgram>(
+    trezoaplex.programs().register(defaultCandyGuardProgram);
+    trezoaplex.programs().getCandyGuard = function <T extends CandyGuardProgram>(
       this: ProgramClient,
       programs?: Program[]
     ): T {
@@ -91,8 +91,8 @@ export const candyMachineModule = (): TrezoaplexPlugin => ({
     };
 
     // Gateway Program.
-    metaplex.programs().register(gatewayProgram);
-    metaplex.programs().getGateway = function (
+    trezoaplex.programs().register(gatewayProgram);
+    trezoaplex.programs().getGateway = function (
       this: ProgramClient,
       programs?: Program[]
     ) {
@@ -121,7 +121,7 @@ export const candyMachineModule = (): TrezoaplexPlugin => ({
     client.guards().register(programGateGuardManifest);
 
     // Operations.
-    const op = metaplex.operations();
+    const op = trezoaplex.operations();
     op.register(
       callCandyGuardRouteOperation as OperationConstructor<
         CallCandyGuardRouteOperation<any>

@@ -19,7 +19,7 @@ const Key = 'FindNftByMetadataOperation' as const;
  * Finds an NFT or an SFT by its metadata address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .nfts()
  *   .findByMetadata({ metadata };
  * ```
@@ -96,15 +96,15 @@ export const findNftByMetadataOperationHandler: OperationHandler<FindNftByMetada
   {
     handle: async (
       operation: FindNftByMetadataOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftByMetadataOutput> => {
       const metadata = toMetadataAccount(
-        await metaplex.rpc().getAccount(operation.input.metadata)
+        await trezoaplex.rpc().getAccount(operation.input.metadata)
       );
       scope.throwIfCanceled();
 
-      return metaplex
+      return trezoaplex
         .nfts()
         .findByMint(
           { ...operation.input, mintAddress: metadata.data.mint },

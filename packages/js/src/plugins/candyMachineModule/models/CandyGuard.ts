@@ -70,7 +70,7 @@ export function assertCandyGuard<T extends CandyGuardsSettings>(
 /** @group Model Helpers */
 export const toCandyGuard = <T extends CandyGuardsSettings>(
   account: UnparsedAccount,
-  metaplex: Trezoaplex
+  trezoaplex: Trezoaplex
 ): CandyGuard<T> => {
   const candyGuardSerializer = createSerializerFromSolitaType(
     MplCandyGuard,
@@ -78,7 +78,7 @@ export const toCandyGuard = <T extends CandyGuardsSettings>(
   );
   const parsedCandyGuard = deserializeAccount(account, candyGuardSerializer);
 
-  const { guards, groups } = metaplex
+  const { guards, groups } = trezoaplex
     .candyMachines()
     .guards()
     .deserializeSettings<T>(

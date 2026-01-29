@@ -13,7 +13,7 @@ import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
   deserializeChangeLogEventV1,
-} from '@trezoa/spl-account-compression';
+} from '@trezoa/tpl-account-compression';
 import { PublicKey } from '@trezoa/web3.js';
 import { BN } from 'bn.js';
 import base58 from 'bs58';
@@ -42,7 +42,7 @@ const Key = 'CreateCompressedNftOperation' as const;
  * Creates a new compressed NFT.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .nfts()
  *   .createNft({
  *     name: 'My SFT',
@@ -81,7 +81,7 @@ export type CreateCompressedNftInput = {
    * metadata account requires the update authority to be part
    * of the creators array as a verified creator.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   updateAuthority?: Signer;
 
@@ -91,7 +91,7 @@ export type CreateCompressedNftInput = {
    *
    * Must be created ahead of time.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   tree: PublicKey;
 
@@ -180,7 +180,7 @@ export type CreateCompressedNftInput = {
   /**
    * Whether or not the provided `collectionAuthority` is a delegated
    * collection authority, i.e. it was approved by the update authority
-   * using `metaplex.nfts().approveCollectionAuthority()`.
+   * using `trezoaplex.nfts().approveCollectionAuthority()`.
    *
    * @defaultValue `false`
    */
@@ -219,24 +219,24 @@ export const createCompressedNftOperationHandler: OperationHandler<CreateCompres
   {
     handle: async (
       operation: CreateCompressedNftOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const builder = await createCompressedNftBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
-      const txInfo = await metaplex.connection.getTransaction(
+      const txInfo = await trezoaplex.connection.getTransaction(
         output.response.signature,
         {
           maxSupportedTransactionVersion: 0,
@@ -296,7 +296,7 @@ export const createCompressedNftOperationHandler: OperationHandler<CreateCompres
         new BN(assetIndex)
       );
 
-      const nft = await metaplex.nfts().findByAssetId(
+      const nft = await trezoaplex.nfts().findByAssetId(
         {
           assetId,
         },
@@ -376,7 +376,7 @@ export type CreateCompressedNftBuilderContext = Omit<
  * Creates a new compressed NFT.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .nfts()
  *   .builders()
  *   .createCompressedNft({
@@ -391,12 +391,12 @@ export type CreateCompressedNftBuilderContext = Omit<
  * @category Constructors
  */
 export const createCompressedNftBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateCompressedNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateCompressedNftBuilderContext>> => {
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { updateAuthority = metaplex.identity(), tree } = params;
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { updateAuthority = trezoaplex.identity(), tree } = params;
 
   const creatorsInput: CreatorInput[] = params.creators ?? [
     {
@@ -422,7 +422,7 @@ export const createCompressedNftBuilder = async (
   //     );
   //   })
   //   .map((creator) => {
-  //     return metaplex.nfts().builders().verifyCreator(
+  //     return trezoaplex.nfts().builders().verifyCreator(
   //       {
   //         mintAddress,
   //         creator: creator.authority,

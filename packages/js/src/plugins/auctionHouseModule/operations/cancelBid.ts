@@ -32,7 +32,7 @@ const Key = 'CancelBidOperation' as const;
  * Cancels the user's bid in the given auction house.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .cancelBid({ auctionHouse, bid };
  * ```
@@ -114,11 +114,11 @@ export type CancelBidOutput = {
 export const cancelBidOperationHandler: OperationHandler<CancelBidOperation> = {
   handle: async (
     operation: CancelBidOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) =>
-    cancelBidBuilder(metaplex, operation.input, scope).sendAndConfirm(
-      metaplex,
+    cancelBidBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+      trezoaplex,
       scope.confirmOptions
     ),
 };
@@ -145,7 +145,7 @@ export type CancelBidBuilderContext = Omit<CancelBidOutput, 'response'>;
  * Cancels the user's bid in the given auction house.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .cancelBid({ auctionHouse, bid });
@@ -155,11 +155,11 @@ export type CancelBidBuilderContext = Omit<CancelBidOutput, 'response'>;
  * @category Constructors
  */
 export const cancelBidBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CancelBidBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder<CancelBidBuilderContext> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { auctionHouse, auctioneerAuthority, bid } = params;
 
   // Data.
@@ -185,7 +185,7 @@ export const cancelBidBuilder = (
 
   // Accounts.
   const tokenAccount = isPublic
-    ? metaplex
+    ? trezoaplex
         .tokens()
         .pdas()
         .associatedTokenAccount({
@@ -218,7 +218,7 @@ export const cancelBidBuilder = (
       {
         ...accounts,
         auctioneerAuthority: auctioneerAuthority.publicKey,
-        ahAuctioneerPda: metaplex.auctionHouse().pdas().auctioneer({
+        ahAuctioneerPda: trezoaplex.auctionHouse().pdas().auctioneer({
           auctionHouse: auctionHouseAddress,
           auctioneerAuthority: auctioneerAuthority.publicKey,
           programs,

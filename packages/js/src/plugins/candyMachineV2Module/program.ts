@@ -6,7 +6,7 @@ import { Trezoaplex } from '@/Trezoaplex';
 export const CandyMachineV2Program = {
   publicKey: PROGRAM_ID,
 
-  accounts(metaplex: Trezoaplex) {
-    return new CandyMachineV2GpaBuilder(metaplex, this.publicKey);
+  accounts(trezoaplex: Trezoaplex) {
+    return new CandyMachineV2GpaBuilder(trezoaplex, this.publicKey);
   },
 };

@@ -6,16 +6,16 @@ import {
   createNft,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber } from '@/index';
+import { isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] nftGate guard: it allows minting when the payer owns an NFT from a certain collection', async (t) => {
   // Given a payer that owns an NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollectionAuthority = Keypair.generate();
   const nftGateCollection = await createCollectionNft(mx, {
@@ -63,7 +63,7 @@ test('[candyMachineModule] nftGate guard: it allows minting when the payer owns 
 
 test('[candyMachineModule] nftGate guard: it allows minting when the NFT is not on an associated token account', async (t) => {
   // Given a payer that owns an NFT from a certain collection on a non-associated token account.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollectionAuthority = Keypair.generate();
   const nftGateCollection = await createCollectionNft(mx, {
@@ -113,7 +113,7 @@ test('[candyMachineModule] nftGate guard: it allows minting when the NFT is not 
 
 test('[candyMachineModule] nftGate guard: it forbids minting when the payer does not own an NFT from a certain collection', async (t) => {
   // Given a payer that used to own an NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollectionAuthority = Keypair.generate();
   const nftGateCollection = await createCollectionNft(mx, {
@@ -164,7 +164,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer does
 
 test('[candyMachineModule] nftGate guard: it forbids minting when the payer tries to provide an NFT from the wrong collection', async (t) => {
   // Given a payer that owns an NFT from a collection A.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollectionAAuthority = Keypair.generate();
   const nftGateCollectionA = await createCollectionNft(mx, {
@@ -210,7 +210,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer trie
 
 test('[candyMachineModule] nftGate guard: it forbids minting when the payer tries to provide an NFT from an unverified collection', async (t) => {
   // Given a payer that owns an unverified NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollection = await createCollectionNft(mx, {
     updateAuthority: Keypair.generate(),
@@ -252,7 +252,7 @@ test('[candyMachineModule] nftGate guard: it forbids minting when the payer trie
 
 test('[candyMachineModule] nftGate guard with bot tax: it charges a bot tax when trying to mint without owning the right NFT', async (t) => {
   // Given a loaded Candy Machine with an nftGate guard and a bot tax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const nftGateCollection = await createCollectionNft(mx, {
     updateAuthority: Keypair.generate(),
   });
@@ -261,7 +261,7 @@ test('[candyMachineModule] nftGate guard with bot tax: it charges a bot tax when
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       nftGate: {
@@ -292,14 +292,14 @@ test('[candyMachineModule] nftGate guard with bot tax: it charges a bot tax when
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });
 
 test('[candyMachineModule] nftGate guard: it fails if no mint settings are provided', async (t) => {
   // Given a payer that owns an NFT from a certain collection.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const payer = await createWallet(mx, 10);
   const nftGateCollectionAuthority = Keypair.generate();
   const nftGateCollection = await createCollectionNft(mx, {

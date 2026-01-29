@@ -16,7 +16,7 @@ const Key = 'FindCandyGuardsByAuthorityOperation' as const;
  * Find all Candy Guards matching by a given authority.
  *
  * ```ts
- * const candyGuards = await metaplex
+ * const candyGuards = await trezoaplex
  *   .candyMachines()
  *   .findAllCandyGuardsByAuthority({ authority: new PublicKey('...') });
  * ```
@@ -61,19 +61,19 @@ export const findCandyGuardsByAuthorityOperationHandler: OperationHandler<FindCa
   {
     handle: async <T extends CandyGuardsSettings = DefaultCandyGuardSettings>(
       operation: FindCandyGuardsByAuthorityOperation<T>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { authority } = operation.input;
       const { programs, commitment } = scope;
-      const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
+      const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
       const query = MplCandyGuard.gpaBuilder(
         candyGuardProgram.address
       ).addFilter('authority', authority);
 
-      const gpaBuilder = new GpaBuilder(metaplex, candyGuardProgram.address);
+      const gpaBuilder = new GpaBuilder(trezoaplex, candyGuardProgram.address);
       gpaBuilder.mergeConfig({ ...query.config, commitment });
 
-      return gpaBuilder.getAndMap((account) => toCandyGuard(account, metaplex));
+      return gpaBuilder.getAndMap((account) => toCandyGuard(account, trezoaplex));
     },
   };

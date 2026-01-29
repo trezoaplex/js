@@ -36,11 +36,11 @@ const Key = 'UpdateCandyMachineV2Operation' as const;
  * Updates an existing Candy Machine.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachinesV2()
  *   .update({
  *     candyMachine,
- *     price: sol(2), // Updates the price only.
+ *     price: trz(2), // Updates the price only.
  *   };
  * ```
  *
@@ -74,14 +74,14 @@ export type UpdateCandyMachineV2Input = Partial<CandyMachineV2Configs> & {
    *
    * If you want more control over how this transaction is built,
    * you may use the associated transaction builder instead using
-   * `metaplex.candyMachinesV2().builders().updateCandyMachineV2({...})`.
+   * `trezoaplex.candyMachinesV2().builders().updateCandyMachineV2({...})`.
    */
   candyMachine: CandyMachineV2;
 
   /**
    * The Signer authorized to update the candy machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -118,12 +118,12 @@ export const updateCandyMachineV2OperationHandler: OperationHandler<UpdateCandyM
   {
     async handle(
       operation: UpdateCandyMachineV2Operation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyMachineV2Output> {
       const {
         candyMachine,
-        authority = metaplex.identity(),
+        authority = trezoaplex.identity(),
         newAuthority,
         newCollection,
         ...updatableFields
@@ -148,7 +148,7 @@ export const updateCandyMachineV2OperationHandler: OperationHandler<UpdateCandyM
       );
 
       const builder = updateCandyMachineV2Builder(
-        metaplex,
+        trezoaplex,
         {
           candyMachine,
           authority,
@@ -165,7 +165,7 @@ export const updateCandyMachineV2OperationHandler: OperationHandler<UpdateCandyM
         throw new NoInstructionsToSendError(Key);
       }
 
-      return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+      return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -191,7 +191,7 @@ export type UpdateCandyMachineV2BuilderParams = {
   /**
    * The Signer authorized to update the candy machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -239,7 +239,7 @@ export type UpdateCandyMachineV2BuilderParams = {
  * Updates an existing Candy Machine.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .candyMachinesV2()
  *   .builders()
  *   .update({
@@ -252,19 +252,19 @@ export type UpdateCandyMachineV2BuilderParams = {
  * @category Constructors
  */
 export const updateCandyMachineV2Builder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyMachine,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
     newData,
     newAuthority,
     newCollection,
   } = params;
-  const tokenMetadataProgram = metaplex
+  const tokenMetadataProgram = trezoaplex
     .programs()
     .getTokenMetadata(programs).address;
   const shouldUpdateAuthority =
@@ -315,18 +315,18 @@ export const updateCandyMachineV2Builder = (
       // Set or update collection.
       .when(shouldUpdateCollection, (builder) => {
         const collectionMint = newCollection as PublicKey;
-        const metadata = metaplex.nfts().pdas().metadata({
+        const metadata = trezoaplex.nfts().pdas().metadata({
           mint: collectionMint,
           programs,
         });
-        const edition = metaplex.nfts().pdas().masterEdition({
+        const edition = trezoaplex.nfts().pdas().masterEdition({
           mint: collectionMint,
           programs,
         });
         const collectionPda = findCandyMachineV2CollectionPda(
           candyMachine.address
         );
-        const collectionAuthorityRecord = metaplex
+        const collectionAuthorityRecord = trezoaplex
           .nfts()
           .pdas()
           .collectionAuthorityRecord({
@@ -355,14 +355,14 @@ export const updateCandyMachineV2Builder = (
       // Remove collection.
       .when(shouldRemoveCollection, (builder) => {
         const collectionMint = candyMachine.collectionMintAddress as PublicKey;
-        const metadata = metaplex.nfts().pdas().metadata({
+        const metadata = trezoaplex.nfts().pdas().metadata({
           mint: collectionMint,
           programs,
         });
         const collectionPda = findCandyMachineV2CollectionPda(
           candyMachine.address
         );
-        const collectionAuthorityRecord = metaplex
+        const collectionAuthorityRecord = trezoaplex
           .nfts()
           .pdas()
           .collectionAuthorityRecord({

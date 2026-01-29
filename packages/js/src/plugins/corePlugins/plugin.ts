@@ -21,25 +21,25 @@ import { candyMachineModule } from '../candyMachineModule';
 import { auctionHouseModule } from '../auctionHouseModule';
 
 export const corePlugins = () => ({
-  install(metaplex: Trezoaplex) {
+  install(trezoaplex: Trezoaplex) {
     // Low-level modules.
-    metaplex.use(identityModule());
-    metaplex.use(storageModule());
-    metaplex.use(rpcModule());
-    metaplex.use(operationModule());
-    metaplex.use(programModule());
-    metaplex.use(utilsModule());
+    trezoaplex.use(identityModule());
+    trezoaplex.use(storageModule());
+    trezoaplex.use(rpcModule());
+    trezoaplex.use(operationModule());
+    trezoaplex.use(programModule());
+    trezoaplex.use(utilsModule());
 
     // Default drivers.
-    metaplex.use(guestIdentity());
-    metaplex.use(irysStorage());
+    trezoaplex.use(guestIdentity());
+    trezoaplex.use(irysStorage());
 
     // Verticals.
-    metaplex.use(systemModule());
-    metaplex.use(tokenModule());
-    metaplex.use(nftModule());
-    metaplex.use(candyMachineV2Module());
-    metaplex.use(candyMachineModule());
-    metaplex.use(auctionHouseModule());
+    trezoaplex.use(systemModule());
+    trezoaplex.use(tokenModule());
+    trezoaplex.use(nftModule());
+    trezoaplex.use(candyMachineV2Module());
+    trezoaplex.use(candyMachineModule());
+    trezoaplex.use(auctionHouseModule());
   },
 });

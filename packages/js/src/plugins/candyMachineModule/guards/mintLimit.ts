@@ -35,14 +35,14 @@ export const mintLimitGuardManifest: CandyGuardManifest<MintLimitGuardSettings> 
     settingsBytes: 3,
     settingsSerializer: createSerializerFromBeet(mintLimitBeet),
     mintSettingsParser: ({
-      metaplex,
+      trezoaplex,
       settings,
       payer,
       candyMachine,
       candyGuard,
       programs,
     }) => {
-      const counterPda = metaplex.candyMachines().pdas().mintLimitCounter({
+      const counterPda = trezoaplex.candyMachines().pdas().mintLimitCounter({
         id: settings.id,
         user: payer.publicKey,
         candyMachine,

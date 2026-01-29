@@ -21,7 +21,7 @@ const Key = 'UpdateCandyGuardAuthorityOperation' as const;
  * Updates the authority of a Candy Guard account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .updateCandyGuardAuthority({
  *     candyGuard: candyGuard.address,
@@ -57,7 +57,7 @@ export type UpdateCandyGuardAuthorityInput = {
   /**
    * The Signer authorized to update the candy Guard.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 
@@ -82,14 +82,14 @@ export const updateCandyGuardAuthorityOperationHandler: OperationHandler<UpdateC
   {
     async handle(
       operation: UpdateCandyGuardAuthorityOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<UpdateCandyGuardAuthorityOutput> {
       return updateCandyGuardAuthorityBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -113,7 +113,7 @@ export type UpdateCandyGuardAuthorityBuilderParams = Omit<
  * Updates the authority of a Candy Guard account.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .updateCandyGuardAuthority({
@@ -127,13 +127,13 @@ export type UpdateCandyGuardAuthorityBuilderParams = Omit<
  * @category Constructors
  */
 export const updateCandyGuardAuthorityBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: UpdateCandyGuardAuthorityBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const { candyGuard, newAuthority, authority = metaplex.identity() } = params;
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const { candyGuard, newAuthority, authority = trezoaplex.identity() } = params;
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
 
   return (
     TransactionBuilder.make()

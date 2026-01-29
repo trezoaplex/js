@@ -94,7 +94,7 @@ export type ParsedTokenMetadataAuthorization = {
 };
 
 export const parseTokenMetadataAuthorization = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   input: {
     mint: PublicKey;
     authority: TokenMetadataAuthority;
@@ -115,7 +115,7 @@ export const parseTokenMetadataAuthorization = (
     auth.data.authorityType = AuthorityType.Metadata;
   } else if (input.authority.__kind === 'metadataDelegate') {
     const { delegateRecord, approver } = parseTokenMetadataDelegateInput(
-      metaplex,
+      trezoaplex,
       input.mint,
       input.authority,
       input.programs
@@ -128,7 +128,7 @@ export const parseTokenMetadataAuthorization = (
   } else if (input.authority.__kind === 'tokenDelegate') {
     const { delegateRecord, approver, tokenAccount } =
       parseTokenMetadataDelegateInput(
-        metaplex,
+        trezoaplex,
         input.mint,
         input.authority,
         input.programs

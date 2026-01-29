@@ -18,7 +18,7 @@ const Key = 'GetBuyerBalanceOperation' as const;
  * Gets the balance of a buyer's escrow account for a given Auction House.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .getBuyerBalance({ auctionHouse, buyerAddress };
  * ```
@@ -65,16 +65,16 @@ export const getBuyerBalanceOperationHandler: OperationHandler<GetBuyerBalanceOp
   {
     handle: async (
       operation: GetBuyerBalanceOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { auctionHouse, buyerAddress } = operation.input;
-      const buyerEscrow = metaplex.auctionHouse().pdas().buyerEscrow({
+      const buyerEscrow = trezoaplex.auctionHouse().pdas().buyerEscrow({
         auctionHouse,
         buyer: buyerAddress,
         programs: scope.programs,
       });
 
-      return metaplex.rpc().getBalance(buyerEscrow, scope.commitment);
+      return trezoaplex.rpc().getBalance(buyerEscrow, scope.commitment);
     },
   };

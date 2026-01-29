@@ -1,13 +1,13 @@
 import { Keypair } from '@trezoa/web3.js';
 import test from 'tape';
-import { killStuckProcess, metaplex } from '../../helpers';
+import { killStuckProcess, trezoaplex } from '../../helpers';
 import { createCandyGuard } from './helpers';
 
 killStuckProcess();
 
 test('[candyMachineModule] it can delete a Candy Guard', async (t) => {
   // Given an existing Candy Guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const candyGuardAuthority = Keypair.generate();
   const candyGuard = await createCandyGuard(mx, {
     authority: candyGuardAuthority.publicKey,

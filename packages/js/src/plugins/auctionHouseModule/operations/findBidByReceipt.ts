@@ -19,7 +19,7 @@ const Key = 'FindBidByReceiptOperation' as const;
  * Finds a Bid by its receipt address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findBidByReceipt({ receiptAddress, auctionHouse };
  * ```
@@ -71,18 +71,18 @@ export const findBidByReceiptOperationHandler: OperationHandler<FindBidByReceipt
   {
     handle: async (
       operation: FindBidByReceiptOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { receiptAddress, auctionHouse } = operation.input;
 
       const account = toBidReceiptAccount(
-        await metaplex.rpc().getAccount(receiptAddress, scope.commitment)
+        await trezoaplex.rpc().getAccount(receiptAddress, scope.commitment)
       );
       scope.throwIfCanceled();
 
       const lazyBid = toLazyBid(account, auctionHouse);
-      return metaplex
+      return trezoaplex
         .auctionHouse()
         .loadBid({ lazyBid, ...operation.input }, scope);
     },

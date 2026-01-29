@@ -1,6 +1,6 @@
 import { Keypair } from '@trezoa/web3.js';
 import test, { Test } from 'tape';
-import { killStuckProcess, metaplex } from '../../helpers';
+import { killStuckProcess, trezoaplex } from '../../helpers';
 import { assertRefreshedTokenHasAmount, assertTokenHasAmount } from './helpers';
 import { token } from '@/index';
 
@@ -8,7 +8,7 @@ killStuckProcess();
 
 test('[tokenModule] it can mint tokens to an existing token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { mint } = await mx.tokens().createMint();
 
   // And an existing token account for that mint.
@@ -32,7 +32,7 @@ test('[tokenModule] it can mint tokens to an existing token account', async (t: 
 
 test('[tokenModule] it can mint tokens to an existing associated token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { mint } = await mx.tokens().createMint();
 
   // And an existing associated token account for that mint.
@@ -56,7 +56,7 @@ test('[tokenModule] it can mint tokens to an existing associated token account',
 
 test('[tokenModule] it can mint tokens to an non-existing token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { mint } = await mx.tokens().createMint();
 
   // And an token account to send tokens to that does not exist.
@@ -82,7 +82,7 @@ test('[tokenModule] it can mint tokens to an non-existing token account', async 
 
 test('[tokenModule] it can mint tokens to an non-existing associated token account', async (t: Test) => {
   // Given a Trezoaplex instance and a mint.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { mint } = await mx.tokens().createMint();
 
   // And an owner that does not have an associated token account for that mint yet.

@@ -3,7 +3,7 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import {
   assertMintingWasSuccessful,
@@ -14,7 +14,7 @@ import {
   assertAccountExists,
   isEqualToAmount,
   PublicKey,
-  sol,
+  trz,
   subtractAmounts,
   toBigNumber,
 } from '@/index';
@@ -23,7 +23,7 @@ killStuckProcess();
 
 test('[candyMachineModule] mintLimit guard: it allows minting when the mint limit is not reached', async (t) => {
   // Given a loaded Candy Machine with a mint limit of 5.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -74,7 +74,7 @@ test('[candyMachineModule] mintLimit guard: it allows minting when the mint limi
 
 test('[candyMachineModule] mintLimit guard: it forbids minting when the mint limit is reached', async (t) => {
   // Given a loaded Candy Machine with a mint limit of 1.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -119,7 +119,7 @@ test('[candyMachineModule] mintLimit guard: it forbids minting when the mint lim
 
 test('[candyMachineModule] mintLimit guard: the mint limit is local to each wallet', async (t) => {
   // Given a loaded Candy Machine with a mint limit of 1.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -170,7 +170,7 @@ test('[candyMachineModule] mintLimit guard: the mint limit is local to each wall
 
 test('[candyMachineModule] mintLimit guard with bot tax: it charges a bot tax when trying to mint after the limit', async (t) => {
   // Given a loaded Candy Machine with a mint limit of 1 and a bot tax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(2),
     itemSettings: SEQUENTIAL_ITEM_SETTINGS,
@@ -180,7 +180,7 @@ test('[candyMachineModule] mintLimit guard with bot tax: it charges a bot tax wh
     ],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       mintLimit: {
@@ -216,9 +216,9 @@ test('[candyMachineModule] mintLimit guard with bot tax: it charges a bot tax wh
 
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
-  const expectedBalance = subtractAmounts(payerBalanceAfterFirstMint, sol(0.1));
+  const expectedBalance = subtractAmounts(payerBalanceAfterFirstMint, trz(0.1));
   t.true(
-    isEqualToAmount(payerBalance, expectedBalance, sol(0.01)),
+    isEqualToAmount(payerBalance, expectedBalance, trz(0.01)),
     'payer was charged a bot tax'
   );
 });

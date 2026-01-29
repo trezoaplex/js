@@ -8,8 +8,8 @@ import { TrezoaplexPlugin } from '@/types';
 export const walletAdapterIdentity = (
   walletAdapter: WalletAdapter
 ): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    metaplex
+  install(trezoaplex: Trezoaplex) {
+    trezoaplex
       .identity()
       .setDriver(new WalletAdapterIdentityDriver(walletAdapter));
   },

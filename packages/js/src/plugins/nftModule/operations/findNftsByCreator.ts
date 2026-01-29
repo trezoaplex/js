@@ -21,12 +21,12 @@ const Key = 'FindNftsByCreatorOperation' as const;
  *
  * ```ts
  * // Find all by first creator.
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .findAllByCreator({ creator };
  *
  * // Find all by second creator.
- * const nfts = await metaplex
+ * const nfts = await trezoaplex
  *   .nfts()
  *   .findAllByCreator({ creator, position: 2 };
  * ```
@@ -79,15 +79,15 @@ export const findNftsByCreatorOperationHandler: OperationHandler<FindNftsByCreat
   {
     handle: async (
       operation: FindNftsByCreatorOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<FindNftsByCreatorOutput> => {
       const { programs } = scope;
       const { creator, position = 1 } = operation.input;
 
       const gpaBuilder = new MetadataV1GpaBuilder(
-        metaplex,
-        metaplex.programs().getTokenMetadata(programs).address
+        trezoaplex,
+        trezoaplex.programs().getTokenMetadata(programs).address
       );
 
       const nfts = await gpaBuilder.whereCreator(position, creator).get();

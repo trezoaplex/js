@@ -8,7 +8,7 @@ import { Pda, Program, PublicKey } from '@/types';
  * @group Module Pdas
  */
 export class TokenPdasClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** Finds the address of the Associated Token Account. */
   associatedTokenAccount({
@@ -23,8 +23,8 @@ export class TokenPdasClient {
     /** An optional set of programs that override the registered ones. */
     programs?: Program[];
   }): Pda {
-    const tokenProgram = this.metaplex.programs().getToken(programs);
-    const associatedTokenProgram = this.metaplex
+    const tokenProgram = this.trezoaplex.programs().getToken(programs);
+    const associatedTokenProgram = this.trezoaplex
       .programs()
       .getAssociatedToken(programs);
     return Pda.find(associatedTokenProgram.address, [

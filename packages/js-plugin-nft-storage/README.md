@@ -14,7 +14,7 @@ Once installed, you can use NFT.Storage as a Storage driver for the Trezoaplex J
 
 ```ts
 import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
-metaplex.use(nftStorage());
+trezoaplex.use(nftStorage());
 ```
 
 This will default to using a derived authentication token from the current identity of the SDK.
@@ -23,12 +23,12 @@ If you have an explicit authentication token you wish to use, you can pass it in
 
 ```ts
 import { nftStorage } from "@trezoaplex-foundation/js-plugin-nft-storage";
-metaplex.use(nftStorage({ token: "my-nft-storage-token" }));
+trezoaplex.use(nftStorage({ token: "my-nft-storage-token" }));
 ```
 
 Additionally, the `nftStorage` plugins accepts the following options.
 
-- `identity`: The identity to use for authentication when no explicit `token` is provided. Defaults to the current identity of the SDK (i.e. `metaplex.identity()`).
+- `identity`: The identity to use for authentication when no explicit `token` is provided. Defaults to the current identity of the SDK (i.e. `trezoaplex.identity()`).
 - `endpoint`: The endpoint to use for contacting NFT.Storage. Defaults to `https://api.nft.storage`.
 - `gatewayHost`: The hostname of the NFT.Storage gateway to use. This enables us to use `https://` references instead of the traditional `ipfs://` protocol. Defaults to `https://nftstorage.link/`.
 - `useGatewayUrls`: Whether to use the gateway hostname for asset URLs. Defaults to `true`.
@@ -41,17 +41,17 @@ NFT.Storage also allows us to listen to upload progress by accepting an optional
 ```ts
 import { toTrezoaplexFileFromBrowser, getBytesFromTrezoaplexFiles } from "@trezoaplex-foundation/js";
 import { nftStorage, NftStorageDriver } from "@trezoaplex-foundation/js-plugin-nft-storage";
-metaplex.use(nftStorage());
+trezoaplex.use(nftStorage());
 
 const file = await toTrezoaplexFileFromBrowser(browserFile);
 const fileBytes = getBytesFromTrezoaplexFiles(file);
 let bytesUploaded = 0;
 
-const driver = metaplex.storage().driver() as NftStorageDriver;
+const driver = trezoaplex.storage().driver() as NftStorageDriver;
 driver.onProgress((size: number) => {
   bytesUploaded += size;
   console.log(`Uploaded ${bytesUploaded} bytes out of ${fileBytes} bytes`);
 });
 
-await metaplex.storage().upload(file);
+await trezoaplex.storage().upload(file);
 ```

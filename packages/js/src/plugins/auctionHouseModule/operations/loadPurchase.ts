@@ -19,7 +19,7 @@ const Key = 'LoadPurchaseOperation' as const;
  * Transforms a `LazyPurchase` model into a `Purchase` model.
  *
  * ```ts
- * const purchase = await metaplex
+ * const purchase = await trezoaplex
  *   .auctionHouse()
  *   .loadPurchase({ lazyPurchase };
  * ```
@@ -63,11 +63,11 @@ export const loadPurchaseOperationHandler: OperationHandler<LoadPurchaseOperatio
   {
     handle: async (
       operation: LoadPurchaseOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { lazyPurchase, loadJsonMetadata = true } = operation.input;
-      const asset = await metaplex.nfts().findByMetadata(
+      const asset = await trezoaplex.nfts().findByMetadata(
         {
           metadata: lazyPurchase.metadataAddress,
           tokenOwner: lazyPurchase.buyerAddress,

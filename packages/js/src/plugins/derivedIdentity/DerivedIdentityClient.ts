@@ -17,12 +17,12 @@ import type { Trezoaplex } from '@/Trezoaplex';
  * @group Modules
  */
 export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
-  protected readonly metaplex: Trezoaplex;
+  protected readonly trezoaplex: Trezoaplex;
   protected originalSigner: Signer | null = null;
   protected derivedKeypair: Keypair | null = null;
 
-  constructor(metaplex: Trezoaplex) {
-    this.metaplex = metaplex;
+  constructor(trezoaplex: Trezoaplex) {
+    this.trezoaplex = trezoaplex;
   }
 
   get publicKey(): PublicKey {
@@ -47,7 +47,7 @@ export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
     message: string | Uint8Array,
     originalSigner?: IdentitySigner
   ) {
-    this.originalSigner = originalSigner ?? this.metaplex.identity().driver();
+    this.originalSigner = originalSigner ?? this.trezoaplex.identity().driver();
 
     const signature = await this.originalSigner.signMessage(
       Buffer.from(message)
@@ -60,7 +60,7 @@ export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
 
   fund(amount: SolAmount) {
     this.assertInitialized();
-    return this.metaplex.system().transferSol(
+    return this.trezoaplex.system().transferSol(
       {
         from: this.originalSigner,
         to: this.derivedKeypair.publicKey,
@@ -72,7 +72,7 @@ export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
 
   withdraw(amount: SolAmount) {
     this.assertInitialized();
-    return this.metaplex.system().transferSol(
+    return this.trezoaplex.system().transferSol(
       {
         from: this.derivedKeypair,
         to: this.originalSigner.publicKey,
@@ -84,10 +84,10 @@ export class DerivedIdentityClient itplements IdentitySigner, KeypairSigner {
 
   async withdrawAll() {
     this.assertInitialized();
-    const balance = await this.metaplex
+    const balance = await this.trezoaplex
       .rpc()
       .getBalance(this.derivedKeypair.publicKey);
-    const transactionFee = this.metaplex.utils().estimateTransactionFee();
+    const transactionFee = this.trezoaplex.utils().estimateTransactionFee();
     return this.withdraw(subtractAmounts(balance, transactionFee));
   }
 

@@ -4,16 +4,16 @@ import {
   assertThrows,
   createWallet,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
 } from '../../../helpers';
 import { assertMintingWasSuccessful, createCandyMachine } from '../helpers';
-import { isEqualToAmount, sol, toBigNumber } from '@/index';
+import { isEqualToAmount, trz, toBigNumber } from '@/index';
 
 killStuckProcess();
 
 test('[candyMachineModule] thirdPartySigner guard: it allows minting when the third party signer is provided', async (t) => {
   // Given a loaded Candy Machine with a third party signer guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
@@ -51,7 +51,7 @@ test('[candyMachineModule] thirdPartySigner guard: it allows minting when the th
 
 test('[candyMachineModule] thirdPartySigner guard: it forbids minting when the third party signer is wrong', async (t) => {
   // Given a loaded Candy Machine with a third party signer guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
@@ -85,14 +85,14 @@ test('[candyMachineModule] thirdPartySigner guard: it forbids minting when the t
 
 test('[candyMachineModule] thirdPartySigner guard with bot tax: it charges a bot tax when trying to mint using the wrong third party signer', async (t) => {
   // Given a loaded Candy Machine with a third party signer guard and a bot tax guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),
     items: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: {
-        lamports: sol(0.1),
+        lamports: trz(0.1),
         lastInstruction: true,
       },
       thirdPartySigner: {
@@ -123,14 +123,14 @@ test('[candyMachineModule] thirdPartySigner guard with bot tax: it charges a bot
   // And the payer was charged a bot tax.
   const payerBalance = await mx.rpc().getBalance(payer.publicKey);
   t.true(
-    isEqualToAmount(payerBalance, sol(9.9), sol(0.01)),
+    isEqualToAmount(payerBalance, trz(9.9), trz(0.01)),
     'payer was charged a bot tax'
   );
 });
 
 test('[candyMachineModule] thirdPartySigner guard: minting settings must be provided', async (t) => {
   // Given a loaded Candy Machine with a third party signer guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const thirdPartySigner = Keypair.generate();
   const { candyMachine, collection } = await createCandyMachine(mx, {
     itemsAvailable: toBigNumber(1),

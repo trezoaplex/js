@@ -10,7 +10,7 @@ import { Option } from '@/utils';
  * @group Module Pdas
  */
 export class AuctionHousePdasClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** Finds the Auction House PDA for a creator and treasury tuple. */
   auctionHouse(input: {
@@ -186,6 +186,6 @@ export class AuctionHousePdasClient {
   }
 
   private programId(programs?: Program[]) {
-    return this.metaplex.programs().getAuctionHouse(programs).address;
+    return this.trezoaplex.programs().getAuctionHouse(programs).address;
   }
 }

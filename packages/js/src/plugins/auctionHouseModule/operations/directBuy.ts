@@ -27,7 +27,7 @@ const Key = 'DirectBuyOperation' as const;
  * Creates a bid on a given asset and then executes a sale on the created bid and listing.
  *
  * ```ts
- * await metaplex
+ * await trezoaplex
  *   .auctionHouse()
  *   .buy({ auctionHouse, listing, buyer };
  * ```
@@ -68,7 +68,7 @@ export type DirectBuyInput = {
    * Creator of a bid.
    * Should not be the same as seller who creates a Listing
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   buyer?: Signer;
 
@@ -110,7 +110,7 @@ export type DirectBuyInput = {
   /**
    * The address of the bookkeeper wallet responsible for the receipt.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   bookkeeper?: Signer;
 
@@ -146,13 +146,13 @@ export type DirectBuyOutput = {
 export const directBuyOperationHandler: OperationHandler<DirectBuyOperation> = {
   handle: async (
     operation: DirectBuyOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) => {
-    const builder = await directBuyBuilder(metaplex, operation.input, scope);
+    const builder = await directBuyBuilder(trezoaplex, operation.input, scope);
     scope.throwIfCanceled();
 
-    return builder.sendAndConfirm(metaplex, scope.confirmOptions);
+    return builder.sendAndConfirm(trezoaplex, scope.confirmOptions);
   },
 };
 
@@ -179,7 +179,7 @@ export type DirectBuyBuilderContext = Omit<DirectBuyOutput, 'response'>;
  * Creates a bid on a given asset and executes a sale on the created bid and given listing.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .auctionHouse()
  *   .builders()
  *   .buy({ auctionHouse, listing, buyer })
@@ -189,20 +189,20 @@ export type DirectBuyBuilderContext = Omit<DirectBuyOutput, 'response'>;
  * @category Constructors
  */
 export const directBuyBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: DirectBuyBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<DirectBuyBuilderContext>> => {
   // Data.
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     auctionHouse,
     auctioneerAuthority,
     listing,
     price = listing.price,
-    buyer = metaplex.identity(),
+    buyer = trezoaplex.identity(),
     authority = auctionHouse.authorityAddress,
-    bookkeeper = metaplex.identity(),
+    bookkeeper = trezoaplex.identity(),
     createBidInstructionKey,
     executeSaleInstructionKey,
   } = params;
@@ -215,7 +215,7 @@ export const directBuyBuilder = async (
     throw new AuctioneerAuthorityRequiredError();
   }
 
-  const bidBuilder = await metaplex.auctionHouse().builders().bid(
+  const bidBuilder = await trezoaplex.auctionHouse().builders().bid(
     {
       auctionHouse,
       auctioneerAuthority,
@@ -250,7 +250,7 @@ export const directBuyBuilder = async (
     isPublic: false,
   };
 
-  const saleBuilder: TransactionBuilder<ExecuteSaleBuilderContext> = metaplex
+  const saleBuilder: TransactionBuilder<ExecuteSaleBuilderContext> = trezoaplex
     .auctionHouse()
     .builders()
     .executeSale(
@@ -268,7 +268,7 @@ export const directBuyBuilder = async (
 
   const { receipt: purchaseReceiptAddress } = saleBuilder.getContext();
 
-  const buyerTokenAccount = metaplex
+  const buyerTokenAccount = trezoaplex
     .tokens()
     .pdas()
     .associatedTokenAccount({

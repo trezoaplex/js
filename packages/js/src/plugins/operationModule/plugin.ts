@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const operationModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const operationClient = new OperationClient(metaplex);
-    metaplex.operations = () => operationClient;
+  install(trezoaplex: Trezoaplex) {
+    const operationClient = new OperationClient(trezoaplex);
+    trezoaplex.operations = () => operationClient;
   },
 });
 

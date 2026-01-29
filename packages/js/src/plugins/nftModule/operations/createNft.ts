@@ -31,7 +31,7 @@ const Key = 'CreateNftOperation' as const;
  * Creates a new NFT.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .nfts()
  *   .create({
  *     name: 'My NFT',
@@ -68,7 +68,7 @@ export type CreateNftInput = {
    * edition account requires the update authority to sign
    * the transaction.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   updateAuthority?: Signer;
 
@@ -79,7 +79,7 @@ export type CreateNftInput = {
    * Note that this is only relevant if the `useExistingMint` parameter
    * if provided.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   mintAuthority?: Signer;
 
@@ -113,7 +113,7 @@ export type CreateNftInput = {
   /**
    * The owner of the NFT to create.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   tokenOwner?: PublicKey;
 
@@ -240,7 +240,7 @@ export type CreateNftInput = {
   /**
    * Whether or not the provided `collectionAuthority` is a delegated
    * collection authority, i.e. it was approved by the update authority
-   * using `metaplex.nfts().approveCollectionAuthority()`.
+   * using `trezoaplex.nfts().approveCollectionAuthority()`.
    *
    * @defaultValue `false`
    */
@@ -302,29 +302,29 @@ export type CreateNftOutput = {
 export const createNftOperationHandler: OperationHandler<CreateNftOperation> = {
   handle: async (
     operation: CreateNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const {
       useNewMint = Keypair.generate(),
       useExistingMint,
-      tokenOwner = metaplex.identity().publicKey,
+      tokenOwner = trezoaplex.identity().publicKey,
       tokenAddress: tokenSigner,
     } = operation.input;
 
     const mintAddress = useExistingMint ?? useNewMint.publicKey;
     const tokenAddress = tokenSigner
       ? toPublicKey(tokenSigner)
-      : metaplex.tokens().pdas().associatedTokenAccount({
+      : trezoaplex.tokens().pdas().associatedTokenAccount({
           mint: mintAddress,
           owner: tokenOwner,
           programs: scope.programs,
         });
-    const tokenAccount = await metaplex.rpc().getAccount(tokenAddress);
+    const tokenAccount = await trezoaplex.rpc().getAccount(tokenAddress);
     const tokenExists = tokenAccount.exists;
 
     const builder = await createNftBuilder(
-      metaplex,
+      trezoaplex,
       {
         ...operation.input,
         useNewMint,
@@ -336,13 +336,13 @@ export const createNftOperationHandler: OperationHandler<CreateNftOperation> = {
     scope.throwIfCanceled();
 
     const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-      metaplex,
+      trezoaplex,
       scope.confirmOptions
     );
-    const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+    const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
     scope.throwIfCanceled();
 
-    const nft = await metaplex.nfts().findByMint(
+    const nft = await trezoaplex.nfts().findByMint(
       {
         mintAddress: output.mintAddress,
         tokenAddress: output.tokenAddress,
@@ -408,7 +408,7 @@ export type CreateNftBuilderContext = Omit<CreateNftOutput, 'response' | 'nft'>;
  * Creates a new NFT.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .nfts()
  *   .builders()
  *   .create({
@@ -422,16 +422,16 @@ export type CreateNftBuilderContext = Omit<CreateNftOutput, 'response' | 'nft'>;
  * @category Constructors
  */
 export const createNftBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateNftBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     useNewMint = Keypair.generate(),
-    updateAuthority = metaplex.identity(),
-    mintAuthority = metaplex.identity(),
-    tokenOwner = metaplex.identity().publicKey,
+    updateAuthority = trezoaplex.identity(),
+    mintAuthority = trezoaplex.identity(),
+    tokenOwner = trezoaplex.identity().publicKey,
     mintTokens = true,
     tree,
   } = params;
@@ -439,13 +439,13 @@ export const createNftBuilder = async (
   if (tree) {
     // @ts-ignore
     return createCompressedNftBuilder(
-      metaplex,
+      trezoaplex,
       params as CreateCompressedNftBuilderParams,
       options
     );
   }
 
-  const sftBuilder = await metaplex
+  const sftBuilder = await trezoaplex
     .nfts()
     .builders()
     .createSft(
@@ -464,7 +464,7 @@ export const createNftBuilder = async (
 
   const { mintAddress, metadataAddress, tokenAddress } =
     sftBuilder.getContext();
-  const masterEditionAddress = metaplex.nfts().pdas().masterEdition({
+  const masterEditionAddress = trezoaplex.nfts().pdas().masterEdition({
     mint: mintAddress,
     programs,
   });

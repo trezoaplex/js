@@ -70,7 +70,7 @@ export class CandyMachineV2NotLiveError extends CandyMachineV2Error {
         ? `It will go live on ${formatDateTime(goLiveDate)}.`
         : `Its live date has not been set yet.`) +
       'You need to wait until the Candy Machine is live to mint from it. ' +
-      'If this is your Candy Machine, use "metaplex.candyMachinesV2().update(...)" to set the live date. ' +
+      'If this is your Candy Machine, use "trezoaplex.candyMachinesV2().update(...)" to set the live date. ' +
       'Note that the authority of the Candy Machine can mint regardless of the live date.';
     super(message);
   }

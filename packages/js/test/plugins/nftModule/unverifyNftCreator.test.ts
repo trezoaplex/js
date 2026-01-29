@@ -1,14 +1,14 @@
 import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test, { Test } from 'tape';
-import { createNft, killStuckProcess, metaplex } from '../../helpers';
+import { createNft, killStuckProcess, trezoaplex } from '../../helpers';
 import { Nft } from '@/index';
 
 killStuckProcess();
 
 test('[nftModule] it can unverify a creator', async (t: Test) => {
   // Given we have a Trezoaplex instance.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
 
   // And an existing NFT with an verified creator.
   const creator = Keypair.generate();

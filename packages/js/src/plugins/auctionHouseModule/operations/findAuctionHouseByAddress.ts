@@ -20,7 +20,7 @@ const Key = 'FindAuctionHouseByAddressOperation' as const;
  * Finds an Auction House by its address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findByAddress({ address };
  * ```
@@ -66,13 +66,13 @@ export const findAuctionHouseByAddressOperationHandler: OperationHandler<FindAuc
   {
     handle: async (
       operation: FindAuctionHouseByAddressOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { programs, commitment } = scope;
       const { address, auctioneerAuthority } = operation.input;
       const auctioneerPda = auctioneerAuthority
-        ? metaplex.auctionHouse().pdas().auctioneer({
+        ? trezoaplex.auctionHouse().pdas().auctioneer({
             auctionHouse: address,
             auctioneerAuthority,
             programs,
@@ -82,13 +82,13 @@ export const findAuctionHouseByAddressOperationHandler: OperationHandler<FindAuc
         (account): account is PublicKey => !!account
       );
 
-      const accounts = await metaplex
+      const accounts = await trezoaplex
         .rpc()
         .getMultipleAccounts(accountsToFetch, commitment);
       scope.throwIfCanceled();
 
       const auctionHouseAccount = toAuctionHouseAccount(accounts[0]);
-      const mintModel = await metaplex
+      const mintModel = await trezoaplex
         .tokens()
         .findMintByAddress(
           { address: auctionHouseAccount.data.treasuryMint },

@@ -60,7 +60,7 @@ export type SendAndConfirmTransactionResponse = {
 export class RpcClient {
   protected defaultFeePayer?: Signer;
 
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   protected async prepareTransaction(
     transaction: Transaction | TransactionBuilder,
@@ -130,7 +130,7 @@ export class RpcClient {
     const rawTransaction = transaction.serialize();
 
     try {
-      return await this.metaplex.connection.sendRawTransaction(
+      return await this.trezoaplex.connection.sendRawTransaction(
         rawTransaction,
         sendOptions
       );
@@ -146,7 +146,7 @@ export class RpcClient {
   ): Promise<ConfirmTransactionResponse> {
     let rpcResponse: ConfirmTransactionResponse;
     try {
-      rpcResponse = await this.metaplex.connection.confirmTransaction(
+      rpcResponse = await this.trezoaplex.connection.confirmTransaction(
         { signature, ...blockhashWithExpiryBlockHeight },
         commitment
       );
@@ -187,7 +187,7 @@ export class RpcClient {
   }
 
   async getAccount(publicKey: PublicKey, commitment?: Commitment) {
-    const accountInfo = await this.metaplex.connection.getAccountInfo(
+    const accountInfo = await this.trezoaplex.connection.getAccountInfo(
       publicKey,
       commitment
     );
@@ -196,7 +196,7 @@ export class RpcClient {
   }
 
   async accountExists(publicKey: PublicKey, commitment?: Commitment) {
-    const balance = await this.metaplex.connection.getBalance(
+    const balance = await this.trezoaplex.connection.getBalance(
       publicKey,
       commitment
     );
@@ -205,7 +205,7 @@ export class RpcClient {
   }
 
   async getMultipleAccounts(publicKeys: PublicKey[], commitment?: Commitment) {
-    const accountInfos = await this.metaplex.connection.getMultipleAccountsInfo(
+    const accountInfos = await this.trezoaplex.connection.getMultipleAccountsInfo(
       publicKeys,
       commitment
     );
@@ -219,7 +219,7 @@ export class RpcClient {
     programId: PublicKey,
     configOrCommitment?: GetProgramAccountsConfig | Commitment
   ): Promise<UnparsedAccount[]> {
-    const accounts = await this.metaplex.connection.getProgramAccounts(
+    const accounts = await this.trezoaplex.connection.getProgramAccounts(
       programId,
       configOrCommitment
     );
@@ -238,7 +238,7 @@ export class RpcClient {
   ): Promise<SendAndConfirmTransactionResponse> {
     assertSol(amount);
 
-    const signature = await this.metaplex.connection.requestAirdrop(
+    const signature = await this.trezoaplex.connection.requestAirdrop(
       publicKey,
       amount.basisPoints.toNumber()
     );
@@ -257,7 +257,7 @@ export class RpcClient {
     publicKey: PublicKey,
     commitment?: Commitment
   ): Promise<SolAmount> {
-    const balance = await this.metaplex.connection.getBalance(
+    const balance = await this.trezoaplex.connection.getBalance(
       publicKey,
       commitment
     );
@@ -267,7 +267,7 @@ export class RpcClient {
 
   async getRent(bytes: number, commitment?: Commitment): Promise<SolAmount> {
     const rent =
-      await this.metaplex.connection.getMinimumBalanceForRentExemption(
+      await this.trezoaplex.connection.getMinimumBalanceForRentExemption(
         bytes,
         commitment
       );
@@ -278,12 +278,12 @@ export class RpcClient {
   async getLatestBlockhash(
     commitmentOrConfig: Commitment | GetLatestBlockhashConfig = 'finalized'
   ): Promise<BlockhashWithExpiryBlockHeight> {
-    return this.metaplex.connection.getLatestBlockhash(commitmentOrConfig);
+    return this.trezoaplex.connection.getLatestBlockhash(commitmentOrConfig);
   }
 
   getTrezoaExporerUrl(signature: string): string {
     let clusterParam = '';
-    switch (this.metaplex.cluster) {
+    switch (this.trezoaplex.cluster) {
       case 'devnet':
         clusterParam = '?cluster=devnet';
         break;
@@ -292,7 +292,7 @@ export class RpcClient {
         break;
       case 'localnet':
       case 'custom':
-        const url = encodeURIComponent(this.metaplex.connection.rpcEndpoint);
+        const url = encodeURIComponent(this.trezoaplex.connection.rpcEndpoint);
         clusterParam = `?cluster=custom&customUrl=${url}`;
         break;
     }
@@ -309,7 +309,7 @@ export class RpcClient {
   getDefaultFeePayer(): Signer {
     return this.defaultFeePayer
       ? this.defaultFeePayer
-      : this.metaplex.identity();
+      : this.trezoaplex.identity();
   }
 
   protected getUnparsedMaybeAccount(
@@ -329,8 +329,8 @@ export class RpcClient {
   }
 
   async getAsset(assetId: PublicKey): Promise<ReadApiAsset | TrezoaplexError> {
-    if (this.metaplex.connection instanceof ReadApiConnection) {
-      return await this.metaplex.connection.getAsset(assetId);
+    if (this.trezoaplex.connection instanceof ReadApiConnection) {
+      return await this.trezoaplex.connection.getAsset(assetId);
     }
 
     return new RpcError(
@@ -341,8 +341,8 @@ export class RpcClient {
   async getAssetProof(
     assetId: PublicKey
   ): Promise<GetAssetProofRpcResponse | TrezoaplexError> {
-    if (this.metaplex.connection instanceof ReadApiConnection) {
-      return await this.metaplex.connection.getAssetProof(assetId);
+    if (this.trezoaplex.connection instanceof ReadApiConnection) {
+      return await this.trezoaplex.connection.getAssetProof(assetId);
     }
 
     return new RpcError(
@@ -359,8 +359,8 @@ export class RpcClient {
     before,
     after,
   }: GetAssetsByGroupRpcInput): Promise<ReadApiAssetList | TrezoaplexError> {
-    if (this.metaplex.connection instanceof ReadApiConnection) {
-      return await this.metaplex.connection.getAssetsByGroup({
+    if (this.trezoaplex.connection instanceof ReadApiConnection) {
+      return await this.trezoaplex.connection.getAssetsByGroup({
         groupKey,
         groupValue,
         page,
@@ -384,8 +384,8 @@ export class RpcClient {
     before,
     after,
   }: GetAssetsByOwnerRpcInput): Promise<ReadApiAssetList | TrezoaplexError> {
-    if (this.metaplex.connection instanceof ReadApiConnection) {
-      return await this.metaplex.connection.getAssetsByOwner({
+    if (this.trezoaplex.connection instanceof ReadApiConnection) {
+      return await this.trezoaplex.connection.getAssetsByOwner({
         ownerAddress,
         page,
         limit,
@@ -431,7 +431,7 @@ export class RpcClient {
     // Find a registered program if any.
     let program: Program;
     try {
-      program = this.metaplex.programs().get(programId);
+      program = this.trezoaplex.programs().get(programId);
     } catch (_programNotFoundError) {
       return new FailedToSendTransactionError(error);
     }

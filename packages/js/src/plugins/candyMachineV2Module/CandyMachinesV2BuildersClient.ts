@@ -21,14 +21,14 @@ import { TransactionBuilderOptions } from '@/utils';
  * @group Module Builders
  */
 export class CandyMachinesV2BuildersClient {
-  constructor(protected readonly metaplex: Trezoaplex) {}
+  constructor(protected readonly trezoaplex: Trezoaplex) {}
 
   /** {@inheritDoc createCandyMachineV2Builder} */
   create(
     input: CreateCandyMachineV2BuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return createCandyMachineV2Builder(this.metaplex, input, options);
+    return createCandyMachineV2Builder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc deleteCandyMachineV2Builder} */
@@ -36,7 +36,7 @@ export class CandyMachinesV2BuildersClient {
     input: DeleteCandyMachineV2BuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return deleteCandyMachineV2Builder(this.metaplex, input, options);
+    return deleteCandyMachineV2Builder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc insertItemsToCandyMachineV2Builder} */
@@ -44,7 +44,7 @@ export class CandyMachinesV2BuildersClient {
     input: InsertItemsToCandyMachineV2BuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return insertItemsToCandyMachineV2Builder(this.metaplex, input, options);
+    return insertItemsToCandyMachineV2Builder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc mintCandyMachineV2Builder} */
@@ -52,7 +52,7 @@ export class CandyMachinesV2BuildersClient {
     input: MintCandyMachineV2BuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return mintCandyMachineV2Builder(this.metaplex, input, options);
+    return mintCandyMachineV2Builder(this.trezoaplex, input, options);
   }
 
   /** {@inheritDoc updateCandyMachineV2Builder} */
@@ -60,6 +60,6 @@ export class CandyMachinesV2BuildersClient {
     input: UpdateCandyMachineV2BuilderParams,
     options?: TransactionBuilderOptions
   ) {
-    return updateCandyMachineV2Builder(this.metaplex, input, options);
+    return updateCandyMachineV2Builder(this.trezoaplex, input, options);
   }
 }

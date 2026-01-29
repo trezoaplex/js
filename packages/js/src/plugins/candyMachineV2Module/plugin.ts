@@ -22,8 +22,8 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const candyMachineV2Module = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const op = metaplex.operations();
+  install(trezoaplex: Trezoaplex) {
+    const op = trezoaplex.operations();
     op.register(
       createCandyMachineV2Operation,
       createCandyMachineV2OperationHandler
@@ -57,7 +57,7 @@ export const candyMachineV2Module = (): TrezoaplexPlugin => ({
       updateCandyMachineV2OperationHandler
     );
 
-    metaplex.candyMachinesV2 = function () {
+    trezoaplex.candyMachinesV2 = function () {
       return new CandyMachinesV2Client(this);
     };
   },

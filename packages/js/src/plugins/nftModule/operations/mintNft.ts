@@ -33,7 +33,7 @@ const Key = 'MintNftOperation' as const;
  * Mint token(s) for an NFT or SFT.
  *
  * ```ts
- * await metaplex.nfts().mint({
+ * await trezoaplex.nfts().mint({
  *   nftOrSft,
  *   toOwner,
  *   amount: token(5),
@@ -76,7 +76,7 @@ export type MintNftInput = {
    * are not supported for this instruction.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer | TokenMetadataAuthorityMetadata;
 
@@ -91,7 +91,7 @@ export type MintNftInput = {
   /**
    * The owner of the destination token account.
    *
-   * @defaultValue `metaplex.identity().publicKey`
+   * @defaultValue `trezoaplex.identity().publicKey`
    */
   toOwner?: PublicKey;
 
@@ -131,11 +131,11 @@ export type MintNftOutput = {
 export const mintNftOperationHandler: OperationHandler<MintNftOperation> = {
   handle: async (
     operation: MintNftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ): Promise<MintNftOutput> => {
-    return mintNftBuilder(metaplex, operation.input, scope).sendAndConfirm(
-      metaplex,
+    return mintNftBuilder(trezoaplex, operation.input, scope).sendAndConfirm(
+      trezoaplex,
       scope.confirmOptions
     );
   },
@@ -158,7 +158,7 @@ export type MintNftBuilderParams = Omit<MintNftInput, 'confirmOptions'> & {
  * Mint token(s) for an NFT or SFT.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .mint({
@@ -172,21 +172,21 @@ export type MintNftBuilderParams = Omit<MintNftInput, 'confirmOptions'> & {
  * @category Constructors
  */
 export const mintNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: MintNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     nftOrSft,
-    authority = metaplex.identity(),
+    authority = trezoaplex.identity(),
     authorizationDetails,
-    toOwner = metaplex.identity().publicKey,
+    toOwner = trezoaplex.identity().publicKey,
     amount = token(1),
   } = params;
 
   // Auth.
-  const auth = parseTokenMetadataAuthorization(metaplex, {
+  const auth = parseTokenMetadataAuthorization(trezoaplex, {
     mint: nftOrSft.address,
     authority:
       '__kind' in authority
@@ -197,17 +197,17 @@ export const mintNftBuilder = (
   });
 
   // Programs.
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const ataProgram = metaplex.programs().getAssociatedToken(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const ataProgram = trezoaplex.programs().getAssociatedToken(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   // PDAs.
-  const metadata = metaplex.nfts().pdas().metadata({
+  const metadata = trezoaplex.nfts().pdas().metadata({
     mint: nftOrSft.address,
     programs,
   });
-  const masterEdition = metaplex.nfts().pdas().masterEdition({
+  const masterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: nftOrSft.address,
     programs,
   });
@@ -215,7 +215,7 @@ export const mintNftBuilder = (
   // Destination token account.
   const toToken =
     params.toToken ??
-    metaplex.tokens().pdas().associatedTokenAccount({
+    trezoaplex.tokens().pdas().associatedTokenAccount({
       mint: nftOrSft.address,
       owner: toOwner,
       programs,
@@ -233,7 +233,7 @@ export const mintNftBuilder = (
             tokenOwner: toOwner,
             metadata,
             masterEdition: isNonFungible(nftOrSft) ? masterEdition : undefined,
-            tokenRecord: metaplex.nfts().pdas().tokenRecord({
+            tokenRecord: trezoaplex.nfts().pdas().tokenRecord({
               mint: nftOrSft.address,
               token: toToken,
               programs,

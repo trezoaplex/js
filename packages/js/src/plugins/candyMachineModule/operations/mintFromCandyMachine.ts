@@ -38,7 +38,7 @@ const Key = 'MintFromCandyMachineOperation' as const;
  * Mints the next NFT from a given candy machine.
  *
  * ```ts
- * const { nft } = await metaplex
+ * const { nft } = await trezoaplex
  *   .candyMachines()
  *   .mint({
  *     candyMachine,
@@ -106,7 +106,7 @@ export type MintFromCandyMachineInput<
    * The authority that is allowed to mint NFTs from the Candy Machine.
    *
    * @defaultValue
-   * `metaplex.identity()` if the Candy Machine has no associated Candy Guard.
+   * `trezoaplex.identity()` if the Candy Machine has no associated Candy Guard.
    * Otherwise, this parameter will be ignored.
    */
   mintAuthority?: Signer;
@@ -197,26 +197,26 @@ export const mintFromCandyMachineOperationHandler: OperationHandler<MintFromCand
       MintSettings extends CandyGuardsMintSettings = DefaultCandyGuardMintSettings
     >(
       operation: MintFromCandyMachineOperation<Settings, MintSettings>,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<MintFromCandyMachineOutput> {
       const builder = await mintFromCandyMachineBuilder<Settings, MintSettings>(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
       );
       scope.throwIfCanceled();
 
       const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-        metaplex,
+        trezoaplex,
         scope.confirmOptions
       );
-      const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+      const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
       scope.throwIfCanceled();
 
       let nft: NftWithToken;
       try {
-        nft = (await metaplex.nfts().findByMint(
+        nft = (await trezoaplex.nfts().findByMint(
           {
             mintAddress: output.mintSigner.publicKey,
             tokenAddress: output.tokenAddress,
@@ -229,7 +229,7 @@ export const mintFromCandyMachineOperationHandler: OperationHandler<MintFromCand
           throw error;
         }
 
-        const activeGuards = metaplex
+        const activeGuards = trezoaplex
           .candyMachines()
           .guards()
           .resolveGroupSettings(
@@ -243,7 +243,7 @@ export const mintFromCandyMachineOperationHandler: OperationHandler<MintFromCand
         }
 
         throw new CandyMachineBotTaxError(
-          metaplex.rpc().getTrezoaExporerUrl(output.response.signature),
+          trezoaplex.rpc().getTrezoaExporerUrl(output.response.signature),
           error as Error
         );
       }
@@ -302,7 +302,7 @@ export type MintFromCandyMachineBuilderContext = Omit<
  * Mints the next NFT from a given candy machine.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .candyMachines()
  *   .builders()
  *   .mint({
@@ -318,15 +318,15 @@ export const mintFromCandyMachineBuilder = async <
   Settings extends CandyGuardsSettings = DefaultCandyGuardSettings,
   MintSettings extends CandyGuardsMintSettings = DefaultCandyGuardMintSettings
 >(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: MintFromCandyMachineBuilderParams<Settings, MintSettings>,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<MintFromCandyMachineBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     candyMachine,
     collectionUpdateAuthority,
-    mintAuthority = metaplex.identity(),
+    mintAuthority = trezoaplex.identity(),
     mint = Keypair.generate(),
     owner = payer.publicKey,
     group = null,
@@ -335,34 +335,34 @@ export const mintFromCandyMachineBuilder = async <
   } = params;
 
   // Programs.
-  const candyMachineProgram = metaplex.programs().getCandyMachine(programs);
-  const candyGuardProgram = metaplex.programs().getCandyGuard(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const systemProgram = metaplex.programs().getSystem(programs);
+  const candyMachineProgram = trezoaplex.programs().getCandyMachine(programs);
+  const candyGuardProgram = trezoaplex.programs().getCandyGuard(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const systemProgram = trezoaplex.programs().getSystem(programs);
 
   // PDAs.
-  const authorityPda = metaplex.candyMachines().pdas().authority({
+  const authorityPda = trezoaplex.candyMachines().pdas().authority({
     candyMachine: candyMachine.address,
     programs,
   });
-  const nftMetadata = metaplex.nfts().pdas().metadata({
+  const nftMetadata = trezoaplex.nfts().pdas().metadata({
     mint: mint.publicKey,
     programs,
   });
-  const nftMasterEdition = metaplex.nfts().pdas().masterEdition({
+  const nftMasterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: mint.publicKey,
     programs,
   });
-  const collectionMetadata = metaplex.nfts().pdas().metadata({
+  const collectionMetadata = trezoaplex.nfts().pdas().metadata({
     mint: candyMachine.collectionMintAddress,
     programs,
   });
-  const collectionMasterEdition = metaplex.nfts().pdas().masterEdition({
+  const collectionMasterEdition = trezoaplex.nfts().pdas().masterEdition({
     mint: candyMachine.collectionMintAddress,
     programs,
   });
-  const collectionAuthorityRecord = metaplex
+  const collectionAuthorityRecord = trezoaplex
     .nfts()
     .pdas()
     .collectionAuthorityRecord({
@@ -372,7 +372,7 @@ export const mintFromCandyMachineBuilder = async <
     });
 
   // Transaction Builder that prepares the mint and token accounts.
-  const tokenWithMintBuilder = await metaplex
+  const tokenWithMintBuilder = await trezoaplex
     .tokens()
     .builders()
     .createTokenWithMint(
@@ -423,7 +423,7 @@ export const mintFromCandyMachineBuilder = async <
   let mintNftSigners: Signer[];
   if (!!candyMachine.candyGuard) {
     const { candyGuard } = candyMachine;
-    const guardClient = metaplex.candyMachines().guards();
+    const guardClient = trezoaplex.candyMachines().guards();
     const parsedMintSettings = guardClient.parseMintSettings(
       candyMachine.address,
       candyGuard,

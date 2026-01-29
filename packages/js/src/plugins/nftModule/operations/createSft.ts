@@ -38,7 +38,7 @@ const Key = 'CreateSftOperation' as const;
  * Creates a new SFT.
  *
  * ```ts
- * const { sft } = await metaplex
+ * const { sft } = await trezoaplex
  *   .nfts()
  *   .createSft({
  *     name: 'My SFT',
@@ -75,7 +75,7 @@ export type CreateSftInput = {
    * metadata account requires the update authority to be part
    * of the creators array as a verified creator.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   updateAuthority?: Signer;
 
@@ -83,7 +83,7 @@ export type CreateSftInput = {
    * The authority allowed to mint new tokens for the mint account
    * that is either explicitly provided or about to be created.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   mintAuthority?: Signer;
 
@@ -268,7 +268,7 @@ export type CreateSftInput = {
   /**
    * Whether or not the provided `collectionAuthority` is a delegated
    * collection authority, i.e. it was approved by the update authority
-   * using `metaplex.nfts().approveCollectionAuthority()`.
+   * using `trezoaplex.nfts().approveCollectionAuthority()`.
    *
    * @defaultValue `false`
    */
@@ -322,7 +322,7 @@ export type CreateSftOutput = {
 export const createSftOperationHandler: OperationHandler<CreateSftOperation> = {
   handle: async (
     operation: CreateSftOperation,
-    metaplex: Trezoaplex,
+    trezoaplex: Trezoaplex,
     scope: OperationScope
   ) => {
     const {
@@ -334,7 +334,7 @@ export const createSftOperationHandler: OperationHandler<CreateSftOperation> = {
 
     const mintAddress = useExistingMint ?? useNewMint.publicKey;
     const associatedTokenAddress = tokenOwner
-      ? metaplex.tokens().pdas().associatedTokenAccount({
+      ? trezoaplex.tokens().pdas().associatedTokenAccount({
           mint: mintAddress,
           owner: tokenOwner,
           programs: scope.programs,
@@ -346,27 +346,27 @@ export const createSftOperationHandler: OperationHandler<CreateSftOperation> = {
 
     let tokenExists: boolean;
     if (!!useExistingMint && !!tokenAddress) {
-      const tokenAccount = await metaplex.rpc().getAccount(tokenAddress);
+      const tokenAccount = await trezoaplex.rpc().getAccount(tokenAddress);
       tokenExists = tokenAccount.exists;
     } else {
       tokenExists = false;
     }
 
     const builder = await createSftBuilder(
-      metaplex,
+      trezoaplex,
       { ...operation.input, useNewMint, tokenExists },
       scope
     );
     scope.throwIfCanceled();
 
     const confirmOptions = makeConfirmOptionsFinalizedOnMainnet(
-      metaplex,
+      trezoaplex,
       scope.confirmOptions
     );
-    const output = await builder.sendAndConfirm(metaplex, confirmOptions);
+    const output = await builder.sendAndConfirm(trezoaplex, confirmOptions);
     scope.throwIfCanceled();
 
-    const sft = await metaplex.nfts().findByMint(
+    const sft = await trezoaplex.nfts().findByMint(
       {
         mintAddress: output.mintAddress,
         tokenAddress: output.tokenAddress ?? undefined,
@@ -426,7 +426,7 @@ export type CreateSftBuilderContext = Omit<CreateSftOutput, 'response' | 'sft'>;
  * Creates a new SFT.
  *
  * ```ts
- * const transactionBuilder = await metaplex
+ * const transactionBuilder = await trezoaplex
  *   .nfts()
  *   .builders()
  *   .createSft({
@@ -440,21 +440,21 @@ export type CreateSftBuilderContext = Omit<CreateSftOutput, 'response' | 'sft'>;
  * @category Constructors
  */
 export const createSftBuilder = async (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: CreateSftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): Promise<TransactionBuilder<CreateSftBuilderContext>> => {
-  const { programs, payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { programs, payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const {
     useNewMint = Keypair.generate(),
-    updateAuthority = metaplex.identity(),
-    mintAuthority = metaplex.identity(),
+    updateAuthority = trezoaplex.identity(),
+    mintAuthority = trezoaplex.identity(),
     tokenStandard = params.tokenStandard ?? TokenStandard.FungibleAsset,
   } = params;
 
   const mintAddress = params.useExistingMint ?? useNewMint.publicKey;
   const associatedTokenAddress = params.tokenOwner
-    ? metaplex.tokens().pdas().associatedTokenAccount({
+    ? trezoaplex.tokens().pdas().associatedTokenAccount({
         mint: mintAddress,
         owner: params.tokenOwner,
         programs,
@@ -464,14 +464,14 @@ export const createSftBuilder = async (
     ? toPublicKey(params.tokenAddress)
     : associatedTokenAddress;
 
-  const systemProgram = metaplex.programs().getSystem(programs);
-  const tokenProgram = metaplex.programs().getToken(programs);
-  const tokenMetadataProgram = metaplex.programs().getTokenMetadata(programs);
-  const metadataPda = metaplex.nfts().pdas().metadata({
+  const systemProgram = trezoaplex.programs().getSystem(programs);
+  const tokenProgram = trezoaplex.programs().getToken(programs);
+  const tokenMetadataProgram = trezoaplex.programs().getTokenMetadata(programs);
+  const metadataPda = trezoaplex.nfts().pdas().metadata({
     mint: mintAddress,
     programs,
   });
-  const masterEditionPda = metaplex.nfts().pdas().masterEdition({
+  const masterEditionPda = trezoaplex.nfts().pdas().masterEdition({
     mint: mintAddress,
     programs,
   });
@@ -560,7 +560,7 @@ export const createSftBuilder = async (
     !!params.tokenAddress &&
     isSigner(params.tokenAddress)
   ) {
-    createNonAtaInstruction = await metaplex.tokens().builders().createToken(
+    createNonAtaInstruction = await trezoaplex.tokens().builders().createToken(
       {
         mint: mintAddress,
         owner: params.tokenOwner,
@@ -575,7 +575,7 @@ export const createSftBuilder = async (
   // Mint provided amount to the token account.
   let mintInstruction: TransactionBuilder | null = null;
   if (tokenAddress && params.tokenAmount) {
-    mintInstruction = metaplex
+    mintInstruction = trezoaplex
       .nfts()
       .builders()
       .mint(
@@ -603,7 +603,7 @@ export const createSftBuilder = async (
       );
     })
     .map((creator) => {
-      return metaplex.nfts().builders().verifyCreator(
+      return trezoaplex.nfts().builders().verifyCreator(
         {
           mintAddress,
           creator: creator.authority,
@@ -643,7 +643,7 @@ export const createSftBuilder = async (
       // Verify collection.
       .when(!!params.collection && !!params.collectionAuthority, (builder) =>
         builder.add(
-          metaplex
+          trezoaplex
             .nfts()
             .builders()
             .verifyCollection(

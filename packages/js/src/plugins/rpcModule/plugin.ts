@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const rpcModule = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const rpcClient = new RpcClient(metaplex);
-    metaplex.rpc = () => rpcClient;
+  install(trezoaplex: Trezoaplex) {
+    const rpcClient = new RpcClient(trezoaplex);
+    trezoaplex.rpc = () => rpcClient;
   },
 });
 

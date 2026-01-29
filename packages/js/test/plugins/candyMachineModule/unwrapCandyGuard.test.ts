@@ -1,7 +1,7 @@
 import { Keypair } from '@trezoa/web3.js';
 import spok, { Specifications } from 'spok';
 import test from 'tape';
-import { killStuckProcess, metaplex, spokSamePubkey } from '../../helpers';
+import { killStuckProcess, trezoaplex, spokSamePubkey } from '../../helpers';
 import { createCandyMachine } from './helpers';
 import { assert, CandyMachine } from '@/index';
 
@@ -9,7 +9,7 @@ killStuckProcess();
 
 test('[candyMachineModule] it can unwrap a Candy Machine from Candy Guard', async (t) => {
   // Given a Candy Machine with a Candy Guard.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const candyMachineAuthority = Keypair.generate();
   const { candyMachine } = await createCandyMachine(mx, {
     authority: candyMachineAuthority,

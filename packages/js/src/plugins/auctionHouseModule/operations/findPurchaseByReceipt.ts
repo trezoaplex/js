@@ -19,7 +19,7 @@ const Key = 'FindPurchaseByReceiptOperation' as const;
  * Finds a Purchase by its receipt address.
  *
  * ```ts
- * const nft = await metaplex
+ * const nft = await trezoaplex
  *   .auctionHouse()
  *   .findPurchaseByReceipt({ receiptAddress, auctionHouse };
  * ```
@@ -71,18 +71,18 @@ export const findPurchaseByReceiptOperationHandler: OperationHandler<FindPurchas
   {
     handle: async (
       operation: FindPurchaseByReceiptOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ) => {
       const { receiptAddress, auctionHouse } = operation.input;
 
       const account = toPurchaseReceiptAccount(
-        await metaplex.rpc().getAccount(receiptAddress, scope.commitment)
+        await trezoaplex.rpc().getAccount(receiptAddress, scope.commitment)
       );
       scope.throwIfCanceled();
 
       const lazyPurchase = toLazyPurchase(account, auctionHouse);
-      return metaplex
+      return trezoaplex
         .auctionHouse()
         .loadPurchase({ lazyPurchase, ...operation.input }, scope);
     },

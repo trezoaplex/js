@@ -22,7 +22,7 @@ const Key = 'DeleteCandyMachineV2Operation' as const;
  * Deletes an existing Candy Machine.
  *
  * ```ts
- * await metaplex.candyMachinesV2().delete({ candyMachine });
+ * await trezoaplex.candyMachinesV2().delete({ candyMachine });
  * ```
  *
  * @group Operations
@@ -60,7 +60,7 @@ export type DeleteCandyMachineV2Input = {
   /**
    * The Signer authorized to update the candy machine.
    *
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?: Signer;
 };
@@ -82,14 +82,14 @@ export const deleteCandyMachineV2OperationHandler: OperationHandler<DeleteCandyM
   {
     async handle(
       operation: DeleteCandyMachineV2Operation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<DeleteCandyMachineV2Output> {
       return deleteCandyMachineV2Builder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -113,7 +113,7 @@ export type DeleteCandyMachineV2BuilderParams = Omit<
  * Deletes an existing Candy Machine.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .candyMachinesV2()
  *   .builders()
  *   .delete({
@@ -125,12 +125,12 @@ export type DeleteCandyMachineV2BuilderParams = Omit<
  * @category Constructors
  */
 export const deleteCandyMachineV2Builder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: DeleteCandyMachineV2BuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
-  const authority = params.authority ?? metaplex.identity();
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
+  const authority = params.authority ?? trezoaplex.identity();
   const { candyMachine } = params;
 
   const deleteInstruction = createWithdrawFundsInstruction({

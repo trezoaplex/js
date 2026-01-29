@@ -4,7 +4,7 @@ import {
   assertThrows,
   createNft,
   killStuckProcess,
-  metaplex,
+  trezoaplex,
   spokSameBignum,
   spokSamePubkey,
 } from '../../helpers';
@@ -15,7 +15,7 @@ killStuckProcess();
 
 test('[nftModule] it can print a new edition from an original edition', async (t: Test) => {
   // Given an existing Original NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, {
     name: 'Original Nft On-Chain Name',
     maxSupply: toBigNumber(100),
@@ -62,7 +62,7 @@ test('[nftModule] it can print a new edition from an original edition', async (t
 
 test('[nftModule] it keeps track of the edition number', async (t: Test) => {
   // Given an existing Original NFT.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, { maxSupply: toBigNumber(100) });
 
   // When we print 3 new editions of the NFT.
@@ -79,7 +79,7 @@ test('[nftModule] it keeps track of the edition number', async (t: Test) => {
 
 test('[nftModule] it can print unlimited editions', async (t: Test) => {
   // Given an existing Original NFT with unlimited supply.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, { maxSupply: null });
   const originalEdition = originalNft.edition;
   assertNftOriginalEdition(originalEdition);
@@ -96,7 +96,7 @@ test('[nftModule] it can print unlimited editions', async (t: Test) => {
 
 test('[nftModule] it cannot print when the maxSupply is zero', async (t: Test) => {
   // Given an existing Original NFT with a maxSupply of zero.
-  const mx = await metaplex();
+  const mx = await trezoaplex();
   const originalNft = await createNft(mx, { maxSupply: toBigNumber(0) });
 
   // When we try to print an edition of the NFT.

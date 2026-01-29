@@ -4,9 +4,9 @@ import { TrezoaplexPlugin } from '@/types';
 
 /** @group Plugins */
 export const derivedIdentity = (): TrezoaplexPlugin => ({
-  install(metaplex: Trezoaplex) {
-    const derivedIdentityClient = new DerivedIdentityClient(metaplex);
-    metaplex.derivedIdentity = () => derivedIdentityClient;
+  install(trezoaplex: Trezoaplex) {
+    const derivedIdentityClient = new DerivedIdentityClient(trezoaplex);
+    trezoaplex.derivedIdentity = () => derivedIdentityClient;
   },
 });
 

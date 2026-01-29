@@ -5,7 +5,7 @@ import {
   ConcurrentMerkleTreeAccount,
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
-} from '@trezoa/spl-account-compression';
+} from '@trezoa/tpl-account-compression';
 import { SendAndConfirmTransactionResponse } from '../../rpcModule';
 import {
   TokenMetadataAuthorityHolder,
@@ -37,7 +37,7 @@ const Key = 'TransferCompressedNftOperation' as const;
  * Transfers a compressed NFT or SFT from one account to another.
  *
  * ```ts
- * await metaplex.nfts().transfer({
+ * await trezoaplex.nfts().transfer({
  *   nftOrSft,
  *   toOwner,
  * });
@@ -80,7 +80,7 @@ export type TransferCompressedNftInput = {
    * it will be used as an Holder authority.
    *
    * @see {@link TokenMetadataAuthority}
-   * @defaultValue `metaplex.identity()`
+   * @defaultValue `trezoaplex.identity()`
    */
   authority?:
     | Signer
@@ -152,14 +152,14 @@ export const transferCompressedNftOperationHandler: OperationHandler<TransferCom
   {
     handle: async (
       operation: TransferCompressedNftOperation,
-      metaplex: Trezoaplex,
+      trezoaplex: Trezoaplex,
       scope: OperationScope
     ): Promise<TransferCompressedNftOutput> => {
       return transferCompressedNftBuilder(
-        metaplex,
+        trezoaplex,
         operation.input,
         scope
-      ).sendAndConfirm(metaplex, scope.confirmOptions);
+      ).sendAndConfirm(trezoaplex, scope.confirmOptions);
     },
   };
 
@@ -183,7 +183,7 @@ export type TransferCompressedNftBuilderParams = Omit<
  * Transfers a compressed NFT from one account to another.
  *
  * ```ts
- * const transactionBuilder = metaplex
+ * const transactionBuilder = trezoaplex
  *   .nfts()
  *   .builders()
  *   .transfer({
@@ -197,11 +197,11 @@ export type TransferCompressedNftBuilderParams = Omit<
  * @category Constructors
  */
 export const transferCompressedNftBuilder = (
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: TransferCompressedNftBuilderParams,
   options: TransactionBuilderOptions = {}
 ): TransactionBuilder => {
-  const { payer = metaplex.rpc().getDefaultFeePayer() } = options;
+  const { payer = trezoaplex.rpc().getDefaultFeePayer() } = options;
   const { toOwner, compression } = params;
 
   // ensure all required compression data has been supplied
@@ -284,25 +284,25 @@ export const transferCompressedNftBuilder = (
  * Helper function to auto fetch the asset proof data from the ReadApi
  */
 export async function prepareTransferCompressedNftBuilder(
-  metaplex: Trezoaplex,
+  trezoaplex: Trezoaplex,
   params: TransferCompressedNftBuilderParams
 ): Promise<TransferCompressedNftBuilderParams> {
   if (!params?.compression) params.compression = {};
 
   // auto fetch the assetProof data from the ReadApi, when not provided
   if (!params?.compression?.assetProof) {
-    params.compression.assetProof = (await metaplex
+    params.compression.assetProof = (await trezoaplex
       .rpc()
       .getAssetProof(params.nftOrSft.address)) as GetAssetProofRpcResponse;
   }
 
   const [asset, merkleTree] = await Promise.all([
     // get the asset from the ReadApi
-    metaplex.rpc().getAsset(params.nftOrSft.address),
+    trezoaplex.rpc().getAsset(params.nftOrSft.address),
 
     // get the on-chain merkle tree AccountInfo (mainly needed for the `canopyHeight`)
     ConcurrentMerkleTreeAccount.fromAccountAddress(
-      metaplex.connection,
+      trezoaplex.connection,
       new PublicKey(params.compression.assetProof.tree_id)
     ),
   ]);
