@@ -474,7 +474,7 @@ trezoaplex.use(keypairIdentity(keypair));
 
 ### walletAdapterIdentity
 
-The `walletAdapterIdentity` driver accepts a wallet adapter as defined by the [“wallet-adapter” repo from Trezoa Labs](https://github.com/trezoa-labs/wallet-adapter). This is useful when using the SDK in a web application that requires the user to manually approve transactions.
+The `walletAdapterIdentity` driver accepts a wallet adapter as defined by the [“wallet-adapter” repo from Trezoa Labs](https://github.com/trezoa-team/wallet-adapter). This is useful when using the SDK in a web application that requires the user to manually approve transactions.
 
 ```ts
 import { walletAdapterIdentity } from "@trezoaplex-foundation/js";

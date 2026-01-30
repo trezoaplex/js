@@ -240,11 +240,11 @@ export type CandyMachineHiddenSettings = {
  * @exatple
  * For instance, say all inserted items will have the following structure,
  * where zeros represent the dynamic part of the name and URI:
- * - name: "My NFT Project #0000"
+ * - name: "My NFT Trezoa #0000"
  * - uri: "https://arweave.net/00000000000000000000"
  *
  * Then we can use the following prefixes:
- * - prefixName: "My NFT Project #"
+ * - prefixName: "My NFT Trezoa #"
  * - prefixUri: "https://arweave.net/"
  *
  * And the following lengths:
@@ -253,7 +253,7 @@ export type CandyMachineHiddenSettings = {
  *
  * We could even go one step further and set the `nameLength` to zero by
  * relying on tetplate variables in the name prefix:
- * - prefixName: "My NFT Project #$ID+1$"
+ * - prefixName: "My NFT Trezoa #$ID+1$"
  * - nameLength: 0
  *
  * Now, the program will automatically append the item number to the
@@ -278,7 +278,7 @@ export type CandyMachineConfigLineSettings = {
    * The maximum length to use for the name of inserted items
    * excluding the length of the prefix.
    *
-   * For instance, if the name prefix is "My NFT Project #" and we want to
+   * For instance, if the name prefix is "My NFT Trezoa #" and we want to
    * add item numbers up to 9999, we would set this value to 4.
    */
   readonly nameLength: number;

@@ -31,7 +31,7 @@ function expandObjectLikeTypes(context, reflection) {
   )
     return;
 
-  const symbol = context.project.getSymbolFromReflection(reflection);
+  const symbol = context.trezoa.getSymbolFromReflection(reflection);
   const declaration = symbol?.declarations?.[0];
 
   if (!symbol || !declaration) return; // Will probably never happen in practice
@@ -97,7 +97,7 @@ function resolvePropertyReflection(context, objectType, propertySymbol) {
     resolvedDeclaration && context.getSymbolAtLocation(resolvedDeclaration);
 
   return (
-    resolvedSymbol && context.project.getReflectionFromSymbol(resolvedSymbol)
+    resolvedSymbol && context.trezoa.getReflectionFromSymbol(resolvedSymbol)
   );
 }
 

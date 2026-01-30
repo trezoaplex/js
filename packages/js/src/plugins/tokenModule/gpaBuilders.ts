@@ -27,7 +27,7 @@ export class MintGpaBuilder extends GpaBuilder {
   }
 
   // TODO(loris): Map the rest of the layout.
-  // https://github.com/trezoa-labs/trezoa-program-library/blob/master/token/js/src/state/mint.ts#L43
+  // https://github.com/trezoa-team/trezoa-program-library/blob/master/token/js/src/state/mint.ts#L43
 }
 
 export class TokenGpaBuilder extends GpaBuilder {
@@ -73,5 +73,5 @@ export class TokenGpaBuilder extends GpaBuilder {
   }
 
   // TODO(loris): Map the rest of the layout.
-  // https://github.com/trezoa-labs/trezoa-program-library/blob/master/token/js/src/state/account.ts#L59
+  // https://github.com/trezoa-team/trezoa-program-library/blob/master/token/js/src/state/account.ts#L59
 }
