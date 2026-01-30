@@ -1,6 +1,6 @@
 import test from 'tape';
 import { Connection } from '@trezoa/web3.js';
-import { LOCALHOST } from '@metaplex-foundation/amman-client';
+import { LOCALHOST } from '@trezoaplex-foundation/amman-client';
 import * as exported from '../dist/esm/index.mjs';
 
 test('[esm] it successfully exports esm named exports', (t) => {
@@ -13,8 +13,8 @@ test('[esm] it successfully exports esm named exports', (t) => {
 test('[esm] it can import the Irys client', async (t) => {
   const { IrysStorageDriver, Trezoaplex } = exported;
   const connection = new Connection(LOCALHOST);
-  const metaplex = new Trezoaplex(connection);
-  const irysDriver = new IrysStorageDriver(metaplex);
+  const trezoaplex = new Trezoaplex(connection);
+  const irysDriver = new IrysStorageDriver(trezoaplex);
   const irys = await irysDriver.irys();
   t.ok(typeof irys === 'object', 'Irys is an object');
   t.ok('uploader' in irys, 'Irys can upload');
